@@ -2,6 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { PersonService } from './person.service';
 import { Person } from '../entities/person.entity';
+import { Relationships } from '../entities/relationships.entity';
 
 describe('PersonService', () => {
   let service: PersonService;
@@ -28,6 +29,10 @@ describe('PersonService', () => {
         PersonService,
         {
           provide: getRepositoryToken(Person),
+          useValue: mockRepository,
+        },
+        {
+          provide: getRepositoryToken(Relationships),
           useValue: mockRepository,
         },
       ],

@@ -3,6 +3,7 @@ import { getRepositoryToken } from '@nestjs/typeorm';
 import { PersonController } from './person.controller';
 import { PersonService } from './person.service';
 import { Person } from '../entities/person.entity';
+import { Relationships } from '../entities/relationships.entity';
 
 describe('PersonController', () => {
   let controller: PersonController;
@@ -30,6 +31,10 @@ describe('PersonController', () => {
         PersonService,
         {
           provide: getRepositoryToken(Person),
+          useValue: mockRepository,
+        },
+        {
+          provide: getRepositoryToken(Relationships),
           useValue: mockRepository,
         },
       ],
