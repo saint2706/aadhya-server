@@ -1,20 +1,24 @@
+import { ForbiddenException, Injectable } from '@nestjs/common';
 import { LivelihoodStage, NepStage } from './types/instrument';
 
 /**
- * Project O (Every Child Counts) contract helpers:
- * Luhn base-36 Student ID validation, NEP/livelihood stage computation, and ASSESSMENT consent gating.
- * Exact parity with Every_Child_Counts_Reference_Model.js & Lens_Questionnaire_Prototype.html.
+ * Project O (Every Child Counts) contract helpers and NestJS service:
+ * Luhn base-36 Student ID validation, NEP/livelihood stage computation, and local ASSESSMENT consent gating.
+ * Parity scope: Luhn base-36 check digit, ID_FORMAT_REGEX, 00000 serial rejection, and NEP/livelihood stage cutoffs
+ * match Every_Child_Counts_Reference_Model.js & Lens_Questionnaire_Prototype.html.
+ * Registry checks (state, RTO, school list, schoolAgreements, confirmedBySchool, age-18 parent reconfirmation)
+ * remain the responsibility of upstream Project O.
  * Owner: AB (Data & Consent).
  */
 
 export const ID_FORMAT_REGEX = /^([A-Z]{2})-(\d{2})-([A-Z]{3})-(\d{5})-(\d)$/;
 
-export class ConsentRequiredError extends Error {
+export class ConsentRequiredError extends ForbiddenException {
   public readonly statusCode = 403;
   public readonly code = 'CONSENT_REQUIRED';
 
   constructor(message: string) {
-    super(message);
+    super({ message, code: 'CONSENT_REQUIRED' });
     this.name = 'ConsentRequiredError';
   }
 }
@@ -94,55 +98,93 @@ export function validateStudentId(rawId: string): {
 
 export function computeStages(
   birthYear: number,
-  schoolYear = 2026
+  schoolYear = 2026,
 ): { age: number; nepStage: NepStage; livelihoodStage: LivelihoodStage } {
   const age = schoolYear - birthYear;
-  const nepStage: NepStage =
-    age < 8
-      ? 'Foundational'
-      : age < 11
-        ? 'Preparatory'
-        : age < 14
-          ? 'Middle'
-          : age < 18
-            ? 'Secondary'
-            : 'Post-Secondary';
-  const livelihoodStage: LivelihoodStage =
-    age < 14 ? 'young' : age < 18 ? 'getting_ready' : 'ready';
+  let nepStage: NepStage = 'Post-Secondary';
+  if (age < 8) {
+    nepStage = 'Foundational';
+  } else if (age < 11) {
+    nepStage = 'Preparatory';
+  } else if (age < 14) {
+    nepStage = 'Middle';
+  } else if (age < 18) {
+    nepStage = 'Secondary';
+  }
+
+  let livelihoodStage: LivelihoodStage = 'ready';
+  if (age < 14) {
+    livelihoodStage = 'young';
+  } else if (age < 18) {
+    livelihoodStage = 'getting_ready';
+  }
+
   return { age, nepStage, livelihoodStage };
 }
 
 export interface ConsentRecord {
   studentId: string;
-  school?: string;
+  school?: string | null;
   scopes?: string[];
   sample?: boolean;
-  withdrawnAt?: string | null;
+  withdrawnAt?: string | Date | null;
+}
+
+export interface AssertConsentOptions {
+  allowSampleBypass?: boolean;
+  now?: Date;
 }
 
 const REQUIRED_ASSESSMENT_SCOPES = new Set(['ASSESSMENT', 'MI_OBSERVER_ASSESSMENT']);
 
 /**
  * Enforces Project O ASSESSMENT / MI_OBSERVER_ASSESSMENT consent (Tech Spec §10.3).
- * Synthetic DEM records with `sample: true` are permitted for demonstration runs.
+ * Synthetic DEM Student IDs (`idCheck.parts.school === 'DEM'`) with `sample: true` are permitted
+ * only outside production (unless overridden via options).
  */
-export function assertAssessmentConsent(record: ConsentRecord | null | undefined): {
+export function assertAssessmentConsent(
+  record: ConsentRecord | null | undefined,
+  options: AssertConsentOptions = {},
+): {
   allowed: true;
   isSample: boolean;
 } {
   if (!record) {
     throw new ConsentRequiredError('No consent record found for student');
   }
-  if (record.withdrawnAt) {
-    throw new ConsentRequiredError(`Consent for ${record.studentId} was withdrawn at ${record.withdrawnAt}`);
-  }
   const idCheck = validateStudentId(record.studentId);
-  if (!idCheck.ok) {
+  if (!idCheck.ok || !idCheck.parts) {
     throw new ConsentRequiredError(`Invalid student ID for consent: ${idCheck.errors.join('; ')}`);
   }
 
-  const isDem = idCheck.parts?.school === 'DEM' || record.school === 'DEM';
-  if (isDem && record.sample === true) {
+  if (
+    record.withdrawnAt !== undefined &&
+    record.withdrawnAt !== null &&
+    String(record.withdrawnAt).trim() !== ''
+  ) {
+    const withdrawnMs =
+      record.withdrawnAt instanceof Date
+        ? record.withdrawnAt.getTime()
+        : Date.parse(String(record.withdrawnAt));
+    const nowMs = options.now ? options.now.getTime() : Date.now();
+    if (Number.isNaN(withdrawnMs)) {
+      throw new ConsentRequiredError(
+        `Invalid consent withdrawal timestamp for ${record.studentId}: ${String(record.withdrawnAt)}`,
+      );
+    }
+    if (withdrawnMs <= nowMs) {
+      throw new ConsentRequiredError(
+        `Consent for ${record.studentId} was withdrawn at ${String(record.withdrawnAt)}`,
+      );
+    }
+  }
+
+  const allowSampleBypass = options.allowSampleBypass ?? process.env.NODE_ENV !== 'production';
+  const isDemId = idCheck.parts.school === 'DEM';
+  if (isDemId && record.sample === true) {
+    if (!allowSampleBypass) {
+      throw new ConsentRequiredError('Sample DEM consent bypass is disabled in production');
+    }
     return { allowed: true, isSample: true };
   }
 
@@ -150,9 +192,18 @@ export function assertAssessmentConsent(record: ConsentRecord | null | undefined
   const hasScope = scopes.some((s) => REQUIRED_ASSESSMENT_SCOPES.has(s));
   if (!hasScope) {
     throw new ConsentRequiredError(
-      `Student ${record.studentId} lacks active ASSESSMENT or MI_OBSERVER_ASSESSMENT consent`
+      `Student ${record.studentId} lacks active ASSESSMENT or MI_OBSERVER_ASSESSMENT consent`,
     );
   }
 
   return { allowed: true, isSample: false };
+}
+
+@Injectable()
+export class ProjectOService {
+  checkDigit = checkDigit;
+  parseStudentId = parseStudentId;
+  validateStudentId = validateStudentId;
+  computeStages = computeStages;
+  assertAssessmentConsent = assertAssessmentConsent;
 }

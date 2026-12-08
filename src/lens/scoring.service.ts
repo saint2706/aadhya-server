@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, UnprocessableEntityException } from '@nestjs/common';
 import {
   AnswerInput,
   BandCode,
@@ -8,15 +8,14 @@ import {
   DomainScoreResult,
   InstrumentDefinition,
   InstrumentItem,
-  QualityFlags,
   ResponseCode,
   ScoringOptions,
   ScoringResult,
 } from './types/instrument';
 
 /**
- * Pure server-side ScoringService for Project A (Lens) — drop-in for aadhya-server AssessmentsModule.
- * Zero database dependencies; never hardcodes 64 items, 8 per domain, or max = 40.
+ * Authoritative server-side LensScoringService for Project A (Lens) inside LensModule.
+ * Implements URF-locked ZERO_FLOOR_V1 single-assessment scoring with zero hardcoded 64/8/40 bounds.
  * Owners: SRS (Scoring & Validity) & AB (TypeScript Engine).
  */
 
@@ -55,13 +54,17 @@ export const DEFAULT_BANDS: readonly BandDefinition[] = [
   },
 ];
 
-export class IncompleteAssessmentError extends Error {
+export class IncompleteAssessmentError extends UnprocessableEntityException {
   public readonly statusCode = 422;
   public readonly code = 'INCOMPLETE';
   public readonly missingDisplayOrders: number[];
 
   constructor(missingDisplayOrders: number[]) {
-    super(`Assessment is incomplete; missing displayOrders: ${missingDisplayOrders.join(', ')}`);
+    super({
+      message: `Assessment is incomplete; missing displayOrders: ${missingDisplayOrders.join(', ')}`,
+      code: 'INCOMPLETE',
+      missingDisplayOrders,
+    });
     this.name = 'IncompleteAssessmentError';
     this.missingDisplayOrders = missingDisplayOrders;
   }
@@ -72,30 +75,41 @@ export class IncompleteAssessmentError extends Error {
  * Matches URF Google Sheet `=IF(code=5, 0, 6-code)`.
  */
 export function pointsForCode(code: number): number {
-  if (!Number.isInteger(code) || code < 1 || code > 5) {
-    throw new RangeError(`Invalid responseCode ${code}; expected integer 1..5`);
+  if (typeof code !== 'number' || !Number.isInteger(code) || code < 1 || code > 5) {
+    throw new BadRequestException(`Invalid responseCode ${String(code)}; expected integer 1..5`);
   }
   return code === 5 ? 0 : 6 - code;
 }
 
 /**
- * Maps an average response code (1.000..5.000) to its EBA band with 1e-9 tolerance (Tech Spec §6.3).
+ * Maps an average response code (1.000..5.000) to its EBA band with 1e-9 tolerance (Tech Spec §6.3),
+ * enforcing both minAvgCode and inclusiveMax bounds.
  */
 export function bandForAvgCode(
   avgCode: number,
-  bands: readonly BandDefinition[] = DEFAULT_BANDS
+  bands: readonly BandDefinition[] = DEFAULT_BANDS,
 ): BandCode {
+  if (bands.length === 0) {
+    throw new BadRequestException('At least one BandDefinition is required');
+  }
+  if (avgCode < bands[0].minAvgCode - 1e-9) {
+    return bands[0].code;
+  }
   for (const band of bands) {
-    if (avgCode <= band.maxAvgCode + 1e-9) {
+    const aboveMin = avgCode >= band.minAvgCode - 1e-9;
+    const withinMax = band.inclusiveMax
+      ? avgCode <= band.maxAvgCode + 1e-9
+      : avgCode < band.maxAvgCode - 1e-9;
+    if (aboveMin && withinMax) {
       return band.code;
     }
   }
   return bands[bands.length - 1].code;
 }
 
-function normalizeAnswerMap(
+export function normalizeAnswerMap(
   items: readonly InstrumentItem[],
-  answers: AnswerInput
+  answers: AnswerInput,
 ): Map<string, ResponseCode | null> {
   const byDisplayOrder = new Map<number, InstrumentItem>();
   const byItemKey = new Map<string, InstrumentItem>();
@@ -108,9 +122,16 @@ function normalizeAnswerMap(
 
   const recordAnswer = (key: string, val: unknown) => {
     if (val === null || val === undefined) return;
-    const num = Number(val);
+    if (typeof val === 'boolean' || (typeof val === 'string' && val.trim() === '')) {
+      throw new BadRequestException(
+        `Invalid responseCode ${String(val)} for ${key}; expected integer 1..5`,
+      );
+    }
+    const num = typeof val === 'number' ? val : Number(val);
     if (!Number.isInteger(num) || num < 1 || num > 5) {
-      throw new RangeError(`Invalid responseCode ${val} for ${key}; expected integer 1..5`);
+      throw new BadRequestException(
+        `Invalid responseCode ${String(val)} for ${key}; expected integer 1..5`,
+      );
     }
     out.set(key, num as ResponseCode);
   };
@@ -140,79 +161,8 @@ function normalizeAnswerMap(
   return out;
 }
 
-export function computeQualityFlags(
-  answeredCodes: ResponseCode[],
-  missingDisplayOrders: number[],
-  straightLineThresholdPct = 90,
-  rankedDomains: readonly DomainScoreResult[] = []
-): QualityFlags {
-  const skippedCount = missingDisplayOrders.length;
-  const inDomainOrder = (pred: (d: DomainScoreResult) => boolean): DomainCode[] => {
-    const set = new Set(rankedDomains.filter(pred).map((d) => d.code));
-    return DOMAIN_ORDER.filter((c) => set.has(c));
-  };
-
-  const totalAnswered = rankedDomains.reduce((s, d) => s + d.answeredCount, 0);
-  const totalUnsure = rankedDomains.reduce((s, d) => s + d.unsureCount, 0);
-  const overallObservabilityPct =
-    totalAnswered > 0 ? Math.round(((totalAnswered - totalUnsure) / totalAnswered) * 100) : 0;
-
-  const lowObservabilityDomains = inDomainOrder((d) => d.lowObservability);
-  const highSpreadDomains = inDomainOrder((d) => d.highContextualSpecificity);
-  const nearTop3Domains = inDomainOrder((d) => d.nearTop3);
-  const bandPctMismatchDomains = inDomainOrder((d) => d.bandPctMismatch);
-
-  if (answeredCodes.length === 0) {
-    return {
-      straightLining: false,
-      dominantCode: null,
-      dominantCodePct: 0,
-      allUnsure: false,
-      skippedCount,
-      missingDisplayOrders,
-      overallObservabilityPct,
-      lowObservabilityDomains,
-      highSpreadDomains,
-      nearTop3Domains,
-      bandPctMismatchDomains,
-    };
-  }
-
-  const counts = new Map<ResponseCode, number>();
-  for (const c of answeredCodes) {
-    counts.set(c, (counts.get(c) ?? 0) + 1);
-  }
-
-  let dominantCode: ResponseCode = answeredCodes[0];
-  let maxCount = 0;
-  for (const [code, count] of counts.entries()) {
-    if (count > maxCount) {
-      maxCount = count;
-      dominantCode = code;
-    }
-  }
-
-  const dominantCodePct = Math.round((maxCount / answeredCodes.length) * 1000) / 10;
-  const straightLining = dominantCodePct >= straightLineThresholdPct;
-  const allUnsure = dominantCode === 3 && maxCount === answeredCodes.length;
-
-  return {
-    straightLining,
-    dominantCode,
-    dominantCodePct,
-    allUnsure,
-    skippedCount,
-    missingDisplayOrders,
-    overallObservabilityPct,
-    lowObservabilityDomains,
-    highSpreadDomains,
-    nearTop3Domains,
-    bandPctMismatchDomains,
-  };
-}
-
 /**
- * Scores a completed (or optionally skipped-item) assessment against instrument items.
+ * Scores a completed (or optionally skipped-item) assessment against instrument items using ZERO_FLOOR_V1.
  */
 export function scoreAssessment(params: {
   instrument: Pick<InstrumentDefinition, 'code' | 'version' | 'maxPointsPerDomain'>;
@@ -223,23 +173,16 @@ export function scoreAssessment(params: {
 }): ScoringResult {
   const { instrument, items, answers, bands = DEFAULT_BANDS, options = {} } = params;
   const allowSkippedItems = options.allowSkippedItems ?? false;
-  const straightLineThresholdPct = options.straightLineThresholdPct ?? 90;
   const scoringRuleVersion = options.scoringRuleVersion ?? 'ZERO_FLOOR_V1';
-  const lowObservabilityUnsureRatio = options.lowObservabilityUnsureRatio ?? 0.5;
-  const highSpreadStdDevThreshold = options.highSpreadStdDevThreshold ?? 1.5;
-  const nearTop3PctMargin = options.nearTop3PctMargin ?? 5;
-  const maxPointPerItem = 5; // Highest point value on ZERO_FLOOR_V1
+  const maxPointPerItem = 5;
 
   const answerMap = normalizeAnswerMap(items, answers);
   const missingDisplayOrders: number[] = [];
-  const answeredCodes: ResponseCode[] = [];
 
   for (const item of items) {
     const code = answerMap.get(item.itemKey);
     if (code === undefined || code === null) {
       missingDisplayOrders.push(item.displayOrder);
-    } else {
-      answeredCodes.push(code);
     }
   }
   missingDisplayOrders.sort((a, b) => a - b);
@@ -256,15 +199,13 @@ export function scoreAssessment(params: {
     domainBuckets.get(item.domainCode)?.push(item);
   }
 
-  const rawResults: Array<Omit<DomainScoreResult, 'rank' | 'inTop3' | 'nearTop3'>> = [];
+  const rawResults: Array<Omit<DomainScoreResult, 'rank' | 'inTop3'>> = [];
 
   for (const code of DOMAIN_ORDER) {
     const domainItems = domainBuckets.get(code) ?? [];
     let pts = 0;
     let codeSum = 0;
     let answeredCount = 0;
-    let unsureCount = 0;
-    const domainCodes: number[] = [];
 
     for (const item of domainItems) {
       const resp = answerMap.get(item.itemKey);
@@ -272,39 +213,20 @@ export function scoreAssessment(params: {
         pts += pointsForCode(resp);
         codeSum += resp;
         answeredCount += 1;
-        if (resp === 3) unsureCount += 1;
-        domainCodes.push(resp);
       }
     }
 
-    const domainMax =
-      allowSkippedItems
-        ? answeredCount * maxPointPerItem
-        : domainItems.length > 0
-          ? domainItems.length * maxPointPerItem
-          : instrument.maxPointsPerDomain;
+    let domainMax = instrument.maxPointsPerDomain;
+    if (allowSkippedItems) {
+      domainMax = answeredCount * maxPointPerItem;
+    } else if (domainItems.length > 0) {
+      domainMax = domainItems.length * maxPointPerItem;
+    }
 
     const rawAvg = answeredCount > 0 ? codeSum / answeredCount : null;
     const avgCode = rawAvg !== null ? Math.round(rawAvg * 1000) / 1000 : null;
     const band = avgCode !== null ? bandForAvgCode(avgCode, bands) : null;
     const pct = domainMax > 0 ? Math.round((pts / domainMax) * 100) : 0;
-
-    const observabilityPct =
-      answeredCount > 0 ? Math.round(((answeredCount - unsureCount) / answeredCount) * 100) : 0;
-    const lowObservability =
-      answeredCount > 0 && unsureCount / answeredCount >= lowObservabilityUnsureRatio - 1e-9;
-
-    let codeStdDev: number | null = null;
-    if (rawAvg !== null && answeredCount > 0) {
-      const variance =
-        domainCodes.reduce((acc, c) => acc + Math.pow(c - rawAvg, 2), 0) / answeredCount;
-      codeStdDev = Math.round(Math.sqrt(variance) * 1000) / 1000;
-    }
-    const highContextualSpecificity =
-      codeStdDev !== null && codeStdDev >= highSpreadStdDevThreshold - 1e-9;
-
-    const bandPctMismatch =
-      band !== null && ((pct >= 70 && band !== 'GREEN') || (pct < 70 && band === 'GREEN'));
 
     rawResults.push({
       code,
@@ -315,12 +237,6 @@ export function scoreAssessment(params: {
       band,
       answeredCount,
       totalItems: domainItems.length,
-      unsureCount,
-      observabilityPct,
-      lowObservability,
-      codeStdDev,
-      highContextualSpecificity,
-      bandPctMismatch,
     });
   }
 
@@ -333,19 +249,16 @@ export function scoreAssessment(params: {
   // Competition ranking (1, 2, 2, 4) and Top 3 cutoff (includes all ties for 3rd place)
   const thirdPlace = sorted[Math.min(2, sorted.length - 1)];
   const thirdPlacePoints = thirdPlace.points;
-  const thirdPlacePct = thirdPlace.pct;
   let currentRank = 1;
   const ranked: DomainScoreResult[] = sorted.map((entry, idx) => {
     if (idx > 0 && entry.points < sorted[idx - 1].points) {
       currentRank = idx + 1;
     }
     const inTop3 = entry.points >= thirdPlacePoints;
-    const nearTop3 = !inTop3 && thirdPlacePct - entry.pct <= nearTop3PctMargin;
     return {
       ...entry,
       rank: currentRank,
       inTop3,
-      nearTop3,
     };
   });
 
@@ -359,25 +272,24 @@ export function scoreAssessment(params: {
     domains: ranked,
     top3,
     top3Tie,
-    qualityFlags: computeQualityFlags(
-      answeredCodes,
-      missingDisplayOrders,
-      straightLineThresholdPct,
-      ranked
-    ),
+    skippedCount: missingDisplayOrders.length,
+    missingDisplayOrders,
   };
 }
 
 /**
  * Summary-level domain percentage helper for future instruments with arbitrary maxPoints (e.g. 14 of 20 -> 70%).
  */
-export function scoreDomainSummary(points: number, maxPoints: number): {
+export function scoreDomainSummary(
+  points: number,
+  maxPoints: number,
+): {
   points: number;
   maxPoints: number;
   pct: number;
 } {
-  if (maxPoints <= 0) {
-    throw new RangeError(`maxPoints must be positive; got ${maxPoints}`);
+  if (!Number.isFinite(points) || !Number.isFinite(maxPoints) || maxPoints <= 0) {
+    throw new BadRequestException(`maxPoints must be positive; got ${String(maxPoints)}`);
   }
   return {
     points,

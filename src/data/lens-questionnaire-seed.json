@@ -1,0 +1,1613 @@
+{
+  "instrument": {
+    "code": "EBA_OBS",
+    "version": "1.0.0",
+    "respondentType": "OBSERVER",
+    "name": {
+      "en": "Multiple Intelligences Assessment: EBA Observer Version",
+      "mr": "बहुविध बुद्धिमत्ता मूल्यमापन: EBA निरीक्षक आवृत्ती",
+      "kok": "बहुविध बुद्धी मोलमापन: EBA निरिक्षक आवृत्ती"
+    },
+    "languages": [
+      "en",
+      "mr",
+      "kok"
+    ],
+    "translationStatus": {
+      "en": "final",
+      "mr": "draft-needs-native-review",
+      "kok": "draft-needs-native-review"
+    },
+    "itemsPerScreen": 8,
+    "format": "TEXT",
+    "respondents": [
+      "TEACHER",
+      "PARENT",
+      "FACILITATOR"
+    ],
+    "stages": [
+      "Foundational",
+      "Preparatory",
+      "Middle",
+      "Secondary",
+      "Post-Secondary"
+    ],
+    "maxPointsPerDomain": 40,
+    "languageCodes": "ISO 639: en and mr (ISO 639-1), kok (ISO 639-3, Konkani has no two-letter code)",
+    "note": "Statements are held as data. A future, age-appropriate Lens (an enhancement of Project A) adds new instruments with their own stages, format (for example PICTORIAL) and maximum; nothing in the code assumes 64 statements or a maximum of 40."
+  },
+  "domains": [
+    {
+      "code": "L",
+      "name": {
+        "en": "Linguistic",
+        "mr": "भाषिक",
+        "kok": "भाशीक"
+      }
+    },
+    {
+      "code": "LM",
+      "name": {
+        "en": "Logical-Mathematical",
+        "mr": "तार्किक-गणितीय",
+        "kok": "तर्कीक-गणितीक"
+      }
+    },
+    {
+      "code": "S",
+      "name": {
+        "en": "Spatial",
+        "mr": "दृश्य-अवकाशीय",
+        "kok": "दृश्य-अवकाशीक"
+      }
+    },
+    {
+      "code": "BK",
+      "name": {
+        "en": "Bodily-Kinesthetic",
+        "mr": "शारीरिक-हालचाल",
+        "kok": "कुडीची हालचाल"
+      }
+    },
+    {
+      "code": "M",
+      "name": {
+        "en": "Musical",
+        "mr": "संगीत",
+        "kok": "संगीत"
+      }
+    },
+    {
+      "code": "IP",
+      "name": {
+        "en": "Interpersonal",
+        "mr": "आंतरव्यक्तिक",
+        "kok": "हेरां कडेन संबंद"
+      }
+    },
+    {
+      "code": "IA",
+      "name": {
+        "en": "Intrapersonal",
+        "mr": "आत्मजाणीव",
+        "kok": "स्वताची जाणीव"
+      }
+    },
+    {
+      "code": "N",
+      "name": {
+        "en": "Naturalist",
+        "mr": "निसर्गविषयक",
+        "kok": "सैमीक"
+      }
+    }
+  ],
+  "responseScale": [
+    {
+      "code": 1,
+      "points": 5,
+      "label": {
+        "en": "Completely agree",
+        "mr": "पूर्णपणे सहमत",
+        "kok": "पुरायपणान सहमत"
+      }
+    },
+    {
+      "code": 2,
+      "points": 4,
+      "label": {
+        "en": "Somewhat agree",
+        "mr": "थोडेसे सहमत",
+        "kok": "थोडो सहमत"
+      }
+    },
+    {
+      "code": 3,
+      "points": 3,
+      "label": {
+        "en": "Unsure",
+        "mr": "खात्री नाही",
+        "kok": "खात्री ना"
+      }
+    },
+    {
+      "code": 4,
+      "points": 2,
+      "label": {
+        "en": "Somewhat disagree",
+        "mr": "थोडेसे असहमत",
+        "kok": "थोडो असहमत"
+      }
+    },
+    {
+      "code": 5,
+      "points": 0,
+      "label": {
+        "en": "Completely disagree",
+        "mr": "पूर्णपणे असहमत",
+        "kok": "पुरायपणान असहमत"
+      }
+    }
+  ],
+  "bands": [
+    {
+      "code": "GREEN",
+      "minAvgCode": 1,
+      "maxAvgCode": 2,
+      "inclusiveMax": true,
+      "label": "Strong",
+      "guidance": "Dominant in EBA settings. Prioritise for pathway planning.",
+      "color": "#2D6A4F"
+    },
+    {
+      "code": "YELLOW",
+      "minAvgCode": 2,
+      "maxAvgCode": 3,
+      "inclusiveMax": true,
+      "label": "Emerging",
+      "guidance": "Emerging strength. Support with EBA activities; re-assess in 6 months.",
+      "color": "#B8860B"
+    },
+    {
+      "code": "LIGHT_RED",
+      "minAvgCode": 3,
+      "maxAvgCode": 4,
+      "inclusiveMax": true,
+      "label": "Limited",
+      "guidance": "Little seen so far. Try other settings or allow more time.",
+      "color": "#C0504D"
+    },
+    {
+      "code": "RED",
+      "minAvgCode": 4,
+      "maxAvgCode": 5,
+      "inclusiveMax": true,
+      "label": "Not yet dominant",
+      "guidance": "Not a leading area for now. Not a deficit; re-assess later.",
+      "color": "#8B2E2E"
+    }
+  ],
+  "items": [
+    {
+      "itemKey": "EBA_OBS_L_1",
+      "domainCode": "L",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 1,
+      "text": {
+        "en": "The child likes to hear and tell stories about animals, trees, rivers or the sea.",
+        "mr": "मुलाला प्राणी, झाडे, नदी किंवा समुद्र यांच्या गोष्टी ऐकायला आणि सांगायला आवडते.",
+        "kok": "भुरग्याक जनावरां, झाडां, न्हंय वा दर्या हांचेविशीं कथा आयकुपाक आनी सांगपाक आवडटा."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_LM_1",
+      "domainCode": "LM",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 2,
+      "text": {
+        "en": "The child sorts shells, seeds, leaves or stones by size, colour or type.",
+        "mr": "मूल शिंपले, बिया, पाने किंवा दगड आकार, रंग किंवा प्रकारानुसार वेगळे करते.",
+        "kok": "भुरगें शिंपयो, बीं, पानां वा फातर आकार, रंग वा प्रकारा प्रमाण वेगळे करता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_S_1",
+      "domainCode": "S",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 3,
+      "text": {
+        "en": "The child likes to draw trees, animals, the sea, a garden or a field.",
+        "mr": "मुलाला झाडे, प्राणी, समुद्र, बाग किंवा शेत यांची चित्रे काढायला आवडते.",
+        "kok": "भुरग्याक झाडां, जनावरां, दर्या, बाग वा शेत हांचीं चित्रां काडपाक आवडटा."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_BK_1",
+      "domainCode": "BK",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 4,
+      "text": {
+        "en": "The child moves, acts or uses hand gestures while talking about outdoor things.",
+        "mr": "बाहेरच्या गोष्टी सांगताना मूल हालचाल करते, अभिनय करते किंवा हातवारे करते.",
+        "kok": "भायल्या गजालींविशीं उलयतना भुरगें हालचाल करता, अभिनय करता वा हातांनी खुणो करता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_M_1",
+      "domainCode": "M",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 5,
+      "text": {
+        "en": "The child hums, sings or makes rhythm sounds while playing outdoors.",
+        "mr": "बाहेर खेळताना मूल गुणगुणते, गाते किंवा तालात आवाज करते.",
+        "kok": "भायर खेळटना भुरगें गुणगुणटा, गायता वा तालांत आवाज करता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_IP_1",
+      "domainCode": "IP",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 6,
+      "text": {
+        "en": "The child likes doing outdoor and garden work with others rather than alone.",
+        "mr": "बाहेरचे आणि बागेतले काम एकट्याने करण्याऐवजी इतरांसोबत करायला मुलाला आवडते.",
+        "kok": "भायलें आनी बागेंतलें काम एकल्यान करचे परस हेरां वांगडा करपाक भुरग्याक आवडटा."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_IA_1",
+      "domainCode": "IA",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 7,
+      "text": {
+        "en": "The child is happy to explore alone for a while: in the garden, by the water, under a tree.",
+        "mr": "बागेत, पाण्याजवळ किंवा झाडाखाली मूल काही वेळ एकटे आनंदाने शोध घेते.",
+        "kok": "बागेंत, उदका लागीं वा झाडा सकयल भुरगें थोडो वेळ एकलेंच खोशेन सोद घेता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_N_1",
+      "domainCode": "N",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 8,
+      "text": {
+        "en": "The child notices and points out plants, insects, birds, crabs or other creatures.",
+        "mr": "मूल झाडे, किडे, पक्षी, खेकडे किंवा इतर जीव पाहते आणि दाखवते.",
+        "kok": "भुरगें झाडां, किडे, सुकणीं, कुर्ले वा हेर जीव पळयता आनी दाखयता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_BK_2",
+      "domainCode": "BK",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 9,
+      "text": {
+        "en": "The child enjoys running on the beach, climbing trees and jumping in puddles.",
+        "mr": "समुद्रकिनाऱ्यावर धावणे, झाडावर चढणे, डबक्यात उड्या मारणे मुलाला आवडते.",
+        "kok": "दर्यादेगेर धांवप, झाडार चडप, उदकाच्या खडड्यांनी उडयो मारप भुरग्याक आवडटा."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_M_2",
+      "domainCode": "M",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 10,
+      "text": {
+        "en": "The child reacts to nature sounds (waves, rain, birdsong, wind) by moving or becoming still.",
+        "mr": "लाटा, पाऊस, पक्ष्यांचे गाणे, वारा यांचे आवाज ऐकून मूल हालचाल करते किंवा शांत होते.",
+        "kok": "ल्हारां, पावस, सुकण्यांचें गायन, वारें हांचो आवाज आयकून भुरगें हालचाल करता वा शांत जाता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_IP_2",
+      "domainCode": "IP",
+      "ebaAnchor": "AGRICULTURE",
+      "displayOrder": 11,
+      "text": {
+        "en": "The child takes turns and shares seeds, tools, water or garden space.",
+        "mr": "मूल आळीपाळीने काम करते आणि बिया, अवजारे, पाणी किंवा बागेतली जागा वाटून घेते.",
+        "kok": "भुरगें पाळीपाळीन काम करता आनी बीं, आयदनां, उदक वा बागेंतली सुवात वांटून घेता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_IA_2",
+      "domainCode": "IA",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 12,
+      "text": {
+        "en": "The child can show how they feel in nature: excited at the sea, calm under a tree, scared of an insect.",
+        "mr": "निसर्गात आपल्याला कसे वाटते ते मूल दाखवू शकते: समुद्र पाहून आनंद, झाडाखाली शांत, किड्याची भीती.",
+        "kok": "सैमांत आपणाक कशें दिसता तें भुरगें दाखोवंक शकता: दर्या पळोवन खोस, झाडा सकयल शांत, किड्याचें भंय."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_N_2",
+      "domainCode": "N",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 13,
+      "text": {
+        "en": "The child is curious about Goa's living things: crabs, geckos, cashew trees, mangroves.",
+        "mr": "मुलाला गोव्यातील जीवसृष्टीबद्दल कुतूहल असते: खेकडे, पाली, काजूची झाडे, खारफुटी.",
+        "kok": "भुरग्याक गोंयच्या जिवांविशीं कुतूहल आसता: कुर्ले, पालयो, काजूचीं झाडां, कांदळां."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_L_2",
+      "domainCode": "L",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 14,
+      "text": {
+        "en": "The child quickly learns the names of trees, birds, fish or farm tools, and uses them.",
+        "mr": "मूल झाडे, पक्षी, मासे किंवा शेतीच्या अवजारांची नावे पटकन शिकते आणि वापरते.",
+        "kok": "भुरगें झाडां, सुकणीं, नुस्तें वा शेतांतल्या आयदनांचीं नांवां बेगीन शिकता आनी वापरता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_LM_2",
+      "domainCode": "LM",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 15,
+      "text": {
+        "en": "The child notices patterns in nature: petals on a flower, lines on a leaf.",
+        "mr": "निसर्गातील नमुने मुलाच्या लक्षात येतात: फुलाच्या पाकळ्या, पानावरच्या रेषा.",
+        "kok": "सैमांतले नमुने भुरग्याच्या लक्षांत येतात: फुलाच्यो पाकळ्यो, पानार आशिल्ल्यो रेगो."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_S_2",
+      "domainCode": "S",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 16,
+      "text": {
+        "en": "The child notices and names colours in nature: a red cashew apple, a green paddy field.",
+        "mr": "मूल निसर्गातील रंग ओळखते आणि सांगते: लाल काजूचे बोंड, हिरवे भातशेत.",
+        "kok": "भुरगें सैमांतले रंग वळखता आनी सांगता: तांबडें काजूचें फळ, पाचवें भाताचें शेत."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_IA_3",
+      "domainCode": "IA",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 17,
+      "text": {
+        "en": "The child has favourites (a tree, an animal, a place) and holds on to them.",
+        "mr": "मुलाच्या आवडी ठाम असतात (एखादे झाड, प्राणी, जागा) आणि त्या सहज बदलत नाहीत.",
+        "kok": "भुरग्याच्यो आवडी थीर आसतात (एखादें झाड, जनावर, सुवात) आनी त्यो सहज बदलनात."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_N_3",
+      "domainCode": "N",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 18,
+      "text": {
+        "en": "The child notices changes in weather, tides and seasons: the monsoon coming, a tree flowering.",
+        "mr": "हवामान, भरती-ओहोटी आणि ऋतूंमधील बदल मुलाच्या लक्षात येतात: पावसाळा सुरू होणे, झाडाला फुले येणे.",
+        "kok": "हवामान, भरती-वोहटी आनी ऋतूंतले बदल भुरग्याच्या लक्षांत येतात: पावसाळो सुरू जावप, झाडाक फुलां येवप."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_L_3",
+      "domainCode": "L",
+      "ebaAnchor": "AGRICULTURE",
+      "displayOrder": 19,
+      "text": {
+        "en": "The child remembers rhymes and songs about rain, seasons or farming.",
+        "mr": "पाऊस, ऋतू किंवा शेतीबद्दलच्या कविता आणि गाणी मुलाच्या लक्षात राहतात.",
+        "kok": "पावस, ऋतू वा शेतकाम हांचेविशीं कवनां आनी गितां भुरग्याच्या उगडासाक उरतात."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_LM_3",
+      "domainCode": "LM",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 20,
+      "text": {
+        "en": "The child counts things outdoors: coconuts on a tree, birds on a wire, fish in a basket.",
+        "mr": "मूल बाहेरच्या गोष्टी मोजते: झाडावरचे नारळ, तारेवरचे पक्षी, टोपलीतले मासे.",
+        "kok": "भुरगें भायल्यो वस्तू मेजता: माडार आशिल्ले नाल्ल, तारेर बशिल्लीं सुकणीं, पाटल्यांतलें नुस्तें."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_S_3",
+      "domainCode": "S",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 21,
+      "text": {
+        "en": "The child finds their way around the school garden, a village path or the beach.",
+        "mr": "शाळेची बाग, गावातली वाट किंवा समुद्रकिनारा इथे मूल न चुकता वाट शोधते.",
+        "kok": "शाळेची बाग, गांवांतली वाट वा दर्यादेग हांगा भुरगें चुकनासतना वाट सोदता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_BK_3",
+      "domainCode": "BK",
+      "ebaAnchor": "AGRICULTURE",
+      "displayOrder": 22,
+      "text": {
+        "en": "The child quickly learns hands-on tasks: planting a seed, watering a pot, carrying a basket.",
+        "mr": "मूल हाताची कामे पटकन शिकते: बी लावणे, कुंडीला पाणी घालणे, टोपली उचलणे.",
+        "kok": "भुरगें हाताचीं कामां बेगीन शिकता: बीं लावप, कुंडयेक उदक घालप, पाटलो उखलप."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_M_3",
+      "domainCode": "M",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 23,
+      "text": {
+        "en": "The child remembers and sings songs or rhymes about animals, rain or seasons.",
+        "mr": "प्राणी, पाऊस किंवा ऋतूंबद्दलची गाणी आणि कविता मूल लक्षात ठेवून गाते.",
+        "kok": "जनावरां, पावस वा ऋतूंविशीं गितां आनी कवनां भुरगें उगडास दवरून गायता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_IP_3",
+      "domainCode": "IP",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 24,
+      "text": {
+        "en": "The child notices when a friend or an animal is hurt or left out, and helps.",
+        "mr": "मित्राला किंवा प्राण्याला लागले किंवा तो एकटा पडला तर मूल ते ओळखते आणि मदत करते.",
+        "kok": "इश्टाक वा जनावराक लागलें वा तें एकलें पडलें जाल्यार भुरगें तें वळखता आनी आदार करता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_LM_4",
+      "domainCode": "LM",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 25,
+      "text": {
+        "en": "The child asks \"why\" and \"how\": why it rains, how a seed becomes a tree.",
+        "mr": "मूल \"का\" आणि \"कसे\" विचारते: पाऊस का पडतो, बीचे झाड कसे होते.",
+        "kok": "भुरगें \"कित्याक\" आनी \"कशें\" विचारता: पावस कित्याक पडटा, बियाचें झाड कशें जाता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_S_4",
+      "domainCode": "S",
+      "ebaAnchor": "AGRICULTURE",
+      "displayOrder": 26,
+      "text": {
+        "en": "The child builds with sand, mud, stones or sticks, for example a sand house or a small dam.",
+        "mr": "मूल वाळू, माती, दगड किंवा काड्यांनी काही बांधते, उदा. वाळूचे घर किंवा छोटा बांध.",
+        "kok": "भुरगें रेंव, माती, फातर वा काठयांनी कितें तरी बांदता, देखीक रेंवेचें घर वा ल्हान बांद."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_BK_4",
+      "domainCode": "BK",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 27,
+      "text": {
+        "en": "The child likes to touch and feel things: tree bark, soil, leaves, shells, feathers.",
+        "mr": "मुलाला वस्तूंना स्पर्श करून पाहायला आवडते: झाडाची साल, माती, पाने, शिंपले, पिसे.",
+        "kok": "वस्तूंक हात लावन पळोवंक भुरग्याक आवडटा: झाडाची साल, माती, पानां, शिंपयो, पाखां."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_M_4",
+      "domainCode": "M",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 28,
+      "text": {
+        "en": "The child taps or claps a beat while working or playing outdoors.",
+        "mr": "बाहेर काम करताना किंवा खेळताना मूल ताल धरून टाळ्या किंवा थाप वाजवते.",
+        "kok": "भायर काम करतना वा खेळटना भुरगें तालार ताळयो वा थाप मारता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_IP_4",
+      "domainCode": "IP",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 29,
+      "text": {
+        "en": "The child easily talks to new children or adults during outdoor activities.",
+        "mr": "बाहेरच्या उपक्रमांत मूल नवीन मुलांशी किंवा मोठ्यांशी सहज बोलते.",
+        "kok": "भायल्या उपक्रमांनी भुरगें नव्या भुरग्यां कडेन वा व्हडल्यां कडेन सहज उलयता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_IA_4",
+      "domainCode": "IA",
+      "ebaAnchor": "AGRICULTURE",
+      "displayOrder": 30,
+      "text": {
+        "en": "The child knows what they are good at outdoors, for example prefers digging to climbing.",
+        "mr": "बाहेर आपल्याला काय चांगले जमते ते मुलाला माहीत असते, उदा. चढण्यापेक्षा खणणे आवडते.",
+        "kok": "भायर आपणाक कितें बरें जमता तें भुरग्याक खबर आसता, देखीक चडचे परस खणप आवडटा."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_N_4",
+      "domainCode": "N",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 31,
+      "text": {
+        "en": "The child likes going to the beach, paddy fields, coconut groves, rivers or hills.",
+        "mr": "मुलाला समुद्रकिनारा, भातशेती, माडांची बाग, नदी किंवा डोंगरावर जायला आवडते.",
+        "kok": "भुरग्याक दर्यादेग, भाताचीं शेतां, माडांचें भाट, न्हंय वा दोंगराचेर वचपाक आवडटा."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_L_4",
+      "domainCode": "L",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 32,
+      "text": {
+        "en": "The child asks many questions: why leaves fall, where birds go, how seeds grow.",
+        "mr": "मूल खूप प्रश्न विचारते: पाने का गळतात, पक्षी कुठे जातात, बी कसे उगवते.",
+        "kok": "भुरगें खूब प्रस्न विचारता: पानां कित्याक पडटात, सुकणीं खंय वतात, बीं कशें रुजता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_M_5",
+      "domainCode": "M",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 33,
+      "text": {
+        "en": "The child knows particular sounds: a koel's call, rain on the roof, the sea.",
+        "mr": "मूल ठरावीक आवाज ओळखते: कोकिळेची कुहू, छपरावरचा पाऊस, समुद्राची गाज.",
+        "kok": "भुरगें खाशेले आवाज वळखता: कोकिळेची कुहू, छपरार पडपी पावस, दर्याची गाज."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_IP_5",
+      "domainCode": "IP",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 34,
+      "text": {
+        "en": "The child is often asked by other children to join their outdoor games.",
+        "mr": "इतर मुले या मुलाला बाहेरच्या खेळात सामील व्हायला अनेकदा बोलावतात.",
+        "kok": "हेर भुरगीं ह्या भुरग्याक भायल्या खेळांत भाग घेवंक चड करून आपयतात."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_IA_5",
+      "domainCode": "IA",
+      "ebaAnchor": "AGRICULTURE",
+      "displayOrder": 35,
+      "text": {
+        "en": "The child stays calm after a setback: a plant dies, a fall, something does not work.",
+        "mr": "अडचण आली तरी मूल शांत राहते: रोप मेले, पडले किंवा काही जमले नाही.",
+        "kok": "आडखळ आयली तरी भुरगें शांत उरता: रोंप मेलें, पडलें वा कितें जमलें ना."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_N_5",
+      "domainCode": "N",
+      "ebaAnchor": "AGRICULTURE",
+      "displayOrder": 36,
+      "text": {
+        "en": "The child handles plants, soil and small creatures gently.",
+        "mr": "मूल रोपे, माती आणि लहान जीव हळुवारपणे हाताळते.",
+        "kok": "भुरगें रोंपां, माती आनी ल्हान जीव मोवाळपणान हाताळटा."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_L_5",
+      "domainCode": "L",
+      "ebaAnchor": "AGRICULTURE",
+      "displayOrder": 37,
+      "text": {
+        "en": "The child follows instructions in the garden or field without needing them repeated.",
+        "mr": "बागेत किंवा शेतात दिलेल्या सूचना मूल पुन्हा न सांगता पाळते.",
+        "kok": "बागेंत वा शेतांत दिल्ल्यो सुचोवण्यो भुरगें परत सांगल्या बगर पाळटा."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_LM_5",
+      "domainCode": "LM",
+      "ebaAnchor": "AGRICULTURE",
+      "displayOrder": 38,
+      "text": {
+        "en": "The child notices when a daily task is missed: the plant was not watered, the hens were not fed.",
+        "mr": "रोजचे काम चुकले तर मुलाच्या लक्षात येते: रोपाला पाणी घातले नाही, कोंबड्यांना खायला दिले नाही.",
+        "kok": "दिसाचें काम चुकलें जाल्यार भुरग्याच्या लक्षांत येता: रोंपाक उदक घालूंक ना, कोंबयांक खावंक दिवंक ना."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_S_5",
+      "domainCode": "S",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 39,
+      "text": {
+        "en": "The child can put together picture puzzles of animals, plants or nature scenes.",
+        "mr": "प्राणी, झाडे किंवा निसर्गदृश्यांची चित्र-कोडी मूल जुळवू शकते.",
+        "kok": "जनावरां, झाडां वा सैमाच्या दिसावांचीं चित्र-कोडीं भुरगें जुळोवंक शकता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_BK_5",
+      "domainCode": "BK",
+      "ebaAnchor": "AGRICULTURE",
+      "displayOrder": 40,
+      "text": {
+        "en": "The child has good balance and body control for their age during outdoor play.",
+        "mr": "बाहेर खेळताना वयाच्या मानाने मुलाचा तोल आणि शरीरावरचा ताबा चांगला असतो.",
+        "kok": "भायर खेळटना पिरायेच्या मानान भुरग्याचो तोल आनी कुडीचेर ताबो बरो आसता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_N_6",
+      "domainCode": "N",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 41,
+      "text": {
+        "en": "The child collects shells, stones, feathers or seeds and proudly shows them.",
+        "mr": "मूल शिंपले, दगड, पिसे किंवा बिया गोळा करते आणि अभिमानाने दाखवते.",
+        "kok": "भुरगें शिंपयो, फातर, पाखां वा बीं एकठांय करता आनी अभिमानान दाखयता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_L_6",
+      "domainCode": "L",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 42,
+      "text": {
+        "en": "The child likes looking at picture books or posters about animals and plants.",
+        "mr": "मुलाला प्राणी आणि झाडांची चित्रपुस्तके किंवा पोस्टर पाहायला आवडतात.",
+        "kok": "भुरग्याक जनावरां आनी झाडांचीं चित्रांपुस्तकां वा पोस्टरां पळोवंक आवडटात."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_LM_6",
+      "domainCode": "LM",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 43,
+      "text": {
+        "en": "The child enjoys matching games and puzzles using leaves, seeds or shells.",
+        "mr": "पाने, बिया किंवा शिंपले वापरून जोड्या लावण्याचे खेळ आणि कोडी मुलाला आवडतात.",
+        "kok": "पानां, बीं वा शिंपयो वापरून जोडयो लावपाचे खेळ आनी कोडीं भुरग्याक आवडटात."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_S_6",
+      "domainCode": "S",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 44,
+      "text": {
+        "en": "The child notices when something looks different: a dry plant, a new nest, a dark sky.",
+        "mr": "काही वेगळे दिसले तर मुलाच्या लक्षात येते: सुकलेले रोप, नवे घरटे, काळवंडलेले आकाश.",
+        "kok": "कितें वेगळें दिसलें जाल्यार भुरग्याच्या लक्षांत येता: सुकिल्लें रोंप, नवें घोंटें, काळखी जाल्लें आकाश."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_BK_6",
+      "domainCode": "BK",
+      "ebaAnchor": "AGRICULTURE",
+      "displayOrder": 45,
+      "text": {
+        "en": "The child enjoys digging soil, picking flowers, collecting shells or watering plants.",
+        "mr": "माती खणणे, फुले वेचणे, शिंपले गोळा करणे किंवा रोपांना पाणी घालणे मुलाला आवडते.",
+        "kok": "माती खणप, फुलां वेंचप, शिंपयो एकठांय करप वा रोंपांक उदक घालप भुरग्याक आवडटा."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_M_6",
+      "domainCode": "M",
+      "ebaAnchor": "AGRICULTURE",
+      "displayOrder": 46,
+      "text": {
+        "en": "The child enjoys making music with coconut shells, bamboo, seeds or sticks.",
+        "mr": "नारळाच्या करवंट्या, बांबू, बिया किंवा काड्यांनी संगीत वाजवायला मुलाला आवडते.",
+        "kok": "नाल्लाचीं करटां, वेळू, बीं वा काठयांनी संगीत वाजोवंक भुरग्याक आवडटा."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_IP_6",
+      "domainCode": "IP",
+      "ebaAnchor": "AGRICULTURE",
+      "displayOrder": 47,
+      "text": {
+        "en": "The child helps others in the garden or field: shows how to plant, shares a tool, carries things.",
+        "mr": "मूल बागेत किंवा शेतात इतरांना मदत करते: रोप कसे लावायचे ते दाखवते, अवजार देते, सामान उचलते.",
+        "kok": "भुरगें बागेंत वा शेतांत हेरांक आदार करता: रोंप कशें लावचें तें दाखयता, आयदन दिता, सामान उखलता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_IA_6",
+      "domainCode": "IA",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 48,
+      "text": {
+        "en": "The child looks after something living: a plant, a seed, a pet or a small creature.",
+        "mr": "मूल एखाद्या सजीवाची काळजी घेते: रोप, बी, पाळीव प्राणी किंवा छोटा जीव.",
+        "kok": "भुरगें एखाद्या जिवाची काळजी घेता: रोंप, बीं, पाळीव जनावर वा ल्हान जीव."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_S_7",
+      "domainCode": "S",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 49,
+      "text": {
+        "en": "The child points out things near and far: a hill, a bird on a branch, a crab on a rock.",
+        "mr": "मूल जवळच्या आणि दूरच्या गोष्टी दाखवते: डोंगर, फांदीवरचा पक्षी, खडकावरचा खेकडा.",
+        "kok": "भुरगें लागींच्यो आनी पयसुल्ल्यो वस्तू दाखयता: दोंगर, फांटयेर सुकणें, फातराचेर कुर्लो."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_BK_7",
+      "domainCode": "BK",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 50,
+      "text": {
+        "en": "The child acts out nature: flies like a bird, walks like a crab, grows like a tree.",
+        "mr": "मूल निसर्गाचा अभिनय करते: पक्ष्यासारखे उडते, खेकड्यासारखे चालते, झाडासारखे वाढते.",
+        "kok": "भुरगें सैमाचो अभिनय करता: सुकण्या भशेन उडटा, कुर्ल्या भशेन चलता, झाडा भशेन वाडटा."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_M_7",
+      "domainCode": "M",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 51,
+      "text": {
+        "en": "The child notices when a sound is new or different, like a strange bird call.",
+        "mr": "नवीन किंवा वेगळा आवाज, जसे अनोळखी पक्ष्याची हाक, मुलाच्या लक्षात येतो.",
+        "kok": "नवो वा वेगळो आवाज, जशी अनवळखी सुकण्याची साद, भुरग्याच्या लक्षांत येता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_IP_7",
+      "domainCode": "IP",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 52,
+      "text": {
+        "en": "The child sorts out small quarrels over things or space without an adult.",
+        "mr": "वस्तू किंवा जागेवरून झालेली छोटी भांडणे मूल मोठ्यांच्या मदतीशिवाय मिटवते.",
+        "kok": "वस्तू वा सुवातेवयल्यान जाल्लीं ल्हान झगडीं भुरगें व्हडल्यांच्या आदारा बगर सोडयता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_IA_7",
+      "domainCode": "IA",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 53,
+      "text": {
+        "en": "The child goes back again and again to the same spot, plant or bird.",
+        "mr": "मूल पुन्हा पुन्हा त्याच जागी, त्याच रोपाकडे किंवा त्याच पक्ष्याकडे जाते.",
+        "kok": "भुरगें परत परत त्याच सुवातेर, त्याच रोंपा कडेन वा त्याच सुकण्या कडेन वता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_N_7",
+      "domainCode": "N",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 54,
+      "text": {
+        "en": "The child notices how living things differ: leaf sizes, bird calls, spots on shells.",
+        "mr": "सजीवांमधील फरक मुलाच्या लक्षात येतो: पानांचे आकार, पक्ष्यांचे आवाज, शिंपल्यांवरचे ठिपके.",
+        "kok": "जिवां मदलो फरक भुरग्याच्या लक्षांत येता: पानांचे आकार, सुकण्यांचे आवाज, शिंपयांवयले ठिपके."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_L_7",
+      "domainCode": "L",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 55,
+      "text": {
+        "en": "The child can tell clearly, in words or signs, what they saw outdoors.",
+        "mr": "बाहेर काय पाहिले ते मूल शब्दांत किंवा खुणांनी स्पष्टपणे सांगू शकते.",
+        "kok": "भायर कितें पळयलें तें भुरगें उतरांनी वा खुणांनी स्पश्टपणान सांगूंक शकता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_LM_7",
+      "domainCode": "LM",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 56,
+      "text": {
+        "en": "The child can say what will happen next, for example that a seed needs water to grow.",
+        "mr": "पुढे काय होईल ते मूल सांगू शकते, उदा. बी उगवायला पाणी लागते.",
+        "kok": "फुडें कितें जातलें तें भुरगें सांगूंक शकता, देखीक बीं रुजपाक उदक जाय."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_IP_8",
+      "domainCode": "IP",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 57,
+      "text": {
+        "en": "The child changes what they do to suit others during group work outdoors.",
+        "mr": "बाहेर गटात काम करताना मूल इतरांच्या गरजेनुसार आपले वागणे बदलते.",
+        "kok": "भायर पंगडांत काम करतना भुरगें हेरांच्या गरजे प्रमाण आपली वागणूक बदलता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_IA_8",
+      "domainCode": "IA",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 58,
+      "text": {
+        "en": "The child stays focused on a nature task they chose (watching ants, collecting shells), even with noise around.",
+        "mr": "आजूबाजूला गोंगाट असला तरी मूल स्वतः निवडलेल्या कामात (मुंग्या पाहणे, शिंपले गोळा करणे) लक्ष देते.",
+        "kok": "भोंवतणी गडबड आसली तरी भुरगें आपूण वेंचिल्ल्या कामांत (मुयो पळोवप, शिंपयो एकठांय करप) लक्ष दिता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_N_8",
+      "domainCode": "N",
+      "ebaAnchor": "ENVIRONMENT",
+      "displayOrder": 59,
+      "text": {
+        "en": "The child is upset when nature is harmed: a dried-up plant, a trapped bird, litter on the beach.",
+        "mr": "निसर्गाला इजा झाली तर मूल अस्वस्थ होते: सुकलेले रोप, अडकलेला पक्षी, किनाऱ्यावरचा कचरा.",
+        "kok": "सैमाक लुकसाण जाल्यार भुरगें अस्वस्थ जाता: सुकिल्लें रोंप, आडकिल्लें सुकणें, दर्यादेगेर कचरो."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_L_8",
+      "domainCode": "L",
+      "ebaAnchor": "BIODIVERSITY",
+      "displayOrder": 60,
+      "text": {
+        "en": "The child makes up names, rhymes or word games about creatures and plants.",
+        "mr": "मूल प्राणी-पक्षी आणि झाडांबद्दल नवी नावे, यमक किंवा शब्दखेळ तयार करते.",
+        "kok": "भुरगें जिवाजंतू आनी झाडांविशीं नवीं नांवां, यमक वा उतरांचे खेळ तयार करता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": false
+    },
+    {
+      "itemKey": "EBA_OBS_LM_8",
+      "domainCode": "LM",
+      "ebaAnchor": "AGRICULTURE",
+      "displayOrder": 61,
+      "text": {
+        "en": "The child compares things: a bigger or smaller leaf, a heavier or lighter stone, more or fewer seeds.",
+        "mr": "मूल तुलना करते: मोठे-लहान पान, जड-हलका दगड, जास्त-कमी बिया.",
+        "kok": "भुरगें तुळा करता: व्हडलें-ल्हान पान, जड-हळू फातर, चड-उणीं बीं."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_S_8",
+      "domainCode": "S",
+      "ebaAnchor": "AGRICULTURE",
+      "displayOrder": 62,
+      "text": {
+        "en": "The child arranges leaves, flowers and stones to make pictures or a pretend garden.",
+        "mr": "मूल पाने, फुले आणि दगड मांडून चित्र किंवा खेळातली बाग तयार करते.",
+        "kok": "भुरगें पानां, फुलां आनी फातर मांडून चित्र वा खेळाची बाग तयार करता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_BK_8",
+      "domainCode": "BK",
+      "ebaAnchor": "AGRICULTURE",
+      "displayOrder": 63,
+      "text": {
+        "en": "The child keeps going at a physical task (digging, planting, building) until it is done.",
+        "mr": "खणणे, लावणे किंवा बांधणे असे काम पूर्ण होईपर्यंत मूल करत राहते.",
+        "kok": "खणप, लावप वा बांदप असलें काम पुराय जायसर भुरगें करीत उरता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    },
+    {
+      "itemKey": "EBA_OBS_M_8",
+      "domainCode": "M",
+      "ebaAnchor": "AGRICULTURE",
+      "displayOrder": 64,
+      "text": {
+        "en": "The child uses a tune or rhythm to remember things, such as bird names or steps for planting.",
+        "mr": "पक्ष्यांची नावे किंवा रोप लावण्याच्या पायऱ्या लक्षात ठेवायला मूल चाल किंवा ताल वापरते.",
+        "kok": "सुकण्यांचीं नांवां वा रोंप लावपाच्यो पांवड्यो उगडासाक दवरपाक भुरगें चाल वा ताल वापरता."
+      },
+      "stages": [
+        "Foundational",
+        "Preparatory",
+        "Middle",
+        "Secondary",
+        "Post-Secondary"
+      ],
+      "format": "TEXT",
+      "inSessionSet": true
+    }
+  ],
+  "sessionSet": {
+    "status": "PROPOSED: URF to confirm",
+    "purpose": "A short version for Trajectory's observation checklist: statements an observer can see in one EBA session. Three per intelligence.",
+    "itemKeys": [
+      "EBA_OBS_LM_1",
+      "EBA_OBS_M_1",
+      "EBA_OBS_N_1",
+      "EBA_OBS_IP_2",
+      "EBA_OBS_IA_2",
+      "EBA_OBS_L_2",
+      "EBA_OBS_LM_3",
+      "EBA_OBS_S_3",
+      "EBA_OBS_BK_3",
+      "EBA_OBS_S_4",
+      "EBA_OBS_BK_4",
+      "EBA_OBS_M_4",
+      "EBA_OBS_IA_5",
+      "EBA_OBS_N_5",
+      "EBA_OBS_L_5",
+      "EBA_OBS_IP_6",
+      "EBA_OBS_N_7",
+      "EBA_OBS_L_7",
+      "EBA_OBS_IP_8",
+      "EBA_OBS_IA_8",
+      "EBA_OBS_LM_8",
+      "EBA_OBS_S_8",
+      "EBA_OBS_BK_8",
+      "EBA_OBS_M_8"
+    ]
+  },
+  "shadeNotes": {
+    "status": "URF draft. Project D (Ability Atlas) supplies the final notes on how each Shade may show each intelligence.",
+    "rule": "Answer about the intelligence, not the usual way of showing it.",
+    "notes": [
+      {
+        "shade": "purpleHEAR",
+        "domainCode": "L",
+        "text": {
+          "en": "ISL signing, writing and drawing count as Linguistic."
+        }
+      },
+      {
+        "shade": "purpleHEAR",
+        "domainCode": "M",
+        "text": {
+          "en": "Rhythm felt through vibration, movement or a visual beat counts as Musical."
+        }
+      },
+      {
+        "shade": "purpleVISION",
+        "domainCode": "S",
+        "text": {
+          "en": "Arranging and mapping by touch counts as Spatial."
+        }
+      },
+      {
+        "shade": "purpleVISION",
+        "domainCode": "N",
+        "text": {
+          "en": "Identifying by texture, smell or sound counts as Naturalist."
+        }
+      },
+      {
+        "shade": "purpleVOICE",
+        "domainCode": "L",
+        "text": {
+          "en": "Signing, pointing and choosing picture cards count as Linguistic."
+        }
+      },
+      {
+        "shade": "purpleVOICE",
+        "domainCode": "IP",
+        "text": {
+          "en": "Leading or helping by gesture counts as Interpersonal."
+        }
+      },
+      {
+        "shade": "purpleMIND",
+        "domainCode": "IP",
+        "text": {
+          "en": "Working calmly alongside peers counts as Interpersonal; eye contact is not required."
+        }
+      },
+      {
+        "shade": "purpleMIND",
+        "domainCode": "IA",
+        "text": {
+          "en": "A new or noisy setting can change a whole day: note it before answering."
+        }
+      },
+      {
+        "shade": "purpleID",
+        "domainCode": "LM",
+        "text": {
+          "en": "Repeating a sequence correctly and keeping to a routine count as Logical-Mathematical."
+        }
+      },
+      {
+        "shade": "purpleID",
+        "domainCode": "L",
+        "text": {
+          "en": "Allow extra time to respond before answering about Linguistic statements."
+        }
+      },
+      {
+        "shade": "purpleLD",
+        "domainCode": "L",
+        "text": {
+          "en": "Spoken, drawn and hands-on answers count fully; reading or writing is never the intelligence itself."
+        }
+      },
+      {
+        "shade": "purpleLD",
+        "domainCode": "LM",
+        "text": {
+          "en": "Counting and comparing with objects count as fully as on paper."
+        }
+      },
+      {
+        "shade": "purplePHYSICAL",
+        "domainCode": "BK",
+        "text": {
+          "en": "Judge control and care within the student's own range of movement and adapted tools, not speed or strength."
+        }
+      },
+      {
+        "shade": "purplePHYSICAL",
+        "domainCode": "S",
+        "text": {
+          "en": "Directing someone else to place or build counts as Spatial."
+        }
+      }
+    ]
+  },
+  "samplePersonas": {
+    "note": "Synthetic personas carry demonstration student IDs from Project O's format (school code DEM). Real students get their IDs from O.",
+    "examples": [
+      "GA-05-DEM-00101-4",
+      "GA-05-DEM-00107-1"
+    ]
+  }
+}

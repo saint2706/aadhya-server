@@ -8,9 +8,10 @@ import { Relationships } from '../entities/relationships.entity';
 describe('PersonController', () => {
   let controller: PersonController;
 
-  const mockRepository = {
+  const mockPersonRepository = {
     create: jest.fn(),
     save: jest.fn(),
+    find: jest.fn(),
     findOne: jest.fn(),
     preload: jest.fn(),
     createQueryBuilder: jest.fn(() => ({
@@ -24,18 +25,26 @@ describe('PersonController', () => {
     })),
   };
 
+  const mockRelationshipsRepository = {
+    create: jest.fn(),
+    save: jest.fn(),
+    find: jest.fn(),
+    findOne: jest.fn(),
+  };
+
   beforeEach(async () => {
+    jest.clearAllMocks();
     const module: TestingModule = await Test.createTestingModule({
       controllers: [PersonController],
       providers: [
         PersonService,
         {
           provide: getRepositoryToken(Person),
-          useValue: mockRepository,
+          useValue: mockPersonRepository,
         },
         {
           provide: getRepositoryToken(Relationships),
-          useValue: mockRepository,
+          useValue: mockRelationshipsRepository,
         },
       ],
     }).compile();

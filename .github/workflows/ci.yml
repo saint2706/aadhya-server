@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+
+jobs:
+  verify:
+    name: Build, Test, Lint & Format
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Enable corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build application
+        run: pnpm run build
+
+      - name: Run unit tests
+        run: pnpm exec jest --ci
+
+      - name: Check ESLint on Lens & repaired files
+        run: >-
+          pnpm exec eslint
+          src/lens/**/*.ts
+          src/entities/lens-*.ts
+          src/migrations/1768500500000-CreateLensTables.ts
+          src/common/filters/global-exception.filter*.ts
+          src/app.controller.spec.ts
+          src/app.module.ts
+          src/person/person.service.spec.ts
+          src/person/person.controller.spec.ts
+
+      - name: Check Prettier on Lens & repaired files
+        run: >-
+          pnpm exec prettier --check
+          src/lens/**/*.ts
+          src/entities/lens-*.ts
+          src/migrations/1768500500000-CreateLensTables.ts
+          src/common/filters/global-exception.filter*.ts
+          src/app.controller.spec.ts
+          src/app.module.ts
+          src/person/person.service.spec.ts
+          src/person/person.controller.spec.ts

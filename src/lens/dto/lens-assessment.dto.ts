@@ -1,14 +1,19 @@
+import { Transform } from 'class-transformer';
 import {
+  IsIn,
   IsInt,
   IsNotEmpty,
   IsOptional,
   IsString,
-  Matches,
+  IsUUID,
   Max,
   MaxLength,
   Min,
+  registerDecorator,
+  ValidationArguments,
+  ValidationOptions,
 } from 'class-validator';
-import { ID_FORMAT_REGEX } from '../project-o.service';
+import { validateStudentId } from '../project-o.service';
 
 export const LENS_RESPONDENT_ROLES = ['SELF', 'TEACHER', 'PARENT', 'FACILITATOR'] as const;
 export type LensRespondentRole = (typeof LENS_RESPONDENT_ROLES)[number];
@@ -25,54 +30,106 @@ export const LENS_NEP_STAGES = [
 ] as const;
 export type LensNepStage = (typeof LENS_NEP_STAGES)[number];
 
+const trimValue = ({ value }: { value: unknown }) =>
+  typeof value === 'string' ? value.trim() : value;
+
+const trimUpperValue = ({ value }: { value: unknown }) =>
+  typeof value === 'string' ? value.trim().toUpperCase() : value;
+
+export function mapUiLocaleToLensLanguage(locale?: string): LensLanguageCode {
+  if (!locale || typeof locale !== 'string') {
+    return 'en';
+  }
+  const normalized = locale.trim().toLowerCase().split(/[-_]/)[0];
+  if (normalized === 'mr') {
+    return 'mr';
+  }
+  if (normalized === 'kok') {
+    return 'kok';
+  }
+  return 'en';
+}
+
+export function IsValidStudentId(validationOptions?: ValidationOptions) {
+  return (object: object, propertyName: string) => {
+    registerDecorator({
+      name: 'isValidStudentId',
+      target: object.constructor,
+      propertyName,
+      options: validationOptions,
+      validator: {
+        validate(value: unknown) {
+          return typeof value === 'string' && validateStudentId(value).ok;
+        },
+        defaultMessage(args: ValidationArguments) {
+          if (typeof args.value !== 'string') {
+            return `${args.property} must match STATE-RTO-SCHOOL-SERIAL-CHECK`;
+          }
+          const res = validateStudentId(args.value);
+          return res.errors.join('; ') || `${args.property} is invalid`;
+        },
+      },
+    });
+  };
+}
+
 export class StartLensAssessmentDto {
+  @Transform(trimValue)
   @IsString()
   @IsNotEmpty()
   @MaxLength(32)
   instrumentCode: string;
 
-  @IsString()
-  @IsNotEmpty()
+  @IsUUID()
   subjectPersonId: string;
 
   @IsOptional()
+  @Transform(trimUpperValue)
   @IsString()
-  @Matches(ID_FORMAT_REGEX, {
-    message: 'subjectStudentId must match STATE-RTO-SCHOOL-SERIAL-CHECK',
-  })
+  @IsValidStudentId()
   subjectStudentId?: string;
 
-  @IsString()
-  @IsNotEmpty()
+  @Transform(trimUpperValue)
+  @IsIn(LENS_RESPONDENT_ROLES)
   respondentRole: LensRespondentRole;
 
+  @Transform(trimValue)
   @IsString()
   @IsNotEmpty()
   @MaxLength(16)
   observerCode: string;
 
   @IsOptional()
-  @IsString()
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim().toLowerCase() : value))
+  @IsIn(LENS_LANGUAGES)
   language?: LensLanguageCode = 'en';
 
   @IsOptional()
+  @Transform(trimValue)
   @IsString()
+  @IsNotEmpty()
   @MaxLength(120)
   schoolName?: string;
 
   @IsOptional()
-  @IsString()
+  @Transform(trimValue)
+  @IsIn(LENS_NEP_STAGES)
   nepStage?: LensNepStage;
 }
 
 export class SubmitLensAnswerDto {
-  @IsString()
-  @IsNotEmpty()
+  @IsUUID()
   assessmentId: string;
 
+  @Transform(trimValue)
   @IsString()
   @IsNotEmpty()
-  activityId: string;
+  @MaxLength(64)
+  itemKey: string;
+
+  @IsOptional()
+  @IsUUID()
+  activityId?: string;
 
   @IsInt()
   @Min(1)
@@ -81,7 +138,6 @@ export class SubmitLensAnswerDto {
 }
 
 export class CompleteLensAssessmentDto {
-  @IsString()
-  @IsNotEmpty()
+  @IsUUID()
   assessmentId: string;
 }

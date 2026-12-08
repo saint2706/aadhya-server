@@ -30,5 +30,17 @@ describe('AppController', () => {
     it('should return "Server is Running"', () => {
       expect(appController.getServerUp()).toBe('Server is Running');
     });
+
+    it('should return "ok" from getHealthCheck', () => {
+      expect(appController.getHealthCheck()).toBe('ok');
+    });
+
+    it('should return database info from checkDb', async () => {
+      await expect(appController.checkDb()).resolves.toEqual({
+        message: 'DB connected successfully',
+        database: 'test',
+        port: 5432,
+      });
+    });
   });
 });
