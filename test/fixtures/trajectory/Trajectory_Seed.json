@@ -1,0 +1,1058 @@
+{
+  "note": "Synthetic sample data. P-01 to P-12 are invented students; P-07 and the like are short labels for this sample only. In the system every student is known by the student ID that Project O issues (studentId). Profiles are in percent (0-100). Observation scores are 0-3 per intelligence. Fixtures F1 to F9 use 'observations' only; F10 to F15 add 'laterObservations', 'lensResults' and 'overrides'.",
+  "intelligenceCodes": {
+    "spa": "Spatial",
+    "kin": "Bodily-Kinesthetic",
+    "log": "Logical-Mathematical",
+    "lin": "Linguistic",
+    "mus": "Musical",
+    "inter": "Interpersonal",
+    "intra": "Intrapersonal",
+    "nat": "Naturalist"
+  },
+  "lensCodeMap": {
+    "S": "spa",
+    "BK": "kin",
+    "LM": "log",
+    "L": "lin",
+    "M": "mus",
+    "IP": "inter",
+    "IA": "intra",
+    "N": "nat"
+  },
+  "observationScale": {
+    "0": "Not engaged in this way today",
+    "1": "A glimpse: tried briefly",
+    "2": "Engaged: took part with interest",
+    "3": "Absorbed or leading",
+    "blank": "Not seen today (does not change the profile)"
+  },
+  "sessions": {
+    "S1": {
+      "title": "Seed to Plate",
+      "ebaArea": "Agriculture",
+      "roles": {
+        "Filler": {
+          "kin": 0.8,
+          "nat": 0.4,
+          "inter": 0.2
+        },
+        "Sower": {
+          "kin": 0.6,
+          "nat": 0.8,
+          "intra": 0.3
+        },
+        "Waterer & checker": {
+          "nat": 0.8,
+          "intra": 0.6,
+          "log": 0.3
+        },
+        "Chart keeper": {
+          "log": 0.7,
+          "spa": 0.5,
+          "lin": 0.3
+        }
+      }
+    },
+    "S2": {
+      "title": "Unwaste It",
+      "ebaArea": "Environment",
+      "roles": {
+        "Sorter": {
+          "log": 0.8,
+          "spa": 0.6
+        },
+        "Maker": {
+          "kin": 0.9,
+          "spa": 0.5
+        },
+        "Designer": {
+          "spa": 0.9,
+          "intra": 0.3,
+          "kin": 0.2
+        },
+        "Presenter": {
+          "inter": 0.7,
+          "lin": 0.6
+        }
+      }
+    },
+    "S3": {
+      "title": "Forest Detectives",
+      "ebaArea": "Biodiversity",
+      "roles": {
+        "Spotter": {
+          "nat": 0.9,
+          "spa": 0.4
+        },
+        "Leaf artist": {
+          "spa": 0.7,
+          "kin": 0.5
+        },
+        "Namer": {
+          "lin": 0.8,
+          "nat": 0.4
+        },
+        "Mapper": {
+          "spa": 0.8,
+          "log": 0.4
+        }
+      }
+    },
+    "S4": {
+      "title": "The Seaweed Tank",
+      "ebaArea": "Biodiversity",
+      "roles": {
+        "Measurer": {
+          "log": 0.9,
+          "spa": 0.3
+        },
+        "Tank carer": {
+          "kin": 0.6,
+          "intra": 0.6,
+          "nat": 0.6
+        },
+        "Recorder": {
+          "lin": 0.5,
+          "log": 0.5,
+          "spa": 0.4
+        }
+      }
+    },
+    "S5": {
+      "title": "Sky Watch",
+      "ebaArea": "Environment",
+      "roles": {
+        "Board setter": {
+          "log": 0.6,
+          "spa": 0.7
+        },
+        "Body-check leader": {
+          "intra": 0.8,
+          "inter": 0.5
+        },
+        "Explainer": {
+          "lin": 0.7,
+          "inter": 0.7
+        }
+      }
+    },
+    "S6": {
+      "title": "Our Nature Story",
+      "ebaArea": "All three",
+      "roles": {
+        "Illustrator": {
+          "spa": 0.9,
+          "kin": 0.3
+        },
+        "Song maker": {
+          "mus": 0.9,
+          "inter": 0.3
+        },
+        "Storyteller": {
+          "lin": 0.8,
+          "inter": 0.5
+        },
+        "Model builder": {
+          "kin": 0.8,
+          "spa": 0.6
+        }
+      }
+    }
+  },
+  "students": [
+    {
+      "code": "P-01",
+      "studentId": "GA-05-DEM-00101-4",
+      "gender": 2,
+      "birthYear": 2010,
+      "shades": [
+        {
+          "shade": "purpleHEAR",
+          "sub": []
+        }
+      ],
+      "base": {
+        "spa": 82,
+        "kin": 75,
+        "log": 55,
+        "lin": 30,
+        "mus": 20,
+        "inter": 60,
+        "intra": 50,
+        "nat": 70
+      }
+    },
+    {
+      "code": "P-02",
+      "studentId": "GA-05-DEM-00102-2",
+      "gender": 1,
+      "birthYear": 2011,
+      "shades": [
+        {
+          "shade": "purpleVISION",
+          "sub": []
+        }
+      ],
+      "base": {
+        "spa": 25,
+        "kin": 60,
+        "log": 65,
+        "lin": 80,
+        "mus": 88,
+        "inter": 70,
+        "intra": 55,
+        "nat": 45
+      }
+    },
+    {
+      "code": "P-03",
+      "studentId": "GA-05-DEM-00103-0",
+      "gender": 2,
+      "birthYear": 2009,
+      "shades": [
+        {
+          "shade": "purpleMIND",
+          "sub": []
+        }
+      ],
+      "base": {
+        "spa": 70,
+        "kin": 45,
+        "log": 85,
+        "lin": 35,
+        "mus": 40,
+        "inter": 25,
+        "intra": 60,
+        "nat": 65
+      }
+    },
+    {
+      "code": "P-04",
+      "studentId": "GA-05-DEM-00104-8",
+      "gender": 1,
+      "birthYear": 2012,
+      "shades": [
+        {
+          "shade": "purpleID",
+          "sub": []
+        }
+      ],
+      "base": {
+        "spa": 50,
+        "kin": 80,
+        "log": 30,
+        "lin": 40,
+        "mus": 65,
+        "inter": 75,
+        "intra": 45,
+        "nat": 72
+      }
+    },
+    {
+      "code": "P-05",
+      "studentId": "GA-05-DEM-00105-5",
+      "gender": 2,
+      "birthYear": 2010,
+      "shades": [
+        {
+          "shade": "purpleLD",
+          "sub": []
+        }
+      ],
+      "base": {
+        "spa": 78,
+        "kin": 70,
+        "log": 40,
+        "lin": 35,
+        "mus": 55,
+        "inter": 65,
+        "intra": 50,
+        "nat": 60
+      }
+    },
+    {
+      "code": "P-06",
+      "studentId": "GA-05-DEM-00106-3",
+      "gender": 1,
+      "birthYear": 2008,
+      "shades": [
+        {
+          "shade": "purplePHYSICAL",
+          "sub": []
+        }
+      ],
+      "base": {
+        "spa": 60,
+        "kin": 30,
+        "log": 78,
+        "lin": 75,
+        "mus": 50,
+        "inter": 70,
+        "intra": 65,
+        "nat": 55
+      }
+    },
+    {
+      "code": "P-07",
+      "studentId": "GA-05-DEM-00107-1",
+      "gender": 1,
+      "birthYear": 2010,
+      "shades": [
+        {
+          "shade": "purpleHEAR",
+          "sub": []
+        }
+      ],
+      "base": {
+        "spa": 65,
+        "kin": 82,
+        "log": 45,
+        "lin": 25,
+        "mus": 15,
+        "inter": 55,
+        "intra": 70,
+        "nat": 85
+      }
+    },
+    {
+      "code": "P-08",
+      "studentId": "GA-05-DEM-00108-9",
+      "gender": 2,
+      "birthYear": 2011,
+      "shades": [
+        {
+          "shade": "purpleVOICE",
+          "sub": []
+        }
+      ],
+      "base": {
+        "spa": 80,
+        "kin": 65,
+        "log": 60,
+        "lin": 30,
+        "mus": 45,
+        "inter": 40,
+        "intra": 75,
+        "nat": 50
+      }
+    },
+    {
+      "code": "P-09",
+      "studentId": "GA-05-DEM-00109-7",
+      "gender": 1,
+      "birthYear": 2009,
+      "shades": [
+        {
+          "shade": "purpleMIND",
+          "sub": []
+        }
+      ],
+      "base": {
+        "spa": 55,
+        "kin": 50,
+        "log": 70,
+        "lin": 45,
+        "mus": 80,
+        "inter": 30,
+        "intra": 55,
+        "nat": 60
+      }
+    },
+    {
+      "code": "P-10",
+      "studentId": "GA-05-DEM-00110-5",
+      "gender": 2,
+      "birthYear": 2012,
+      "shades": [
+        {
+          "shade": "purpleID",
+          "sub": []
+        }
+      ],
+      "base": {
+        "spa": 45,
+        "kin": 75,
+        "log": 35,
+        "lin": 50,
+        "mus": 60,
+        "inter": 85,
+        "intra": 40,
+        "nat": 55
+      }
+    },
+    {
+      "code": "P-11",
+      "studentId": "GA-05-DEM-00111-3",
+      "gender": 1,
+      "birthYear": 2010,
+      "shades": [
+        {
+          "shade": "purpleLD",
+          "sub": []
+        }
+      ],
+      "base": {
+        "spa": 72,
+        "kin": 60,
+        "log": 50,
+        "lin": 40,
+        "mus": 35,
+        "inter": 60,
+        "intra": 45,
+        "nat": 78
+      }
+    },
+    {
+      "code": "P-12",
+      "studentId": "GA-05-DEM-00112-1",
+      "gender": 2,
+      "birthYear": 2008,
+      "shades": [
+        {
+          "shade": "purpleHEAR",
+          "sub": []
+        }
+      ],
+      "base": {
+        "spa": 75,
+        "kin": 70,
+        "log": 65,
+        "lin": 30,
+        "mus": 20,
+        "inter": 50,
+        "intra": 60,
+        "nat": 58
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": 1,
+      "date": "2026-11-24",
+      "session": "S1",
+      "code": "P-07",
+      "role": "Waterer & checker",
+      "scores": {
+        "nat": 3,
+        "intra": 3,
+        "kin": 2
+      },
+      "note": "Came back twice to check the pots without being asked.",
+      "observer": "T-A",
+      "observerRole": "Teacher",
+      "profileHidden": true,
+      "source": "session"
+    },
+    {
+      "id": 2,
+      "date": "2026-11-24",
+      "session": "S1",
+      "code": "P-03",
+      "role": "Chart keeper",
+      "scores": {
+        "log": 3,
+        "spa": 2
+      },
+      "note": "Corrected the card sequence for two others.",
+      "observer": "T-A",
+      "observerRole": "Teacher",
+      "profileHidden": true,
+      "source": "session"
+    },
+    {
+      "id": 3,
+      "date": "2026-11-24",
+      "session": "S1",
+      "code": "P-04",
+      "role": "Sower",
+      "scores": {
+        "kin": 3,
+        "nat": 3,
+        "inter": 2
+      },
+      "note": "Very careful spacing of seeds.",
+      "observer": "T-A",
+      "observerRole": "Teacher",
+      "profileHidden": true,
+      "source": "session"
+    },
+    {
+      "id": 4,
+      "date": "2026-11-24",
+      "session": "S1",
+      "code": "P-11",
+      "role": "Waterer & checker",
+      "scores": {
+        "nat": 3,
+        "intra": 2
+      },
+      "note": "",
+      "observer": "T-A",
+      "observerRole": "Teacher",
+      "profileHidden": true,
+      "source": "session"
+    },
+    {
+      "id": 5,
+      "date": "2026-11-25",
+      "session": "S5",
+      "code": "P-02",
+      "role": "Explainer",
+      "scores": {
+        "lin": 3,
+        "inter": 3,
+        "intra": 2
+      },
+      "note": "Explained the air colour to the class in words and touch.",
+      "observer": "T-B",
+      "observerRole": "Teacher",
+      "profileHidden": true,
+      "source": "session"
+    },
+    {
+      "id": 6,
+      "date": "2026-11-25",
+      "session": "S5",
+      "code": "P-09",
+      "role": "Board setter",
+      "scores": {
+        "log": 2,
+        "spa": 1,
+        "mus": 3
+      },
+      "note": "Made up a short weather song while setting the board.",
+      "observer": "T-B",
+      "observerRole": "Teacher",
+      "profileHidden": true,
+      "source": "session"
+    },
+    {
+      "id": 7,
+      "date": "2026-12-01",
+      "session": "S2",
+      "code": "P-01",
+      "role": "Designer",
+      "scores": {
+        "spa": 3,
+        "kin": 2
+      },
+      "note": "Chose a colour pairing others copied.",
+      "observer": "T-A",
+      "observerRole": "Teacher",
+      "profileHidden": true,
+      "source": "session"
+    },
+    {
+      "id": 8,
+      "date": "2026-12-01",
+      "session": "S2",
+      "code": "P-08",
+      "role": "Maker",
+      "scores": {
+        "kin": 2,
+        "spa": 3,
+        "intra": 3
+      },
+      "note": "Worked alone for 30 minutes, fully absorbed.",
+      "observer": "T-A",
+      "observerRole": "Teacher",
+      "profileHidden": true,
+      "source": "session"
+    },
+    {
+      "id": 9,
+      "date": "2026-12-01",
+      "session": "S2",
+      "code": "P-10",
+      "role": "Presenter",
+      "scores": {
+        "inter": 3,
+        "lin": 2
+      },
+      "note": "",
+      "observer": "T-A",
+      "observerRole": "Teacher",
+      "profileHidden": true,
+      "source": "session"
+    },
+    {
+      "id": 10,
+      "date": "2026-12-01",
+      "session": "S2",
+      "code": "P-05",
+      "role": "Maker",
+      "scores": {
+        "kin": 3,
+        "spa": 2
+      },
+      "note": "",
+      "observer": "T-A",
+      "observerRole": "Teacher",
+      "profileHidden": true,
+      "source": "session"
+    },
+    {
+      "id": 11,
+      "date": "2026-12-03",
+      "session": "S4",
+      "code": "P-06",
+      "role": "Measurer",
+      "scores": {
+        "log": 3,
+        "lin": 2
+      },
+      "note": "Read the thermometer for everyone.",
+      "observer": "T-B",
+      "observerRole": "Teacher",
+      "profileHidden": true,
+      "source": "session"
+    },
+    {
+      "id": 12,
+      "date": "2026-12-03",
+      "session": "S4",
+      "code": "P-12",
+      "role": "Tank carer",
+      "scores": {
+        "nat": 2,
+        "intra": 2,
+        "kin": 2
+      },
+      "note": "",
+      "observer": "T-B",
+      "observerRole": "Teacher",
+      "profileHidden": true,
+      "source": "session"
+    },
+    {
+      "id": 13,
+      "date": "2026-12-08",
+      "session": "S3",
+      "code": "P-08",
+      "role": "Namer",
+      "scores": {
+        "lin": 0,
+        "nat": 1
+      },
+      "note": "Did not say the plant names aloud. Signed two of them to a friend: should that have counted?",
+      "observer": "T-B",
+      "observerRole": "Teacher",
+      "profileHidden": true,
+      "source": "session"
+    }
+  ],
+  "conditions": [
+    {
+      "id": 1,
+      "date": "2026-11-26",
+      "type": "Heat",
+      "codes": [
+        "P-04",
+        "P-10"
+      ],
+      "what": "Afternoon garden session too hot. P-04 tired, P-10 restless.",
+      "adjust": "Moved watering to 9 am. Shade and water breaks every 15 minutes."
+    },
+    {
+      "id": 2,
+      "date": "2026-12-02",
+      "type": "Heavy rain",
+      "codes": [
+        "P-06"
+      ],
+      "what": "Transport delayed; missed the start of The Seaweed Tank.",
+      "adjust": "Repeated the measuring step one-to-one the next day."
+    }
+  ],
+  "parameters": {
+    "asOf": "2026-11-24",
+    "decidedBy": "URF, cross-project change register",
+    "strongMinPct": 70,
+    "developingMinPct": 40,
+    "minObservers": 2,
+    "agreeWithin": 1,
+    "smallGroupMin": 5,
+    "overrideConfirmer": "School Administrator",
+    "driftFlag": 0.5,
+    "lensDefaultMax": 40,
+    "notes": {
+      "driftFlag": "URF first draft: an observer whose scores sit 0.5 or more above or below the model's expectation, on average, for one group of students is flagged for a calibration conversation."
+    }
+  },
+  "laterObservations": [
+    {
+      "id": 14,
+      "date": "2026-12-10",
+      "session": "S3",
+      "code": "P-07",
+      "role": "Spotter",
+      "observer": "T-B",
+      "observerRole": "Teacher",
+      "profileHidden": true,
+      "source": "session",
+      "scores": {
+        "nat": 2,
+        "spa": 2
+      },
+      "note": "Found four leaf types on the trail."
+    },
+    {
+      "id": 15,
+      "date": "2026-12-10",
+      "session": "S3",
+      "code": "P-07",
+      "role": "Spotter",
+      "observer": "T-C",
+      "observerRole": "Teacher",
+      "profileHidden": false,
+      "source": "session",
+      "scores": {
+        "kin": 3
+      },
+      "note": "Scored after seeing the twin's profile."
+    },
+    {
+      "id": 16,
+      "date": "2026-12-12",
+      "session": "S3",
+      "code": "P-08",
+      "role": "Namer",
+      "observer": "T-A",
+      "observerRole": "Teacher",
+      "profileHidden": true,
+      "source": "session",
+      "scores": {
+        "lin": 2,
+        "nat": 2
+      },
+      "note": "Signed the plant names to the group."
+    },
+    {
+      "id": 17,
+      "date": "2026-12-15",
+      "session": "S4",
+      "code": "P-06",
+      "role": "Measurer",
+      "observer": "T-A",
+      "observerRole": "Teacher",
+      "profileHidden": true,
+      "source": "session",
+      "scores": {
+        "log": 2,
+        "spa": 1
+      },
+      "note": ""
+    },
+    {
+      "id": 18,
+      "date": "2027-01-14",
+      "code": "P-06",
+      "observer": "TW-01",
+      "observerRole": "TwinWorks rehearsal",
+      "profileHidden": true,
+      "source": "rehearsal",
+      "task": "Weigh and log a seaweed batch on a rehearsal bench",
+      "scores": {
+        "log": 3,
+        "kin": 2
+      },
+      "note": "Rehearsal result sent by Project C."
+    },
+    {
+      "id": 19,
+      "date": "2026-12-10",
+      "session": "S3",
+      "code": "P-04",
+      "role": "Spotter",
+      "observer": "T-B",
+      "observerRole": "Teacher",
+      "profileHidden": true,
+      "source": "session",
+      "scores": {
+        "nat": 3,
+        "spa": 2
+      },
+      "note": ""
+    },
+    {
+      "id": 20,
+      "date": "2026-12-10",
+      "session": "S3",
+      "code": "P-11",
+      "role": "Spotter",
+      "observer": "T-B",
+      "observerRole": "Teacher",
+      "profileHidden": true,
+      "source": "session",
+      "scores": {
+        "nat": 3
+      },
+      "note": ""
+    },
+    {
+      "id": 21,
+      "date": "2026-12-15",
+      "session": "S1",
+      "code": "P-07",
+      "role": "Waterer & checker",
+      "observer": "T-B",
+      "observerRole": "Teacher",
+      "profileHidden": true,
+      "source": "session",
+      "scores": {
+        "nat": 3,
+        "intra": 2
+      },
+      "note": "Checked every pot and moved two into shade."
+    }
+  ],
+  "lensResults": [
+    {
+      "code": "P-02",
+      "date": "2027-02-05",
+      "instrumentVersion": "Lens (sample)",
+      "nepStage": "Middle",
+      "format": "self-report",
+      "respondent": "student",
+      "max": 40,
+      "scores": {
+        "S": 16,
+        "BK": 24,
+        "LM": 26,
+        "L": 32,
+        "M": 35,
+        "IP": 28,
+        "IA": 22,
+        "N": 18
+      }
+    },
+    {
+      "code": "P-04",
+      "date": "2027-02-05",
+      "instrumentVersion": "Lens pictorial (sample, future enhancement of Project A)",
+      "nepStage": "Preparatory",
+      "format": "pictorial",
+      "respondent": "student with teacher",
+      "max": 20,
+      "scores": {
+        "S": 10,
+        "BK": 16,
+        "LM": 6,
+        "L": 8,
+        "M": 13,
+        "IP": 15,
+        "IA": 9,
+        "N": 14
+      }
+    }
+  ],
+  "overrides": [
+    {
+      "id": "OV-1",
+      "code": "P-07",
+      "k": "lin",
+      "modelValue": 25,
+      "value": 45,
+      "reason": "Signs fluently with peers in ISL; Linguistic was scored only on speech.",
+      "by": "T-A",
+      "byRole": "Teacher",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "OV-2",
+      "code": "P-03",
+      "k": "inter",
+      "modelValue": 25,
+      "value": 15,
+      "reason": "Withdrew from group tasks all week.",
+      "by": "T-B",
+      "byRole": "Teacher",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "OV-3",
+      "code": "P-02",
+      "k": "spa",
+      "modelValue": 25,
+      "value": 45,
+      "reason": "Arranges and maps the garden beds by touch.",
+      "by": "T-B",
+      "byRole": "Teacher",
+      "date": "2026-12-11",
+      "confirmedBy": "SA-01",
+      "confirmedRole": "School Administrator",
+      "confirmedDate": "2026-12-14"
+    },
+    {
+      "id": "OV-4",
+      "code": "P-10",
+      "k": "log",
+      "modelValue": 35,
+      "value": 25,
+      "reason": "Lost the sequence in every sorting task this month.",
+      "by": "T-A",
+      "byRole": "Teacher",
+      "date": "2026-12-11",
+      "confirmedBy": "T-B",
+      "confirmedRole": "Teacher",
+      "confirmedDate": "2026-12-12"
+    }
+  ],
+  "checklist": {
+    "note": "Sample observation checklist. In the system these are Project A's statements, turned into things an observer can see; nobody rates an intelligence directly. Replace with A's statements when supplied.",
+    "items": [
+      {
+        "id": "CK-NAT-1",
+        "k": "nat",
+        "stages": [
+          "Foundational",
+          "Preparatory"
+        ],
+        "format": "pictorial",
+        "text": "Points to or picks out a plant, leaf or creature that is different from the rest."
+      },
+      {
+        "id": "CK-NAT-2",
+        "k": "nat",
+        "stages": [
+          "Middle",
+          "Secondary",
+          "Post-Secondary"
+        ],
+        "format": "text",
+        "text": "Notices and names a change in a plant or tank since last time."
+      },
+      {
+        "id": "CK-LOG-1",
+        "k": "log",
+        "stages": [
+          "Foundational",
+          "Preparatory"
+        ],
+        "format": "pictorial",
+        "text": "Puts picture cards of a task in the right order."
+      },
+      {
+        "id": "CK-LOG-2",
+        "k": "log",
+        "stages": [
+          "Middle",
+          "Secondary",
+          "Post-Secondary"
+        ],
+        "format": "text",
+        "text": "Measures, counts or records a reading correctly without help."
+      },
+      {
+        "id": "CK-LIN-1",
+        "k": "lin",
+        "stages": [
+          "Preparatory",
+          "Middle",
+          "Secondary",
+          "Post-Secondary"
+        ],
+        "format": "any",
+        "text": "Explains a step to someone else in speech, sign, writing or pictures."
+      },
+      {
+        "id": "CK-INTER-1",
+        "k": "inter",
+        "stages": [
+          "Foundational",
+          "Preparatory",
+          "Middle",
+          "Secondary",
+          "Post-Secondary"
+        ],
+        "format": "any",
+        "text": "Helps or guides a peer without being asked."
+      }
+    ]
+  },
+  "roleSkills": {
+    "note": "Sample skill codes, to be replaced by Project E's skill vocabulary (linked to NSQF where one exists). Role weights are unchanged.",
+    "bySession": {
+      "S1": {
+        "Filler": [
+          "SK-POT-FILL"
+        ],
+        "Sower": [
+          "SK-SOWING"
+        ],
+        "Waterer & checker": [
+          "SK-WATERING",
+          "SK-PLANT-CHECK"
+        ],
+        "Chart keeper": [
+          "SK-RECORD-KEEPING"
+        ]
+      },
+      "S2": {
+        "Sorter": [
+          "SK-SORTING"
+        ],
+        "Maker": [
+          "SK-HAND-MAKING"
+        ],
+        "Designer": [
+          "SK-DESIGN-LAYOUT"
+        ],
+        "Presenter": [
+          "SK-EXPLAINING"
+        ]
+      },
+      "S3": {
+        "Spotter": [
+          "SK-SPECIES-ID"
+        ],
+        "Leaf artist": [
+          "SK-DRAWING"
+        ],
+        "Namer": [
+          "SK-SPECIES-NAMING"
+        ],
+        "Mapper": [
+          "SK-MAPPING"
+        ]
+      },
+      "S4": {
+        "Measurer": [
+          "SK-MEASURING"
+        ],
+        "Tank carer": [
+          "SK-TANK-CARE"
+        ],
+        "Recorder": [
+          "SK-RECORD-KEEPING"
+        ]
+      },
+      "S5": {
+        "Board setter": [
+          "SK-DATA-DISPLAY"
+        ],
+        "Body-check leader": [
+          "SK-SELF-CHECK"
+        ],
+        "Explainer": [
+          "SK-EXPLAINING"
+        ]
+      },
+      "S6": {
+        "Illustrator": [
+          "SK-DRAWING"
+        ],
+        "Song maker": [
+          "SK-SONG-MAKING"
+        ],
+        "Storyteller": [
+          "SK-STORYTELLING"
+        ],
+        "Model builder": [
+          "SK-MODEL-MAKING"
+        ]
+      }
+    }
+  }
+}
