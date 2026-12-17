@@ -25,6 +25,7 @@ The server exposes the REST APIs used by the Aadhya Web application.
 -   [Docker Development](#docker-development)
 -   [Daily Startup](#daily-startup)
 -   [Available Scripts](#available-scripts)
+-   [Lens D2 / Scoring](#lens-d2--scoring)
 -   [Testing and Code Quality](#testing-and-code-quality)
 -   [Troubleshooting](#troubleshooting)
 -   [Project Structure](#project-structure)
@@ -582,6 +583,14 @@ pnpm test:debug
 pnpm test:e2e
 ```
 
+### Seeders
+
+``` bash
+pnpm seed:lens
+pnpm seed:twinworks
+pnpm seed:access
+```
+
 ### TypeORM / Migrations
 
 ``` bash
@@ -616,6 +625,22 @@ pnpm run
 ```
 
 to see the complete script list directly from the installed project.
+
+------------------------------------------------------------------------
+
+# Lens D2 / Scoring
+
+This server includes the Lens D2 evidence-step scoring engine, Trajectory
+sessions, TwinWorks placement rehearsal, Project O stubs, score overrides,
+living plan views, and data-driven role permissions.
+
+-   `scoring.model` defaults to `LEGACY_SUM` for full backward compatibility.
+    `EVIDENCE_STEP` is opt-in through `PATCH /api/v1/settings/scoring.model`.
+-   Run `pnpm migration:run` followed by `pnpm seed:lens`, `pnpm seed:twinworks`,
+    and `pnpm seed:access` to load all seed data idempotently.
+-   Full details on modules, tables, columns, endpoints, settings, permissions,
+    data flow, and open points are in
+    [docs/scoring/IMPLEMENTATION_NOTES.md](docs/scoring/IMPLEMENTATION_NOTES.md).
 
 ------------------------------------------------------------------------
 

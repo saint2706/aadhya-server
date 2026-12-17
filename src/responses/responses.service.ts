@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, EntityManager, FindOptionsWhere, IsNull, Repository } from 'typeorm';
 import { filterActiveActivitiesForVersion } from '../activities/active-activities.helper';
@@ -42,6 +42,8 @@ export interface SubmitAnswerOptions {
   respondentRole?: RespondentRole | null;
   observerId?: string | null;
   profileHidden?: boolean | null;
+  recordedBy?: string | null;
+  delegatedObserver?: boolean;
   now?: Date;
 }
 
@@ -173,6 +175,7 @@ function resolveKeyForResponse(
 
 @Injectable()
 export class ResponsesService {
+  private readonly logger = new Logger(ResponsesService.name);
   private activitiesData: ActivitiesData;
 
   constructor(
@@ -730,6 +733,9 @@ export class ResponsesService {
           activityType: activity.type,
           answeredAt: now.toISOString(),
           updated: true,
+          ...(options?.delegatedObserver
+            ? { delegatedObserver: true, recordedBy: options.recordedBy ?? null }
+            : {}),
         };
         existingInVisit.updatedAt = now;
         existingInVisit.activity = activity;
@@ -763,6 +769,9 @@ export class ResponsesService {
           metadata: {
             activityType: activity.type,
             answeredAt: now.toISOString(),
+            ...(options?.delegatedObserver
+              ? { delegatedObserver: true, recordedBy: options.recordedBy ?? null }
+              : {}),
           },
           createdAt: now,
           updatedAt: now,
@@ -771,6 +780,10 @@ export class ResponsesService {
         savedResponse = await responseRepo.save(created);
         savedResponse.activity = activity;
         visitResponses.push(savedResponse);
+      }
+
+      if (options?.delegatedObserver) {
+        this.logger.warn('URF_ADMIN submitted Lens answer on behalf of another observer (audited)');
       }
 
       // Recompute batch from scoreAtVisitStart for the affected key

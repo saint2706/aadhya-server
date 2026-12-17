@@ -3,6 +3,7 @@ import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
+import { normalizeUserRole } from '../access/access.constants';
 import { Person } from '../entities/person.entity';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
@@ -30,18 +31,20 @@ export class AuthService {
     // Hash password
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Create new user
+    // Create new user with default STUDENT role
     const newPerson = this.personRepository.create({
       username,
       password: hashedPassword,
       name,
       yob,
+      role: 'STUDENT',
     });
 
     const savedPerson = await this.personRepository.save(newPerson);
+    const normalizedRole = normalizeUserRole(savedPerson.role) ?? savedPerson.role;
 
     // Generate JWT token
-    const payload = { sub: savedPerson.id, username: savedPerson.username };
+    const payload = { sub: savedPerson.id, username: savedPerson.username, role: normalizedRole };
     const access_token = this.jwtService.sign(payload);
 
     return {
@@ -51,7 +54,7 @@ export class AuthService {
         username: savedPerson.username,
         name: savedPerson.name,
         yob: savedPerson.yob,
-        role: savedPerson.role,
+        role: normalizedRole,
       },
     };
   }
@@ -75,8 +78,10 @@ export class AuthService {
       throw new UnauthorizedException('Invalid credentials');
     }
 
+    const normalizedRole = normalizeUserRole(person.role) ?? person.role;
+
     // Generate JWT token
-    const payload = { sub: person.id, username: person.username };
+    const payload = { sub: person.id, username: person.username, role: normalizedRole };
     const access_token = this.jwtService.sign(payload);
 
     return {
@@ -86,7 +91,7 @@ export class AuthService {
         username: person.username,
         name: person.name,
         yob: person.yob,
-        role: person.role,
+        role: normalizedRole,
       },
     };
   }
@@ -100,13 +105,15 @@ export class AuthService {
       throw new UnauthorizedException('User not found');
     }
 
+    const normalizedRole = normalizeUserRole(person.role) ?? person.role;
+
     return {
       id: person.id,
       username: person.username,
       name: person.name,
       yob: person.yob,
-      role: person.role,
+      role: normalizedRole,
+      rawRole: person.role,
     };
   }
 }
-

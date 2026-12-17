@@ -11,7 +11,7 @@ import {
 } from '@nestjs/common';
 import type { ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { RolesGuard } from '../auth/roles.guard';
+import { REQUIRE_PERMISSION_KEY } from '../access/require-permission.decorator';
 import { INTELLIGENCE_KEYS, toLegacyIntelligenceKey } from '../constants/intelligence.constants';
 import type { Intelligence } from '../entities/intelligence.entity';
 import type { Person } from '../entities/person.entity';
@@ -318,23 +318,19 @@ describe('TwinWorksService, DTO, and Controller (D1, D2, D3)', () => {
   });
 
   describe('TwinWorksController RBAC metadata', () => {
-    it('allows URF_ADMIN, TEACHER, FACILITATOR on POST /twinworks/rehearse and denies others', () => {
-      const guard = new RolesGuard(new Reflector());
-      const makeCtx = (role: string): ExecutionContext =>
-        ({
-          getHandler: () => TwinWorksController.prototype.rehearse,
-          getClass: () => TwinWorksController,
-          switchToHttp: () => ({
-            getRequest: () => ({ user: { role } }),
-          }),
-        }) as unknown as ExecutionContext;
+    it('requires rehearsal.read permission on POST /twinworks/rehearse and GET /twinworks/:personId/rehearsal', () => {
+      const reflector = new Reflector();
+      const postMeta = reflector.getAllAndOverride(REQUIRE_PERMISSION_KEY, [
+        TwinWorksController.prototype.rehearse,
+        TwinWorksController,
+      ]);
+      const getMeta = reflector.getAllAndOverride(REQUIRE_PERMISSION_KEY, [
+        TwinWorksController.prototype.getRehearsalForPerson,
+        TwinWorksController,
+      ]);
 
-      expect(guard.canActivate(makeCtx('URF_ADMIN'))).toBe(true);
-      expect(guard.canActivate(makeCtx('TEACHER'))).toBe(true);
-      expect(guard.canActivate(makeCtx('FACILITATOR'))).toBe(true);
-      expect(guard.canActivate(makeCtx('PARENT'))).toBe(false);
-      expect(guard.canActivate(makeCtx('STUDENT'))).toBe(false);
-      expect(guard.canActivate(makeCtx('EMPLOYER'))).toBe(false);
+      expect(postMeta).toMatchObject({ action: 'rehearsal.read', personIdSource: 'body' });
+      expect(getMeta).toMatchObject({ action: 'rehearsal.read', personIdSource: 'params' });
     });
   });
 });

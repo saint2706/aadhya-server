@@ -23,7 +23,7 @@ export class Person extends CommonEntity {
   @Column()
   password: string; // hashed password
 
-  @Column()
+  @Column({ default: 'STUDENT' })
   role: string;
 
   @Column({ type: 'varchar', length: 32, nullable: true })

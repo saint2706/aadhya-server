@@ -18,6 +18,8 @@ import { CreateActivityDto } from './dto/create-activity.dto';
 import { UpdateActivityDto } from './dto/update-activity.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import { PermissionsGuard } from '../access/permissions.guard';
+import { RequirePermission } from '../access/require-permission.decorator';
 
 @Controller({
   path: 'activities',
@@ -38,10 +40,10 @@ export class ActivitiesController {
     return this.activitiesService.getActivities(1, limit, assessmentId);
   }
 
-
   @Get('intelligences/:personId')
   @Version('1')
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, PermissionsGuard)
+  @RequirePermission('score.history.read', { allowSelf: true, personIdSource: 'params' })
   async getIntelligences(@Param('personId', new ParseUUIDPipe()) personId: string) {
     return this.activitiesService.getIntelligences(personId);
   }
@@ -55,7 +57,8 @@ export class ActivitiesController {
 
   @Get('physical/:personId')
   @Version('1')
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, PermissionsGuard)
+  @RequirePermission('score.history.read', { allowSelf: true, personIdSource: 'params' })
   async getPhysical(@Param('personId', new ParseUUIDPipe()) personId: string) {
     return this.activitiesService.getPhysical(personId);
   }
@@ -70,6 +73,8 @@ export class ActivitiesController {
   // Entity-based activity CRUD operations
   @Post('entity')
   @Version('1')
+  @UseGuards(JwtAuthGuard, PermissionsGuard)
+  @RequirePermission('settings.edit')
   async createActivity(@Body() createActivityDto: CreateActivityDto) {
     return await this.activitiesService.createActivity(createActivityDto);
   }
@@ -91,6 +96,8 @@ export class ActivitiesController {
 
   @Patch('entity/:id')
   @Version('1')
+  @UseGuards(JwtAuthGuard, PermissionsGuard)
+  @RequirePermission('settings.edit')
   async updateActivity(
     @Param('id', new ParseUUIDPipe()) id: string,
     @Body() updateActivityDto: UpdateActivityDto,
@@ -100,6 +107,8 @@ export class ActivitiesController {
 
   @Delete('entity/:id')
   @Version('1')
+  @UseGuards(JwtAuthGuard, PermissionsGuard)
+  @RequirePermission('settings.edit')
   async removeActivity(@Param('id', new ParseUUIDPipe()) id: string) {
     await this.activitiesService.removeActivity(id);
     return { message: 'Activity deleted successfully' };

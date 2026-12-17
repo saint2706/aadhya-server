@@ -6,11 +6,13 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { normalizeUserRole } from '../access/access.constants';
 import { Intelligence } from '../entities/intelligence.entity';
 import { Person } from '../entities/person.entity';
 import { Physical } from '../entities/physical.entity';
 import { Role } from '../entities/role.entity';
 import { Support } from '../entities/support.entity';
+import type { ConsentScope } from '../project-o/project-o.interfaces';
 import { ProjectOStubGuardService } from '../project-o/project-o-guard.service';
 import type { RehearseDto } from './dto/rehearse.dto';
 import {
@@ -28,6 +30,12 @@ export interface RehearsePlacementResponse extends RehearseResult {
   stream: string;
   idStub: boolean;
   consentStub: boolean;
+  consentScope: ConsentScope;
+  confirmedValuesOnly: true;
+}
+
+export interface RehearseOptions {
+  viewerRole?: string;
 }
 
 @Injectable()
@@ -60,14 +68,17 @@ export class TwinWorksService {
     });
   }
 
-  async rehearse(dto: RehearseDto): Promise<RehearsePlacementResponse> {
+  async rehearse(dto: RehearseDto, options?: RehearseOptions): Promise<RehearsePlacementResponse> {
     const person = await this.personRepository.findOne({ where: { id: dto.personId } });
     if (!person) {
       throw new NotFoundException(`Person with ID ${dto.personId} not found`);
     }
 
-    // Spec 4.4 / D3: enforce Project O identity/consent check & sample-student stub guard
-    const guardResult = await this.projectOGuard.checkAndGuard(person, 'MATCHING');
+    const isEmployer = normalizeUserRole(options?.viewerRole) === 'EMPLOYER';
+    const consentScope: ConsentScope = isEmployer ? 'SHOWING_TO_EMPLOYERS' : 'MATCHING';
+
+    // Spec 4.4 / E3: enforce Project O identity/consent check (EMPLOYER requires SHOWING_TO_EMPLOYERS)
+    const guardResult = await this.projectOGuard.checkAndGuard(person, consentScope);
 
     const role = await this.roleRepository.findOne({ where: { id: dto.roleId } });
     if (!role) {
@@ -149,6 +160,8 @@ export class TwinWorksService {
       ...result,
       idStub: guardResult.idStub,
       consentStub: guardResult.consentStub,
+      consentScope,
+      confirmedValuesOnly: true,
     };
   }
 }

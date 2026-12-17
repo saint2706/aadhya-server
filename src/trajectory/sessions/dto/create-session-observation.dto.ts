@@ -165,8 +165,9 @@ export class CreateSessionObservationDto {
   @Validate(IsTrajectorySessionRoleConstraint)
   role: string;
 
+  @IsOptional()
   @IsUUID()
-  observerId: string;
+  observerId?: string;
 
   @IsBoolean()
   profileHidden: boolean;

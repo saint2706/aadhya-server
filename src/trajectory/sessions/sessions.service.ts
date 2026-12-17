@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { DataSource, type EntityManager } from 'typeorm';
 import {
   INTELLIGENCE_KEYS,
@@ -45,6 +45,7 @@ export interface RecordedSessionEventSummary {
 }
 
 export interface RecordSessionObservationResult {
+  acknowledged?: boolean;
   visitId: string;
   personId: string;
   sessionDate: string;
@@ -62,10 +63,18 @@ export interface RecordSessionObservationResult {
   };
 }
 
+export interface RecordSessionObservationOptions {
+  now?: Date;
+  recordedBy?: string;
+  delegatedObserver?: boolean;
+  includeIntelligence?: boolean;
+}
+
 const VALID_INTELLIGENCE_KEY_SET: ReadonlySet<string> = new Set(INTELLIGENCE_KEYS);
 
 @Injectable()
 export class SessionsService {
+  private readonly logger = new Logger(SessionsService.name);
   private readonly sessionsCatalog: Sessions;
 
   constructor(
@@ -155,8 +164,13 @@ export class SessionsService {
 
   async recordObservation(
     dto: CreateSessionObservationDto,
-    options?: { now?: Date },
+    options?: RecordSessionObservationOptions,
   ): Promise<RecordSessionObservationResult> {
+    if (!dto.observerId) {
+      throw new BadRequestException('observerId is required');
+    }
+    const observerId = dto.observerId;
+
     let sessionDayUtc: Date;
     try {
       sessionDayUtc = parseSessionDateUtc(dto.sessionDate);
@@ -222,7 +236,7 @@ export class SessionsService {
           personId: dto.personId,
           source: 'SESSION',
           visitDate: sessionDayUtc,
-          observerId: dto.observerId,
+          observerId,
         },
         order: { openedAt: 'DESC' },
       });
@@ -244,7 +258,7 @@ export class SessionsService {
           scoreAtVisitStart: startSnapshot,
           instrumentVersion: null,
           respondentRoles: respondentRole ? [respondentRole] : [],
-          observerId: dto.observerId,
+          observerId,
           sessionCode: dto.sessionCode,
           sessionRole: dto.role,
           idStub: stubGuard.idStub,
@@ -305,6 +319,9 @@ export class SessionsService {
           observerScore: score,
           note: dto.note ?? null,
           answeredAt: sessionDayUtc.toISOString(),
+          ...(options?.delegatedObserver
+            ? { delegatedObserver: true, recordedBy: options.recordedBy ?? null }
+            : {}),
         };
 
         let saved: Response;
@@ -313,7 +330,7 @@ export class SessionsService {
           existingMatch.target = mappedEvent.target;
           existingMatch.strength = mappedEvent.strength;
           existingMatch.profileHidden = dto.profileHidden;
-          existingMatch.observerId = dto.observerId;
+          existingMatch.observerId = observerId;
           existingMatch.idStub = stubGuard.idStub;
           existingMatch.consentStub = stubGuard.consentStub;
           existingMatch.answerCode = score;
@@ -337,7 +354,7 @@ export class SessionsService {
             strength: mappedEvent.strength,
             source: 'SESSION',
             profileHidden: dto.profileHidden,
-            observerId: dto.observerId,
+            observerId,
             imported: false,
             idStub: stubGuard.idStub,
             consentStub: stubGuard.consentStub,
@@ -367,14 +384,21 @@ export class SessionsService {
         }),
       );
 
+      if (options?.delegatedObserver) {
+        this.logger.warn(
+          'URF_ADMIN recorded session observation on behalf of another observer (audited)',
+        );
+      }
+
       if (settings.model !== 'EVIDENCE_STEP') {
         return {
+          acknowledged: true,
           visitId: visit.id,
           personId: dto.personId,
           sessionDate: sessionDateIso,
           sessionCode: dto.sessionCode,
           role: dto.role,
-          observerId: dto.observerId,
+          observerId,
           profileHidden: dto.profileHidden,
           scoringModel: settings.model,
           scoresUpdated: false,
@@ -401,18 +425,21 @@ export class SessionsService {
         await responseRepo.save(response);
       }
 
+      const includeIntelligence = options?.includeIntelligence !== false;
+
       return {
+        acknowledged: true,
         visitId: visit.id,
         personId: dto.personId,
         sessionDate: sessionDateIso,
         sessionCode: dto.sessionCode,
         role: dto.role,
-        observerId: dto.observerId,
+        observerId,
         profileHidden: dto.profileHidden,
         scoringModel: 'EVIDENCE_STEP',
         scoresUpdated: true,
         eventsRecorded,
-        intelligence: recomputed,
+        ...(includeIntelligence ? { intelligence: recomputed } : {}),
       };
     });
   }

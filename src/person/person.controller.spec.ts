@@ -1,5 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
+import { AccessService } from '../access/access.service';
 import { PersonController } from './person.controller';
 import { PersonService } from './person.service';
 import { Person } from '../entities/person.entity';
@@ -36,6 +37,10 @@ describe('PersonController', () => {
         {
           provide: getRepositoryToken(Relationships),
           useValue: mockRepository,
+        },
+        {
+          provide: AccessService,
+          useValue: { checkAccess: jest.fn() },
         },
       ],
     }).compile();

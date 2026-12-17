@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
+import { normalizeUserRole } from '../access/access.constants';
 import { filterActiveActivitiesForVersion } from '../activities/active-activities.helper';
 import {
   INTELLIGENCE_KEYS,
@@ -48,6 +49,26 @@ export interface LensReportResponse {
   totalActiveStatements: number;
   isComplete: boolean;
   domains: LensDomainReportEntry[];
+}
+
+export interface LensResultEntry {
+  key: IntelligenceKey;
+  legacyKey: LegacyIntelligenceKey;
+  domainCode: LensDomainCode;
+  band: ScoringBand;
+  bandLabel: string;
+  guidance: string;
+  top3: boolean;
+  reCheckDue: boolean;
+  score?: number;
+  clearCount12m?: number;
+  lastEvidenceAt?: string | null;
+}
+
+export interface LensResultsResponse {
+  personId: string;
+  scoringModel: ScoringModel;
+  results: LensResultEntry[];
 }
 
 @Injectable()
@@ -126,7 +147,7 @@ export class LensService {
       where: { personId },
     });
 
-    const isUrfAdmin = options?.viewerRole === 'URF_ADMIN';
+    const isUrfAdmin = normalizeUserRole(options?.viewerRole) === 'URF_ADMIN';
     const domains: LensDomainReportEntry[] = INTELLIGENCE_KEYS.map((key) => {
       const legacyKey = toLegacyIntelligenceKey(key);
       const attrKey = INTELLIGENCE_KEY_TO_ACTIVITY_ATTRIBUTE[key];
@@ -190,6 +211,90 @@ export class LensService {
       totalActiveStatements,
       isComplete,
       domains,
+    };
+  }
+
+  /**
+   * E3: Read Lens results per intelligence: { band, top3, reCheckDue }.
+   * Numeric score is returned ONLY to URF_ADMIN; UNDER_RESEARCH rows never show a number to non-admins.
+   */
+  async getResults(
+    personId: string,
+    options?: { viewerRole?: string; now?: Date },
+  ): Promise<LensResultsResponse> {
+    const scoringSettings = await this.settingsService.getScoringSettings();
+    const now = options?.now ?? new Date();
+    const isUrfAdmin = normalizeUserRole(options?.viewerRole) === 'URF_ADMIN';
+
+    const intelligence = await this.intelligenceRepository.findOne({
+      where: { personId },
+    });
+
+    const computed = INTELLIGENCE_KEYS.map((key, index) => {
+      const legacyKey = toLegacyIntelligenceKey(key);
+      const attrKey = INTELLIGENCE_KEY_TO_ACTIVITY_ATTRIBUTE[key];
+      const domainCode = INTELLIGENCE_KEY_TO_LENS_DOMAIN[key];
+      const metaEntry = intelligence?.meta?.[legacyKey];
+      const rawScore = Number(
+        intelligence?.data?.[legacyKey] ?? intelligence?.data?.[attrKey] ?? scoringSettings.start,
+      );
+      const clearCount12m = metaEntry?.clearCount12m ?? 0;
+      const lastEvidenceAt = metaEntry?.lastEvidenceAt ?? null;
+      const band: ScoringBand =
+        metaEntry?.band ?? getBand(rawScore, clearCount12m, scoringSettings);
+      const reCheckDue =
+        metaEntry?.reCheckDue ?? isReCheckDue(lastEvidenceAt, now, scoringSettings);
+      const bandInfo = BAND_METADATA[band];
+
+      return {
+        index,
+        key,
+        legacyKey,
+        domainCode,
+        rawScore,
+        clearCount12m,
+        lastEvidenceAt,
+        band,
+        bandLabel: bandInfo.label,
+        guidance: bandInfo.guidance,
+        reCheckDue,
+      };
+    });
+
+    // Rank non-UNDER_RESEARCH intelligences by descending score to flag top 3 strengths
+    const top3Keys = new Set(
+      computed
+        .filter((entry) => entry.band !== 'UNDER_RESEARCH')
+        .sort((a, b) => b.rawScore - a.rawScore || a.index - b.index)
+        .slice(0, 3)
+        .map((entry) => entry.key),
+    );
+
+    const results: LensResultEntry[] = computed.map((entry) => {
+      const base: LensResultEntry = {
+        key: entry.key,
+        legacyKey: entry.legacyKey,
+        domainCode: entry.domainCode,
+        band: entry.band,
+        bandLabel: entry.bandLabel,
+        guidance: entry.guidance,
+        top3: top3Keys.has(entry.key),
+        reCheckDue: entry.reCheckDue,
+      };
+
+      if (isUrfAdmin) {
+        base.score = entry.rawScore;
+        base.clearCount12m = entry.clearCount12m;
+        base.lastEvidenceAt = entry.lastEvidenceAt;
+      }
+
+      return base;
+    });
+
+    return {
+      personId,
+      scoringModel: scoringSettings.model,
+      results,
     };
   }
 }

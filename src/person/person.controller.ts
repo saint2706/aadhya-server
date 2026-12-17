@@ -17,13 +17,17 @@ import { PersonService } from './person.service';
 import { CreatePersonDto } from './dto/create-person.dto';
 import { UpdatePersonDto } from './dto/update-person.dto';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard';
 import { Roles } from '../auth/roles.decorator';
+import { PermissionsGuard } from '../access/permissions.guard';
+import { RequirePermission } from '../access/require-permission.decorator';
 
 @Controller({
   path: 'persons',
   version: '1',
 })
+@UseGuards(JwtAuthGuard)
 export class PersonController {
   constructor(private readonly personService: PersonService) {}
 
@@ -45,6 +49,8 @@ export class PersonController {
 
   @Get()
   @Version('1')
+  @UseGuards(PermissionsGuard)
+  @RequirePermission('settings.edit')
   async getAllPersons(
     @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
     @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
@@ -54,18 +60,24 @@ export class PersonController {
 
   @Get(':personId')
   @Version('1')
+  @UseGuards(PermissionsGuard)
+  @RequirePermission('plan.read', { allowSelf: true, personIdSource: 'params' })
   async getPersonById(@Param('personId', new ParseUUIDPipe()) personId: string) {
     return this.personService.getPersonById(personId);
   }
 
   @Post()
   @Version('1')
+  @UseGuards(PermissionsGuard)
+  @RequirePermission('settings.edit')
   async createPerson(@Body() dto: CreatePersonDto) {
     return this.personService.createPerson(dto);
   }
 
   @Put(':personId')
   @Version('1')
+  @UseGuards(PermissionsGuard)
+  @RequirePermission('settings.edit', { personIdSource: 'params' })
   async updatePerson(
     @Param('personId') personId: string,
     @Body() updatePersonDto: UpdatePersonDto,
@@ -75,6 +87,8 @@ export class PersonController {
 
   @Delete(':personId')
   @Version('1')
+  @UseGuards(PermissionsGuard)
+  @RequirePermission('settings.edit', { personIdSource: 'params' })
   async softDeletePerson(@Param('personId') personId: string) {
     return this.personService.softDeletePerson(personId);
   }
