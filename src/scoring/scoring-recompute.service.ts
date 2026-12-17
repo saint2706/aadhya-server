@@ -16,7 +16,7 @@ import { Person } from '../entities/person.entity';
 import { Physical } from '../entities/physical.entity';
 import { Response } from '../entities/response.entity';
 import { SettingsService } from '../settings/settings.service';
-import { lensAnswerToEvent, recompute } from './evidence-step';
+import { lensAnswerToEvent, observationToEvent, recompute } from './evidence-step';
 import type { RecomputeEvent, RespondentRole, ScoreMetaMap, ScoringSettings } from './types';
 
 export interface RecomputePersonResult {
@@ -110,6 +110,43 @@ function toRecomputeEvent(response: Response, settings: ScoringSettings): Recomp
       visitDate,
       kind: 'EVIDENCE',
       source: 'LENS',
+      target: mapped.target,
+      strength: mapped.strength,
+      profileHidden: response.profileHidden ?? undefined,
+      imported: response.imported,
+      occurredAt,
+    };
+  }
+
+  // Re-evaluate Session observations with current settings when raw score & roleWeight are recorded
+  if (
+    response.source === 'SESSION' &&
+    response.answerCode !== null &&
+    response.answerCode !== undefined &&
+    response.metadata &&
+    Object.prototype.hasOwnProperty.call(response.metadata, 'roleWeight')
+  ) {
+    const rawRoleWeight = response.metadata.roleWeight;
+    const roleWeight =
+      rawRoleWeight === null || rawRoleWeight === undefined ? null : Number(rawRoleWeight);
+    const mapped = observationToEvent(
+      response.answerCode,
+      roleWeight,
+      response.profileHidden ?? true,
+      {
+        respondentRole: asRespondentRole(response.respondentRole),
+        settings,
+      },
+    );
+    if (!mapped) {
+      return null;
+    }
+    return {
+      id: response.id,
+      visitId,
+      visitDate,
+      kind: 'EVIDENCE',
+      source: 'SESSION',
       target: mapped.target,
       strength: mapped.strength,
       profileHidden: response.profileHidden ?? undefined,
@@ -228,6 +265,65 @@ export class ScoringRecomputeService {
       );
     }
     return record;
+  }
+
+  async recomputeIntelligenceInTransaction(
+    manager: EntityManager,
+    personId: string,
+    settings: ScoringSettings,
+    now: Date = new Date(),
+  ): Promise<{ data: Record<string, number>; meta: ScoreMetaMap }> {
+    const responseRepo = manager.getRepository(Response);
+    const responses = await responseRepo.find({
+      where: { personId },
+      relations: ['activity', 'visit'],
+      order: { createdAt: 'ASC' },
+    });
+
+    const intelEventsByKey = new Map<IntelligenceKey, RecomputeEvent[]>();
+    for (const k of INTELLIGENCE_KEYS) {
+      intelEventsByKey.set(k, []);
+    }
+
+    for (const response of responses) {
+      if (isPhysicalResponse(response)) {
+        continue;
+      }
+      const event = toRecomputeEvent(response, settings);
+      if (!event) {
+        continue;
+      }
+      const intelKey = resolveIntelligenceKeyForResponse(response);
+      if (intelKey) {
+        intelEventsByKey.get(intelKey)!.push(event);
+      }
+    }
+
+    const intelligenceRecord = await this.lockOrCreateIntelligence(
+      manager,
+      personId,
+      settings.start,
+    );
+    const nextIntelData: Record<string, number> = { ...(intelligenceRecord.data ?? {}) };
+    const nextIntelMeta: ScoreMetaMap = { ...(intelligenceRecord.meta ?? {}) };
+
+    for (const key of INTELLIGENCE_KEYS) {
+      const legacyKey = toLegacyIntelligenceKey(key);
+      const result = recompute(intelEventsByKey.get(key) ?? [], { settings, now });
+      nextIntelData[legacyKey] = result.score;
+      nextIntelMeta[legacyKey] = {
+        clearCount12m: result.clearCount12m,
+        lastEvidenceAt: result.lastEvidenceAt ? result.lastEvidenceAt.toISOString() : null,
+        band: result.band,
+        reCheckDue: result.reCheckDue,
+      };
+    }
+
+    intelligenceRecord.data = nextIntelData;
+    intelligenceRecord.meta = nextIntelMeta;
+    await manager.getRepository(Intelligence).save(intelligenceRecord);
+
+    return { data: nextIntelData, meta: nextIntelMeta };
   }
 
   async recomputePerson(personId: string, now: Date = new Date()): Promise<RecomputePersonResult> {

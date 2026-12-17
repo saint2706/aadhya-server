@@ -97,6 +97,59 @@ export interface ModelSettings {
   runs: number;
 }
 
+/** Reference PARAMS block. Kept as data so a reviewed URF decision can change it. */
+export const REFERENCE_SETTINGS: ModelSettings = {
+  baseWeight: 2,
+  flagPoints: 8,
+  heldBand: 0.4,
+  lift: 0.5,
+  noise: [
+    [-1, 0.2],
+    [0, 0.6],
+    [1, 0.2],
+  ],
+  runs: 200,
+};
+
+export interface FitResult {
+  score: number;
+  because: Intelligence[];
+}
+
+export type Verdict = 'held' | 'above' | 'below';
+
+export interface Flag {
+  k: Intelligence;
+  change: number;
+}
+
+export interface Celebration {
+  date?: string;
+  what: string;
+}
+
+export interface Range {
+  p10: number;
+  median: number;
+  p90: number;
+}
+
+export interface Projection {
+  seed: number;
+  runs: number;
+  profile: Record<Intelligence, Range>;
+  meanExpectedEngagement: number;
+}
+
+export interface Calibration {
+  twinNow: Profile;
+  gaps: Profile;
+  meanAbsGap: number;
+  newBase: Profile;
+}
+
+export type NepStage = 'Foundational' | 'Preparatory' | 'Middle' | 'Secondary' | 'Post-Secondary';
+
 /** A Lens result as Lens D2/D3 exports it (agreed profile schema). */
 export interface LensResult {
   code?: string;

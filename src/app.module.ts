@@ -14,6 +14,7 @@ import { AuthModule } from './auth/auth.module';
 import { ResponsesModule } from './responses/responses.module';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
 import { TrajectoryModule } from './trajectory/trajectory.module';
+import { SessionsModule } from './trajectory/sessions/sessions.module';
 import { SettingsModule } from './settings/settings.module';
 import { LensModule } from './lens/lens.module';
 import { ScoringModule } from './scoring/scoring.module';
@@ -35,6 +36,7 @@ import { ScoringModule } from './scoring/scoring.module';
     AssessmentsModule,
     ResponsesModule,
     TrajectoryModule,
+    SessionsModule,
     SettingsModule,
     LensModule,
     ScoringModule,

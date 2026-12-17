@@ -1,6 +1,5 @@
 // Builds a TwinContext from URF's seed object. The caller reads the seed (file, DB or API).
-import type { TwinContext, ModelSettings } from './types';
-import { REFERENCE_SETTINGS } from './trajectory';
+import { REFERENCE_SETTINGS, type TwinContext, type ModelSettings } from './types';
 
 export function contextFromSeed(
   seed: any,

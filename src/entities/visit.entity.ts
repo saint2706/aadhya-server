@@ -46,6 +46,15 @@ export class Visit extends CommonEntity {
   @Column({ type: 'jsonb', nullable: true })
   respondentRoles: string[] | null;
 
+  @Column({ type: 'uuid', nullable: true })
+  observerId: string | null;
+
+  @Column({ type: 'varchar', length: 32, nullable: true })
+  sessionCode: string | null;
+
+  @Column({ type: 'varchar', length: 128, nullable: true })
+  sessionRole: string | null;
+
   @Column({ type: 'boolean', default: false })
   idStub: boolean;
 

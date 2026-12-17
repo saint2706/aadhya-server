@@ -26,6 +26,12 @@ export class Person extends CommonEntity {
   @Column()
   role: string;
 
+  @Column({ type: 'varchar', length: 32, nullable: true })
+  gender?: string | null;
+
+  @Column({ type: 'varchar', length: 64, nullable: true })
+  shade?: string | null;
+
   @OneToOne(() => Intelligence, (intelligence) => intelligence.person)
   intelligence?: Intelligence;
 
