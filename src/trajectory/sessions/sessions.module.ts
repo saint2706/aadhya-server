@@ -6,6 +6,7 @@ import { Response } from '../../entities/response.entity';
 import { Visit } from '../../entities/visit.entity';
 import { ScoringModule } from '../../scoring/scoring.module';
 import { SettingsModule } from '../../settings/settings.module';
+import { ProjectOModule } from '../../project-o/project-o.module';
 import { SessionsController } from './sessions.controller';
 import { SessionsService } from './sessions.service';
 
@@ -14,6 +15,7 @@ import { SessionsService } from './sessions.service';
     TypeOrmModule.forFeature([Person, Visit, Response, Intelligence]),
     SettingsModule,
     ScoringModule,
+    ProjectOModule,
   ],
   controllers: [SessionsController],
   providers: [SessionsService],

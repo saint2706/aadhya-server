@@ -16,9 +16,11 @@ import {
 import { Activity } from '../entities/activity.entity';
 import { Assessment } from '../entities/assessment.entity';
 import { Intelligence } from '../entities/intelligence.entity';
+import { Person } from '../entities/person.entity';
 import { Physical } from '../entities/physical.entity';
 import { Response } from '../entities/response.entity';
 import { Visit } from '../entities/visit.entity';
+import { ProjectOStubGuardService } from '../project-o/project-o-guard.service';
 import {
   applyBatch,
   countClearEventsInWindow,
@@ -184,6 +186,7 @@ export class ResponsesService {
     private readonly activityRepository: Repository<Activity>,
     private readonly settingsService: SettingsService,
     private readonly dataSource: DataSource,
+    private readonly projectOGuard: ProjectOStubGuardService,
   ) {
     this.loadActivities();
   }
@@ -555,10 +558,18 @@ export class ResponsesService {
     }
 
     return this.dataSource.transaction(async (manager) => {
+      const personRepo = manager.getRepository(Person);
       const activityRepo = manager.getRepository(Activity);
       const assessmentRepo = manager.getRepository(Assessment);
       const visitRepo = manager.getRepository(Visit);
       const responseRepo = manager.getRepository(Response);
+
+      const person = await personRepo.findOne({ where: { id: personId } });
+      if (!person) {
+        throw new NotFoundException(`Person with ID ${personId} not found`);
+      }
+
+      const stubGuard = await this.projectOGuard.checkAndGuard(person, 'MATCHING');
 
       const activity = await activityRepo.findOne({
         where: { id: activityId },
@@ -677,8 +688,8 @@ export class ResponsesService {
           scoreAtVisitStart: startSnapshot,
           instrumentVersion: assessment?.activeVersion ?? activity.version ?? 1,
           respondentRoles: respondentRole ? [respondentRole] : [],
-          idStub: false,
-          consentStub: false,
+          idStub: stubGuard.idStub,
+          consentStub: stubGuard.consentStub,
         });
         visit = await visitRepo.save(visit);
         visitResponses = [];
@@ -703,6 +714,8 @@ export class ResponsesService {
         existingInVisit.profileHidden =
           options?.profileHidden ?? existingInVisit.profileHidden ?? null;
         existingInVisit.observerId = options?.observerId ?? existingInVisit.observerId ?? null;
+        existingInVisit.idStub = stubGuard.idStub;
+        existingInVisit.consentStub = stubGuard.consentStub;
         existingInVisit.responseData = {
           optionValue,
           answerCode: optionValue,
@@ -735,7 +748,8 @@ export class ResponsesService {
           profileHidden: options?.profileHidden ?? null,
           observerId: options?.observerId ?? null,
           imported: false,
-          consentStub: false,
+          idStub: stubGuard.idStub,
+          consentStub: stubGuard.consentStub,
           kind: 'ANSWER',
           answerCode: optionValue,
           activityVersion: activity.version ?? 1,

@@ -90,6 +90,9 @@ export class Response extends CommonEntity {
   imported: boolean;
 
   @Column({ type: 'boolean', default: false })
+  idStub: boolean;
+
+  @Column({ type: 'boolean', default: false })
   consentStub: boolean;
 
   @Column({

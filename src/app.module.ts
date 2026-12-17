@@ -18,6 +18,8 @@ import { SessionsModule } from './trajectory/sessions/sessions.module';
 import { SettingsModule } from './settings/settings.module';
 import { LensModule } from './lens/lens.module';
 import { ScoringModule } from './scoring/scoring.module';
+import { ProjectOModule } from './project-o/project-o.module';
+import { TwinWorksModule } from './twinworks/twinworks.module';
 
 @Module({
   imports: [
@@ -40,6 +42,8 @@ import { ScoringModule } from './scoring/scoring.module';
     SettingsModule,
     LensModule,
     ScoringModule,
+    ProjectOModule,
+    TwinWorksModule,
   ],
   controllers: [AppController],
   providers: [

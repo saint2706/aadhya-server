@@ -1,7 +1,12 @@
 import 'reflect-metadata';
 import { readFileSync } from 'fs';
 import { join } from 'path';
-import { BadRequestException, NotFoundException, ValidationPipe } from '@nestjs/common';
+import {
+  BadRequestException,
+  ForbiddenException,
+  NotFoundException,
+  ValidationPipe,
+} from '@nestjs/common';
 import type { ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import type { DataSource } from 'typeorm';
@@ -14,6 +19,9 @@ import { Visit } from '../../entities/visit.entity';
 import { DEFAULT_SCORING_SETTINGS, type IntelligenceKey, type ScoringModel } from '../../scoring';
 import { ScoringRecomputeService } from '../../scoring/scoring-recompute.service';
 import type { SettingsService } from '../../settings/settings.service';
+import { ConsentService } from '../../project-o/consent.service';
+import { IdentityService } from '../../project-o/identity.service';
+import { ProjectOStubGuardService } from '../../project-o/project-o-guard.service';
 import { CreateSessionObservationDto } from './dto/create-session-observation.dto';
 import {
   TOO_FEW_TO_COMPARE_FLAG,
@@ -32,6 +40,7 @@ const round1 = (value: number): number => Math.round(value * 10) / 10;
 
 const PERSON_1_ID = '11111111-1111-4111-8111-111111111111';
 const PERSON_2_ID = '22222222-2222-4222-8222-222222222222';
+const PERSON_REAL_ID = '33333333-3333-4333-8333-333333333333';
 const OBSERVER_A_ID = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 const OBSERVER_B_ID = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
 
@@ -66,7 +75,8 @@ function createHarness(initialModel: ScoringModel = 'EVIDENCE_STEP') {
         role: 'STUDENT',
         gender: 'F',
         shade: 'purpleHEAR',
-      } as Person,
+        metadata: { code: 'P-01', sample: true },
+      } as unknown as Person,
       {
         id: PERSON_2_ID,
         name: 'Student Two',
@@ -76,7 +86,19 @@ function createHarness(initialModel: ScoringModel = 'EVIDENCE_STEP') {
         role: 'STUDENT',
         gender: 'M',
         shade: 'purpleVISION',
-      } as Person,
+        metadata: { code: 'P-02', sample: true },
+      } as unknown as Person,
+      {
+        id: PERSON_REAL_ID,
+        name: 'Real Student',
+        yob: 2010,
+        username: 'realstudent',
+        password: 'x',
+        role: 'STUDENT',
+        gender: 'F',
+        shade: 'purpleMIND',
+        metadata: null,
+      } as unknown as Person,
     ],
     visits: [],
     responses: [],
@@ -249,7 +271,8 @@ function createHarness(initialModel: ScoringModel = 'EVIDENCE_STEP') {
   } as unknown as SettingsService;
 
   const recomputeService = new ScoringRecomputeService(dataSource, settingsService);
-  const service = new SessionsService(dataSource, settingsService, recomputeService);
+  const projectOGuard = new ProjectOStubGuardService(new IdentityService(), new ConsentService());
+  const service = new SessionsService(dataSource, settingsService, recomputeService, projectOGuard);
 
   return {
     db,
@@ -615,6 +638,55 @@ describe('SessionsService.recordObservation', () => {
         scores: { nat: 3 },
       }),
     ).rejects.toThrow(NotFoundException);
+  });
+
+  it('sets idStub/consentStub on visits and responses and blocks non-sample students while stubs are active', async () => {
+    const { db, service } = createHarness('EVIDENCE_STEP');
+    const prevEnv = process.env.ALLOW_STUBS_FOR_REAL_DATA;
+    delete process.env.ALLOW_STUBS_FOR_REAL_DATA;
+    try {
+      await service.recordObservation(
+        {
+          personId: PERSON_1_ID,
+          sessionDate: '2026-11-24',
+          sessionCode: 'S1',
+          role: 'Waterer & checker',
+          observerId: OBSERVER_A_ID,
+          profileHidden: true,
+          scores: { nat: 3 },
+        },
+        { now: new Date('2026-11-24T10:00:00Z') },
+      );
+
+      expect(db.visits[0].idStub).toBe(true);
+      expect(db.visits[0].consentStub).toBe(true);
+      expect(db.responses[0].idStub).toBe(true);
+      expect(db.responses[0].consentStub).toBe(true);
+
+      await expect(
+        service.recordObservation(
+          {
+            personId: PERSON_REAL_ID,
+            sessionDate: '2026-11-24',
+            sessionCode: 'S1',
+            role: 'Waterer & checker',
+            observerId: OBSERVER_A_ID,
+            profileHidden: true,
+            scores: { nat: 3 },
+          },
+          { now: new Date('2026-11-24T10:05:00Z') },
+        ),
+      ).rejects.toThrow(ForbiddenException);
+
+      expect(db.visits).toHaveLength(1);
+      expect(db.responses).toHaveLength(1);
+    } finally {
+      if (prevEnv === undefined) {
+        delete process.env.ALLOW_STUBS_FOR_REAL_DATA;
+      } else {
+        process.env.ALLOW_STUBS_FOR_REAL_DATA = prevEnv;
+      }
+    }
   });
 });
 

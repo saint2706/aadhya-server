@@ -1,10 +1,15 @@
+import { ForbiddenException } from '@nestjs/common';
 import type { DataSource, FindOperator } from 'typeorm';
 import { Activity } from '../entities/activity.entity';
 import { Assessment } from '../entities/assessment.entity';
 import { Intelligence } from '../entities/intelligence.entity';
+import { Person } from '../entities/person.entity';
 import { Physical } from '../entities/physical.entity';
 import { Response } from '../entities/response.entity';
 import { Visit } from '../entities/visit.entity';
+import { ConsentService } from '../project-o/consent.service';
+import { IdentityService } from '../project-o/identity.service';
+import { ProjectOStubGuardService } from '../project-o/project-o-guard.service';
 import {
   DEFAULT_SCORING_SETTINGS,
   applyBatch,
@@ -17,6 +22,7 @@ import { ResponsesService, VISIT_INACTIVITY_CLOSE_MS } from './responses.service
 const round1 = (value: number): number => Math.round(value * 10) / 10;
 
 interface MockDb {
+  people: Person[];
   assessments: Assessment[];
   activities: Activity[];
   visits: Visit[];
@@ -42,6 +48,45 @@ function matchesWhere<T extends Record<string, any>>(row: T, where: Record<strin
 
 function createHarness(initialModel: ScoringModel = 'EVIDENCE_STEP') {
   const db: MockDb = {
+    people: [
+      { id: 'person-legacy', username: 'legacy', metadata: { sample: true } } as unknown as Person,
+      {
+        id: 'person-p09',
+        username: 'P-09',
+        metadata: { code: 'P-09', sample: true },
+      } as unknown as Person,
+      {
+        id: 'person-1',
+        username: 'P-01',
+        metadata: { code: 'P-01', sample: true },
+      } as unknown as Person,
+      {
+        id: 'person-phys',
+        username: 'P-02',
+        metadata: { code: 'P-02', sample: true },
+      } as unknown as Person,
+      {
+        id: 'person-lock',
+        username: 'P-03',
+        metadata: { code: 'P-03', sample: true },
+      } as unknown as Person,
+      {
+        id: 'person-replace',
+        username: 'P-04',
+        metadata: { code: 'P-04', sample: true },
+      } as unknown as Person,
+      {
+        id: 'person-24h',
+        username: 'P-05',
+        metadata: { code: 'P-05', sample: true },
+      } as unknown as Person,
+      {
+        id: 'person-autoclose',
+        username: 'P-06',
+        metadata: { code: 'P-06', sample: true },
+      } as unknown as Person,
+      { id: 'person-real', username: 'real-student-1', metadata: null } as unknown as Person,
+    ],
     assessments: [],
     activities: [],
     visits: [],
@@ -62,6 +107,12 @@ function createHarness(initialModel: ScoringModel = 'EVIDENCE_STEP') {
       : null,
     visit: r.visitId ? (db.visits.find((v) => v.id === r.visitId) ?? r.visit ?? null) : null,
   });
+
+  const personRepo = {
+    findOne: jest.fn(
+      async ({ where }: any) => db.people.find((p) => matchesWhere(p, where)) ?? null,
+    ),
+  };
 
   const assessmentRepo = {
     findOne: jest.fn(
@@ -235,6 +286,7 @@ function createHarness(initialModel: ScoringModel = 'EVIDENCE_STEP') {
 
   const manager = {
     getRepository: jest.fn((entity: unknown) => {
+      if (entity === Person) return personRepo;
       if (entity === Activity) return activityRepo;
       if (entity === Assessment) return assessmentRepo;
       if (entity === Visit) return visitRepo;
@@ -264,6 +316,8 @@ function createHarness(initialModel: ScoringModel = 'EVIDENCE_STEP') {
     })),
   } as unknown as SettingsService;
 
+  const projectOGuard = new ProjectOStubGuardService(new IdentityService(), new ConsentService());
+
   const service = new ResponsesService(
     responseRepo as any,
     intelligenceRepo as any,
@@ -271,6 +325,7 @@ function createHarness(initialModel: ScoringModel = 'EVIDENCE_STEP') {
     activityRepo as any,
     settingsService,
     dataSource,
+    projectOGuard,
   );
 
   const seedLensAssessmentWithMusicalItems = (count = 8, extraNonMusicalCount = 0) => {
@@ -599,5 +654,43 @@ describe('ResponsesService (B3 & B4)', () => {
     expect(lockCalls.some((c) => c.entity === Intelligence && c.mode === 'pessimistic_write')).toBe(
       true,
     );
+  });
+
+  it('sets idStub and consentStub on visits and responses, and blocks non-sample students while stubs are active', async () => {
+    const { service, db, seedLensAssessmentWithMusicalItems } = createHarness('EVIDENCE_STEP');
+    const { musicalActivities } = seedLensAssessmentWithMusicalItems(8);
+
+    const prevEnv = process.env.ALLOW_STUBS_FOR_REAL_DATA;
+    delete process.env.ALLOW_STUBS_FOR_REAL_DATA;
+    try {
+      await service.submitAnswer(musicalActivities[0].id, 1, 'person-p09', 5, {
+        respondentRole: 'TEACHER',
+        now: new Date('2026-09-01T10:00:00Z'),
+      });
+
+      expect(db.visits).toHaveLength(1);
+      expect(db.visits[0].idStub).toBe(true);
+      expect(db.visits[0].consentStub).toBe(true);
+      expect(db.responses).toHaveLength(1);
+      expect(db.responses[0].idStub).toBe(true);
+      expect(db.responses[0].consentStub).toBe(true);
+
+      await expect(
+        service.submitAnswer(musicalActivities[0].id, 1, 'person-real', 5, {
+          respondentRole: 'TEACHER',
+          now: new Date('2026-09-01T10:05:00Z'),
+        }),
+      ).rejects.toThrow(ForbiddenException);
+
+      // Blocked write created no additional visits or responses
+      expect(db.visits).toHaveLength(1);
+      expect(db.responses).toHaveLength(1);
+    } finally {
+      if (prevEnv === undefined) {
+        delete process.env.ALLOW_STUBS_FOR_REAL_DATA;
+      } else {
+        process.env.ALLOW_STUBS_FOR_REAL_DATA = prevEnv;
+      }
+    }
   });
 });

@@ -32,6 +32,9 @@ export class Person extends CommonEntity {
   @Column({ type: 'varchar', length: 64, nullable: true })
   shade?: string | null;
 
+  @Column({ type: 'jsonb', nullable: true })
+  metadata?: Record<string, any> | null;
+
   @OneToOne(() => Intelligence, (intelligence) => intelligence.person)
   intelligence?: Intelligence;
 

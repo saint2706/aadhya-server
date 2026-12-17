@@ -19,6 +19,7 @@ import {
 } from '../../scoring';
 import { ScoringRecomputeService } from '../../scoring/scoring-recompute.service';
 import { SettingsService } from '../../settings/settings.service';
+import { ProjectOStubGuardService } from '../../project-o/project-o-guard.service';
 import type { Sessions } from '../engine/types';
 import type { CreateSessionObservationDto } from './dto/create-session-observation.dto';
 import {
@@ -71,6 +72,7 @@ export class SessionsService {
     private readonly dataSource: DataSource,
     private readonly settingsService: SettingsService,
     private readonly scoringRecomputeService: ScoringRecomputeService,
+    private readonly projectOGuard: ProjectOStubGuardService,
   ) {
     this.sessionsCatalog = getDefaultTrajectorySessions();
   }
@@ -197,6 +199,8 @@ export class SessionsService {
         throw new NotFoundException(`Person with ID ${dto.personId} not found`);
       }
 
+      const stubGuard = await this.projectOGuard.checkAndGuard(person, 'MATCHING');
+
       // Under EVIDENCE_STEP, serialize per-person updates using SELECT ... FOR UPDATE on intelligence
       let lockedIntelligence: Intelligence | null = null;
       if (settings.model === 'EVIDENCE_STEP') {
@@ -243,8 +247,8 @@ export class SessionsService {
           observerId: dto.observerId,
           sessionCode: dto.sessionCode,
           sessionRole: dto.role,
-          idStub: false,
-          consentStub: false,
+          idStub: stubGuard.idStub,
+          consentStub: stubGuard.consentStub,
         });
         visit = await visitRepo.save(visit);
       } else if (respondentRole && !(visit.respondentRoles ?? []).includes(respondentRole)) {
@@ -310,6 +314,8 @@ export class SessionsService {
           existingMatch.strength = mappedEvent.strength;
           existingMatch.profileHidden = dto.profileHidden;
           existingMatch.observerId = dto.observerId;
+          existingMatch.idStub = stubGuard.idStub;
+          existingMatch.consentStub = stubGuard.consentStub;
           existingMatch.answerCode = score;
           existingMatch.responseData = responseData;
           existingMatch.metadata = {
@@ -333,7 +339,8 @@ export class SessionsService {
             profileHidden: dto.profileHidden,
             observerId: dto.observerId,
             imported: false,
-            consentStub: false,
+            idStub: stubGuard.idStub,
+            consentStub: stubGuard.consentStub,
             kind: 'ANSWER',
             answerCode: score,
             activityVersion: null,
