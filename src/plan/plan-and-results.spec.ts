@@ -1,8 +1,7 @@
 import 'reflect-metadata';
 import { readFileSync } from 'fs';
 import { join } from 'path';
-import { ForbiddenException, Logger } from '@nestjs/common';
-import type { ExecutionContext } from '@nestjs/common';
+import { ForbiddenException, Logger, type ExecutionContext } from '@nestjs/common';
 import { createAccessHarness } from '../access/permissions.guard.spec';
 import { INTELLIGENCE_KEYS, toLegacyIntelligenceKey } from '../constants/intelligence.constants';
 import type { Intelligence } from '../entities/intelligence.entity';
@@ -22,7 +21,6 @@ import { TwinWorksService } from '../twinworks/twinworks.service';
 import { PlanController } from './plan.controller';
 import { PlanService } from './plan.service';
 
-const ADMIN_ID = '11111111-1111-4111-8111-111111111101';
 const TEACHER_LINKED_ID = '22222222-2222-4222-8222-222222222201';
 const TEACHER_UNLINKED_ID = '22222222-2222-4222-8222-222222222202';
 const PARENT_LINKED_ID = '33333333-3333-4333-8333-333333333301';
@@ -37,7 +35,11 @@ const rawPhysicalDraft = JSON.parse(
   readFileSync(join(process.cwd(), 'src/data/seed/physical_minimums_draft.json'), 'utf8'),
 );
 
-function makeCtx(controller: any, handler: Function, req: any): ExecutionContext {
+function makeCtx(
+  controller: any,
+  handler: (...args: any[]) => unknown,
+  req: any,
+): ExecutionContext {
   return {
     getHandler: () => handler,
     getClass: () => controller,

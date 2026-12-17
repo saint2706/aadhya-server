@@ -6,8 +6,8 @@ import {
   ForbiddenException,
   NotFoundException,
   ValidationPipe,
+  type ExecutionContext,
 } from '@nestjs/common';
-import type { ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import type { DataSource } from 'typeorm';
 import { RolesGuard } from '../../auth/roles.guard';
@@ -880,7 +880,7 @@ describe('Fairness report helper & admin-only endpoint (C4)', () => {
 
   it('restricts GET /sessions/fairness to URF_ADMIN and POST /sessions/observations to URF_ADMIN/TEACHER/FACILITATOR', () => {
     const guard = new RolesGuard(new Reflector());
-    const makeCtx = (handler: Function, role: string): ExecutionContext =>
+    const makeCtx = (handler: (...args: any[]) => unknown, role: string): ExecutionContext =>
       ({
         getHandler: () => handler,
         getClass: () => SessionsController,

@@ -1,6 +1,5 @@
 import 'reflect-metadata';
-import { ForbiddenException } from '@nestjs/common';
-import type { ExecutionContext } from '@nestjs/common';
+import { ForbiddenException, type ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
@@ -209,7 +208,7 @@ export function createAccessHarness(opts: AccessHarnessOptions = {}) {
 
 function buildContext(
   controllerClass: any,
-  handler: Function,
+  handler: (...args: any[]) => unknown,
   req: { user?: any; params?: any; body?: any; query?: any },
 ): ExecutionContext {
   return {
@@ -312,7 +311,9 @@ describe('Access control: Spec 4.2 permission matrix (table-driven, all 55 cells
     async (role, action, expectedScope) => {
       class DummyController {
         @RequirePermission(action)
-        handle() {}
+        handle() {
+          return true;
+        }
       }
 
       const { guard, consentService } = createAccessHarness({ employerConsentAllowed: true });
@@ -475,11 +476,15 @@ describe('Default deny, legacy role mapping, and relationship link types', () =>
 
   it('denies by default when @RequirePermission is missing, user is missing, or role is unknown', async () => {
     class UnannotatedController {
-      handle() {}
+      handle() {
+        return true;
+      }
     }
     class AnnotatedController {
       @RequirePermission('lens.read')
-      handle() {}
+      handle() {
+        return true;
+      }
     }
 
     const { guard } = createAccessHarness();
@@ -594,7 +599,7 @@ describe('Route-by-route personId audit: non-linked TEACHER and unlinked PARENT 
   const routesWithPersonId: Array<{
     label: string;
     controller: any;
-    handler: Function;
+    handler: (...args: any[]) => unknown;
     buildReq: (user: any) => any;
   }> = [
     {

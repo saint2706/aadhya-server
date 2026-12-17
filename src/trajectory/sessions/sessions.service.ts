@@ -216,18 +216,12 @@ export class SessionsService {
       const stubGuard = await this.projectOGuard.checkAndGuard(person, 'MATCHING');
 
       // Under EVIDENCE_STEP, serialize per-person updates using SELECT ... FOR UPDATE on intelligence
-      let lockedIntelligence: Intelligence | null = null;
-      if (settings.model === 'EVIDENCE_STEP') {
-        lockedIntelligence = await this.lockOrCreateIntelligence(
-          manager,
-          dto.personId,
-          settings.start,
-        );
-      } else {
-        lockedIntelligence = await manager
-          .getRepository(Intelligence)
-          .findOne({ where: { personId: dto.personId } });
-      }
+      const lockedIntelligence: Intelligence | null =
+        settings.model === 'EVIDENCE_STEP'
+          ? await this.lockOrCreateIntelligence(manager, dto.personId, settings.start)
+          : await manager
+              .getRepository(Intelligence)
+              .findOne({ where: { personId: dto.personId } });
 
       // One visit per (personId, sessionDate, observerId) with source = SESSION.
       // An observer change on the same date creates a new visit.

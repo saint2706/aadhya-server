@@ -1,6 +1,5 @@
 import 'reflect-metadata';
-import { ForbiddenException } from '@nestjs/common';
-import type { ExecutionContext } from '@nestjs/common';
+import { ForbiddenException, type ExecutionContext } from '@nestjs/common';
 import { LensController } from '../lens/lens.controller';
 import { ResponsesController } from '../responses/responses.controller';
 import { SessionsController } from '../trajectory/sessions/sessions.controller';
@@ -16,7 +15,11 @@ const OTHER_STUDENT_ID = '44444444-4444-4444-8444-444444444402';
 const EMPLOYER_ID = '55555555-5555-4555-8555-555555555501';
 const ACTIVITY_ID = '66666666-6666-4666-8666-666666666601';
 
-function makeCtx(controller: any, handler: Function, req: any): ExecutionContext {
+function makeCtx(
+  controller: any,
+  handler: (...args: any[]) => unknown,
+  req: any,
+): ExecutionContext {
   return {
     getHandler: () => handler,
     getClass: () => controller,

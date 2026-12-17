@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Intelligence } from '../entities/intelligence.entity';
@@ -130,7 +130,9 @@ export class ActivitiesService {
     // This would require either:
     // 1. Adding assessment metadata to the JSON file
     // 2. Using entity-based activities from the database (via /activities/entity endpoint)
-    // For now, assessmentId is accepted but ignored for compatibility
+    // For now, page and assessmentId are accepted but ignored for compatibility
+    void page;
+    void assessmentId;
 
     const total = this.activitiesData.questions.length;
 
@@ -206,20 +208,24 @@ export class ActivitiesService {
     | 'paragraph2'
     | 'media'
   > {
-    const {
-      key,
-      label,
-      icon,
-      title,
-      subtitle,
-      snippet,
-      description,
-      paragraph1,
-      paragraph2,
-      media,
-      ...rest
-    } = dto as any;
-    return rest;
+    const presentationKeys = [
+      'key',
+      'label',
+      'icon',
+      'title',
+      'subtitle',
+      'snippet',
+      'description',
+      'paragraph1',
+      'paragraph2',
+      'media',
+    ] as const;
+
+    const rest: Record<string, unknown> = { ...(dto as Record<string, unknown>) };
+    for (const field of presentationKeys) {
+      delete rest[field];
+    }
+    return rest as any;
   }
 
   // CRUD operations for entity-based activities
