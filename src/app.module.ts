@@ -15,6 +15,8 @@ import { ResponsesModule } from './responses/responses.module';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
 import { TrajectoryModule } from './trajectory/trajectory.module';
 import { SettingsModule } from './settings/settings.module';
+import { LensModule } from './lens/lens.module';
+import { ScoringModule } from './scoring/scoring.module';
 
 @Module({
   imports: [
@@ -34,6 +36,8 @@ import { SettingsModule } from './settings/settings.module';
     ResponsesModule,
     TrajectoryModule,
     SettingsModule,
+    LensModule,
+    ScoringModule,
   ],
   controllers: [AppController],
   providers: [

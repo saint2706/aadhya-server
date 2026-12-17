@@ -19,6 +19,12 @@ export class Assessment extends CommonEntity {
   @Column({ type: 'text' })
   conclusion: string;
 
+  @Column({ type: 'varchar', length: 64, unique: true, nullable: true })
+  code: string | null;
+
+  @Column({ type: 'integer', nullable: true })
+  activeVersion: number | null;
+
   @OneToMany(() => Activity, (activity) => activity.assessment)
   activities?: Activity[];
 }

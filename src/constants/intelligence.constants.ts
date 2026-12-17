@@ -76,6 +76,18 @@ export const INTELLIGENCE_KEY_TO_LENS_DOMAIN: Readonly<Record<IntelligenceKey, L
     nat: 'N',
   });
 
+export const INTELLIGENCE_KEY_TO_ACTIVITY_ATTRIBUTE: Readonly<Record<IntelligenceKey, string>> =
+  Object.freeze({
+    spa: 'spatial',
+    kin: 'bodily-kinesthetic',
+    log: 'logical-mathematical',
+    lin: 'linguistic',
+    mus: 'musical',
+    inter: 'interpersonal',
+    intra: 'intrapersonal',
+    nat: 'naturalistic',
+  });
+
 export const INTELLIGENCE_ATTRIBUTE_LABELS: Record<string, string> = {
   INTRAPERSONAL: 'Intrapersonal Intelligence',
   BODILY_KINESTHETIC: 'Bodily-Kinesthetic Intelligence',
@@ -88,16 +100,27 @@ export const INTELLIGENCE_ATTRIBUTE_LABELS: Record<string, string> = {
 };
 
 export function toIntelligenceKey(key: string): IntelligenceKey | null {
-  if ((INTELLIGENCE_KEYS as readonly string[]).includes(key)) {
-    return key as IntelligenceKey;
+  if (!key || typeof key !== 'string') {
+    return null;
   }
-  if (key in LEGACY_TO_INTELLIGENCE_KEY) {
-    return LEGACY_TO_INTELLIGENCE_KEY[key as LegacyIntelligenceKey];
+  const trimmed = key.trim();
+  const lower = trimmed.toLowerCase();
+  if ((INTELLIGENCE_KEYS as readonly string[]).includes(lower)) {
+    return lower as IntelligenceKey;
   }
-  if (key in LENS_DOMAIN_TO_INTELLIGENCE_KEY) {
-    return LENS_DOMAIN_TO_INTELLIGENCE_KEY[key as LensDomainCode];
+  const upperUnderscore = trimmed.toUpperCase().replace(/-/g, '_');
+  if (upperUnderscore in LEGACY_TO_INTELLIGENCE_KEY) {
+    return LEGACY_TO_INTELLIGENCE_KEY[upperUnderscore as LegacyIntelligenceKey];
+  }
+  const upper = trimmed.toUpperCase();
+  if (upper in LENS_DOMAIN_TO_INTELLIGENCE_KEY) {
+    return LENS_DOMAIN_TO_INTELLIGENCE_KEY[upper as LensDomainCode];
   }
   return null;
+}
+
+export function toActivityAttributeKey(key: IntelligenceKey): string {
+  return INTELLIGENCE_KEY_TO_ACTIVITY_ATTRIBUTE[key];
 }
 
 export function toLegacyIntelligenceKey(key: IntelligenceKey): LegacyIntelligenceKey {

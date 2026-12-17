@@ -16,6 +16,8 @@ export interface ActivityMetadata {
   [extra: string]: unknown;
 }
 
+export type AssessmentKind = 'INTELLIGENCE' | 'VISION' | 'PHYSICAL';
+
 @Entity('activities')
 export class Activity extends CommonEntity {
   @PrimaryGeneratedColumn('uuid')
@@ -39,5 +41,25 @@ export class Activity extends CommonEntity {
 
   @Column({ type: 'jsonb', nullable: true })
   metadata: ActivityMetadata;
-}
 
+  @Column({ type: 'varchar', length: 128, nullable: true })
+  itemKey: string | null;
+
+  @Column({ type: 'integer', default: 1 })
+  version: number;
+
+  @Column({ type: 'boolean', default: true })
+  isActive: boolean;
+
+  @Column({ type: 'varchar', length: 32, nullable: true })
+  intelligence: string | null;
+
+  @Column({ type: 'varchar', length: 32, nullable: true })
+  assessmentKind: AssessmentKind | null;
+
+  @Column({ type: 'jsonb', nullable: true })
+  roleWeights: Record<string, number> | null;
+
+  @Column({ type: 'varchar', length: 64, nullable: true })
+  contentHash: string | null;
+}

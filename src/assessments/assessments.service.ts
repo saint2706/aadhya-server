@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Assessment } from '../entities/assessment.entity';
+import { filterActiveActivitiesForVersion } from '../activities/active-activities.helper';
 import { CreateAssessmentDto } from './dto/create-assessment.dto';
 import { UpdateAssessmentDto } from './dto/update-assessment.dto';
 
@@ -18,10 +19,19 @@ export class AssessmentsService {
   }
 
   async findAll(): Promise<Assessment[]> {
-    return await this.assessmentRepository.find({
+    const assessments = await this.assessmentRepository.find({
       relations: ['activities'],
       order: { createdAt: 'DESC' },
     });
+    for (const assessment of assessments) {
+      if (assessment.activities) {
+        assessment.activities = filterActiveActivitiesForVersion(
+          assessment.activities,
+          assessment.activeVersion,
+        );
+      }
+    }
+    return assessments;
   }
 
   async findOne(id: string): Promise<Assessment> {
@@ -32,6 +42,13 @@ export class AssessmentsService {
 
     if (!assessment) {
       throw new NotFoundException(`Assessment with ID ${id} not found`);
+    }
+
+    if (assessment.activities) {
+      assessment.activities = filterActiveActivitiesForVersion(
+        assessment.activities,
+        assessment.activeVersion,
+      );
     }
 
     return assessment;
@@ -48,4 +65,3 @@ export class AssessmentsService {
     await this.assessmentRepository.softRemove(assessment);
   }
 }
-

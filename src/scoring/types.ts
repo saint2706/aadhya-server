@@ -112,3 +112,12 @@ export interface BandMetadata {
   label: string;
   guidance: string;
 }
+
+export interface ScoreMetaEntry {
+  clearCount12m: number;
+  lastEvidenceAt: string | null;
+  band: ScoringBand;
+  reCheckDue: boolean;
+}
+
+export type ScoreMetaMap = Record<string, ScoreMetaEntry>;

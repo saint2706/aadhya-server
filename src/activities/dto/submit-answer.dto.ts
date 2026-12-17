@@ -1,4 +1,12 @@
-import { IsInt, IsOptional, IsUUID, Min, Max } from 'class-validator';
+import { IsBoolean, IsIn, IsInt, IsOptional, IsUUID, Min, Max } from 'class-validator';
+import type { RespondentRole } from '../../scoring/types';
+
+const VALID_RESPONDENT_ROLES: ReadonlyArray<RespondentRole> = [
+  'TEACHER',
+  'PARENT',
+  'FACILITATOR',
+  'STUDENT',
+];
 
 export class SubmitAnswerDto {
   @IsUUID()
@@ -13,4 +21,20 @@ export class SubmitAnswerDto {
   @Min(0)
   @IsOptional()
   timeSpentSeconds?: number;
+
+  @IsOptional()
+  @IsIn(VALID_RESPONDENT_ROLES)
+  respondentRole?: RespondentRole;
+
+  @IsOptional()
+  @IsUUID()
+  personId?: string;
+
+  @IsOptional()
+  @IsUUID()
+  observerId?: string;
+
+  @IsOptional()
+  @IsBoolean()
+  profileHidden?: boolean;
 }

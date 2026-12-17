@@ -5,6 +5,7 @@ import { Intelligence } from '../entities/intelligence.entity';
 import { Physical } from '../entities/physical.entity';
 import { Activity } from '../entities/activity.entity';
 import { Assessment } from '../entities/assessment.entity';
+import { filterActiveActivitiesForVersion } from './active-activities.helper';
 
 const PHYSICAL_ATTRIBUTES = [
   'vision',
@@ -110,7 +111,11 @@ export class ActivitiesService {
     }
   }
 
-  getActivities(page: number = 1, limit: number = 5, assessmentId?: string): {
+  getActivities(
+    page: number = 1,
+    limit: number = 5,
+    assessmentId?: string,
+  ): {
     questions: QuestionActivity[];
     pagination: {
       page: number;
@@ -126,16 +131,16 @@ export class ActivitiesService {
     // 1. Adding assessment metadata to the JSON file
     // 2. Using entity-based activities from the database (via /activities/entity endpoint)
     // For now, assessmentId is accepted but ignored for compatibility
-    
+
     const total = this.activitiesData.questions.length;
-    
+
     // Create a copy of all activities and shuffle them each time
     const shuffled = [...this.activitiesData.questions];
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
-    
+
     // Return only the requested number of random activities
     const questions = shuffled.slice(0, limit);
     const totalPages = Math.ceil(total / limit);
@@ -163,8 +168,16 @@ export class ActivitiesService {
 
   private mergeMetadataFields(dto: CreateActivityDto | UpdateActivityDto): Record<string, unknown> {
     const presentationKeys = [
-      'key', 'label', 'icon', 'title', 'subtitle',
-      'snippet', 'description', 'paragraph1', 'paragraph2', 'media',
+      'key',
+      'label',
+      'icon',
+      'title',
+      'subtitle',
+      'snippet',
+      'description',
+      'paragraph1',
+      'paragraph2',
+      'media',
     ] as const;
 
     const merged: Record<string, unknown> = { ...(dto.metadata || {}) };
@@ -178,8 +191,34 @@ export class ActivitiesService {
     return merged;
   }
 
-  private stripPresentationFields(dto: CreateActivityDto | UpdateActivityDto): Omit<typeof dto, 'key' | 'label' | 'icon' | 'title' | 'subtitle' | 'snippet' | 'description' | 'paragraph1' | 'paragraph2' | 'media'> {
-    const { key, label, icon, title, subtitle, snippet, description, paragraph1, paragraph2, media, ...rest } = dto as any;
+  private stripPresentationFields(
+    dto: CreateActivityDto | UpdateActivityDto,
+  ): Omit<
+    typeof dto,
+    | 'key'
+    | 'label'
+    | 'icon'
+    | 'title'
+    | 'subtitle'
+    | 'snippet'
+    | 'description'
+    | 'paragraph1'
+    | 'paragraph2'
+    | 'media'
+  > {
+    const {
+      key,
+      label,
+      icon,
+      title,
+      subtitle,
+      snippet,
+      description,
+      paragraph1,
+      paragraph2,
+      media,
+      ...rest
+    } = dto as any;
     return rest;
   }
 
@@ -190,9 +229,7 @@ export class ActivitiesService {
     });
 
     if (!assessment) {
-      throw new NotFoundException(
-        `Assessment with ID ${createActivityDto.assessmentId} not found`,
-      );
+      throw new NotFoundException(`Assessment with ID ${createActivityDto.assessmentId} not found`);
     }
 
     const metadata = this.mergeMetadataFields(createActivityDto);
@@ -203,18 +240,46 @@ export class ActivitiesService {
   }
 
   async findAllActivities(): Promise<Activity[]> {
-    return await this.activityRepository.find({
+    const activities = await this.activityRepository.find({
+      where: { isActive: true },
       relations: ['assessment'],
       order: { createdAt: 'DESC' },
     });
+
+    const groupedByAssessment = new Map<
+      string,
+      { activeVersion?: number | null; items: Activity[] }
+    >();
+    for (const activity of activities) {
+      const bucketKey = activity.assessmentId ?? '__none__';
+      const bucket = groupedByAssessment.get(bucketKey);
+      if (bucket) {
+        bucket.items.push(activity);
+      } else {
+        groupedByAssessment.set(bucketKey, {
+          activeVersion: activity.assessment?.activeVersion,
+          items: [activity],
+        });
+      }
+    }
+
+    const filtered: Activity[] = [];
+    for (const bucket of groupedByAssessment.values()) {
+      filtered.push(...filterActiveActivitiesForVersion(bucket.items, bucket.activeVersion));
+    }
+    return filtered;
   }
 
   async findActivitiesByAssessment(assessmentId: string): Promise<Activity[]> {
-    return await this.activityRepository.find({
-      where: { assessmentId },
+    const assessment = await this.assessmentRepository.findOne({
+      where: { id: assessmentId },
+    });
+    const activities = await this.activityRepository.find({
+      where: { assessmentId, isActive: true },
       relations: ['assessment'],
       order: { createdAt: 'DESC' },
     });
+    return filterActiveActivitiesForVersion(activities, assessment?.activeVersion);
   }
 
   async findOneActivity(id: string): Promise<Activity> {
@@ -233,7 +298,10 @@ export class ActivitiesService {
   async updateActivity(id: string, updateActivityDto: UpdateActivityDto): Promise<Activity> {
     const activity = await this.findOneActivity(id);
 
-    if (updateActivityDto.assessmentId && updateActivityDto.assessmentId !== activity.assessmentId) {
+    if (
+      updateActivityDto.assessmentId &&
+      updateActivityDto.assessmentId !== activity.assessmentId
+    ) {
       const assessment = await this.assessmentRepository.findOne({
         where: { id: updateActivityDto.assessmentId },
       });
@@ -299,4 +367,3 @@ export class ActivitiesService {
     return { physical: physical.data };
   }
 }
-

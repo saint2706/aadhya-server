@@ -6,12 +6,17 @@ import { Response } from '../entities/response.entity';
 import { Intelligence } from '../entities/intelligence.entity';
 import { Physical } from '../entities/physical.entity';
 import { Activity } from '../entities/activity.entity';
+import { Assessment } from '../entities/assessment.entity';
+import { Visit } from '../entities/visit.entity';
+import { SettingsModule } from '../settings/settings.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Response, Intelligence, Physical, Activity])],
+  imports: [
+    TypeOrmModule.forFeature([Response, Intelligence, Physical, Activity, Assessment, Visit]),
+    SettingsModule,
+  ],
   controllers: [ResponsesController],
   providers: [ResponsesService],
   exports: [ResponsesService],
 })
 export class ResponsesModule {}
-

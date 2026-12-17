@@ -31,15 +31,18 @@ export class ResponsesController {
 
   @Post('submit-answer')
   @Version('1')
-  async submitAnswer(
-    @Body() submitAnswerDto: SubmitAnswerDto,
-    @CurrentUser() user: any,
-  ) {
+  async submitAnswer(@Body() submitAnswerDto: SubmitAnswerDto, @CurrentUser() user: any) {
+    const targetPersonId = submitAnswerDto.personId ?? user.id;
     return await this.responsesService.submitAnswer(
       submitAnswerDto.activityId,
       submitAnswerDto.optionValue,
-      user.id,
+      targetPersonId,
       submitAnswerDto.timeSpentSeconds,
+      {
+        respondentRole: submitAnswerDto.respondentRole,
+        observerId: submitAnswerDto.observerId ?? (submitAnswerDto.personId ? user.id : null),
+        profileHidden: submitAnswerDto.profileHidden,
+      },
     );
   }
 
@@ -95,4 +98,3 @@ export class ResponsesController {
     return await this.responsesService.getPersonStats(personId);
   }
 }
-
