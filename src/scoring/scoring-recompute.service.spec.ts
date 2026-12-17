@@ -178,6 +178,157 @@ describe('ScoringRecomputeService & ScoringController', () => {
     expect(allResult).toEqual({ recomputedCount: 1, personIds: [personId] });
   });
 
+  it('applies unequal respondentWeight across LENS and SESSION FACILITATOR events during recompute', async () => {
+    const personId = 'person-weights';
+    const visitMixed = { id: 'v-mixed', visitDate: new Date('2026-12-10T10:00:00Z') } as Visit;
+    const intelligences: Intelligence[] = [];
+    const responses: Response[] = [
+      {
+        id: 'r-t',
+        personId,
+        visitId: visitMixed.id,
+        visit: visitMixed,
+        domain: 'intelligence',
+        attribute: 'musical',
+        source: 'LENS',
+        respondentRole: 'TEACHER',
+        kind: 'ANSWER' as const,
+        answerCode: 1,
+        target: 100,
+        strength: 1,
+        imported: false,
+        createdAt: visitMixed.visitDate,
+      },
+      {
+        id: 'r-p',
+        personId,
+        visitId: visitMixed.id,
+        visit: visitMixed,
+        domain: 'intelligence',
+        attribute: 'musical',
+        source: 'LENS',
+        respondentRole: 'PARENT',
+        kind: 'ANSWER' as const,
+        answerCode: 4,
+        target: 0,
+        strength: 0.5,
+        imported: false,
+        createdAt: visitMixed.visitDate,
+      },
+      {
+        id: 'r-s',
+        personId,
+        visitId: visitMixed.id,
+        visit: visitMixed,
+        domain: 'intelligence',
+        attribute: 'musical',
+        source: 'LENS',
+        respondentRole: 'STUDENT',
+        kind: 'ANSWER' as const,
+        answerCode: 2,
+        target: 100,
+        strength: 0.5,
+        imported: false,
+        createdAt: visitMixed.visitDate,
+      },
+      {
+        id: 'r-f',
+        personId,
+        visitId: visitMixed.id,
+        visit: visitMixed,
+        domain: 'intelligence',
+        attribute: 'musical',
+        source: 'SESSION',
+        respondentRole: 'FACILITATOR',
+        profileHidden: true,
+        kind: 'ANSWER' as const,
+        answerCode: 3,
+        target: 100,
+        strength: 1,
+        metadata: { roleWeight: null },
+        imported: false,
+        createdAt: visitMixed.visitDate,
+      },
+    ] as unknown as Response[];
+
+    const personRepo = {
+      findOne: jest.fn(async () => ({ id: personId }) as Person),
+    };
+    const responseRepo = {
+      find: jest.fn(async () => responses),
+    };
+    const intelligenceRepo = {
+      save: jest.fn(async (entity: Intelligence) => {
+        const idx = intelligences.findIndex((i) => i.personId === entity.personId);
+        if (idx >= 0) intelligences[idx] = entity;
+        else intelligences.push(entity);
+        return entity;
+      }),
+    };
+    const createQueryBuilder = jest.fn((entityClass?: unknown) => {
+      let target = entityClass;
+      let values: any = null;
+      const qb = {
+        setLock: jest.fn(() => qb),
+        where: jest.fn(() => qb),
+        getOne: jest.fn(async () =>
+          target === Physical ? null : (intelligences.find((i) => i.personId === personId) ?? null),
+        ),
+        insert: jest.fn(() => qb),
+        into: jest.fn((e: unknown) => {
+          target = e;
+          return qb;
+        }),
+        values: jest.fn((v: any) => {
+          values = v;
+          return qb;
+        }),
+        orIgnore: jest.fn(() => qb),
+        execute: jest.fn(async () => {
+          if (target === Intelligence && intelligences.length === 0) {
+            intelligences.push({ id: 'intel-w', ...values });
+          }
+          return { raw: [], identifiers: [] };
+        }),
+      };
+      return qb;
+    });
+    const manager = {
+      getRepository: jest.fn((e: unknown) => {
+        if (e === Person) return personRepo;
+        if (e === Response) return responseRepo;
+        if (e === Intelligence) return intelligenceRepo;
+        throw new Error(`Unexpected repo ${String(e)}`);
+      }),
+      createQueryBuilder,
+    };
+    const dataSource = {
+      transaction: jest.fn(async <T>(work: (m: typeof manager) => Promise<T>) => work(manager)),
+    } as unknown as DataSource;
+
+    const settingsService = {
+      getScoringSettings: jest.fn(async () => ({
+        ...DEFAULT_SCORING_SETTINGS,
+        model: 'EVIDENCE_STEP' as const,
+        respondentWeight: {
+          TEACHER: 1.5,
+          PARENT: 0.5,
+          FACILITATOR: 1.2,
+          STUDENT: 0.8,
+        },
+      })),
+    } as unknown as SettingsService;
+
+    const service = new ScoringRecomputeService(dataSource, settingsService);
+    const result = await service.recomputePerson(personId, new Date('2026-12-17T00:00:00Z'));
+
+    // Exact hand-computed value for TEACHER=1.5(code1), PARENT=0.5(code4), STUDENT=0.8(code2), FACILITATOR=1.2(obs3)
+    const expected = 50 + (1 - 0.85 * 0.975 * 0.96 * 0.88) * (310 / 3.35 - 50);
+    expect(result.intelligence.data.MUSICAL).toBeCloseTo(expected, 10);
+    expect(result.intelligence.meta.MUSICAL.clearCount12m).toBe(4);
+    expect(result.intelligence.meta.MUSICAL.band).toBe('UNDER_RESEARCH');
+  });
+
   it('restricts ScoringController endpoints to URF_ADMIN via RolesGuard', () => {
     const guard = new RolesGuard(new Reflector());
     const makeCtx = (role: string): ExecutionContext =>

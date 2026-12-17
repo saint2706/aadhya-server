@@ -50,10 +50,10 @@ export class SessionsController {
       delegatedObserver = true;
     }
 
-    const effectiveRespondentRole: RespondentRole | undefined =
+    const effectiveRespondentRole: RespondentRole =
       callerRole === 'URF_ADMIN'
-        ? dto.respondentRole
-        : user?.rawRole?.toUpperCase() === 'FACILITATOR'
+        ? (dto.respondentRole ?? 'FACILITATOR')
+        : typeof user?.rawRole === 'string' && user.rawRole.trim().toUpperCase() === 'FACILITATOR'
           ? 'FACILITATOR'
           : 'TEACHER';
 

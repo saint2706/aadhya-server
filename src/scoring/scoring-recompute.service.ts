@@ -118,7 +118,7 @@ function toRecomputeEvent(response: Response, settings: ScoringSettings): Recomp
     };
   }
 
-  // Re-evaluate Session observations with current settings when raw score & roleWeight are recorded
+  // Re-evaluate Session and Rehearsal observations with current settings when raw score is recorded
   if (
     response.source === 'SESSION' &&
     response.answerCode !== null &&
@@ -147,6 +147,32 @@ function toRecomputeEvent(response: Response, settings: ScoringSettings): Recomp
       visitDate,
       kind: 'EVIDENCE',
       source: 'SESSION',
+      target: mapped.target,
+      strength: mapped.strength,
+      profileHidden: response.profileHidden ?? undefined,
+      imported: response.imported,
+      occurredAt,
+    };
+  }
+
+  if (
+    response.source === 'REHEARSAL' &&
+    response.answerCode !== null &&
+    response.answerCode !== undefined
+  ) {
+    const mapped = observationToEvent(response.answerCode, null, response.profileHidden ?? true, {
+      respondentRole: asRespondentRole(response.respondentRole),
+      settings,
+    });
+    if (!mapped) {
+      return null;
+    }
+    return {
+      id: response.id,
+      visitId,
+      visitDate,
+      kind: 'EVIDENCE',
+      source: 'REHEARSAL',
       target: mapped.target,
       strength: mapped.strength,
       profileHidden: response.profileHidden ?? undefined,

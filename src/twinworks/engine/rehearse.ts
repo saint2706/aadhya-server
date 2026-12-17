@@ -28,6 +28,7 @@ export function rehearsePlacement(
     role.physicalMinimums ?? {},
     supportIds,
     supportsById,
+    { colourVisionCheck: Boolean(role.colourVisionCheck) },
   );
 
   const readingText = phys.hasRemainingPhysicalGap
@@ -42,6 +43,8 @@ export function rehearsePlacement(
     physical: phys.lines,
     physicalReading: phys.physicalReading,
     physicalSuggestions: phys.physicalSuggestions,
+    requiredSupports: phys.requiredSupports,
+    checkLines: phys.checkLines,
     workplaceActions: phys.workplaceActions,
     readingText,
     draft: true,

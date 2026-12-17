@@ -1,6 +1,8 @@
 import {
   DEFAULT_LENS_REQUIRE_ALL_64,
   DEFAULT_SCORING_SETTINGS,
+  MAX_RESPONDENT_WEIGHT,
+  MIN_RESPONDENT_WEIGHT,
   type BandThresholds,
   type RespondentRole,
   type RespondentWeights,
@@ -157,13 +159,17 @@ export function validateSettingValue(key: string, value: unknown): string | null
 
     case 'scoring.respondentWeight': {
       if (!value || typeof value !== 'object' || Array.isArray(value)) {
-        return 'scoring.respondentWeight must be an object mapping respondent roles to weights in [0, 1]';
+        return `scoring.respondentWeight must be an object mapping respondent roles to weights in [${MIN_RESPONDENT_WEIGHT}, ${MAX_RESPONDENT_WEIGHT}]`;
       }
       const weights = value as Record<string, unknown>;
       for (const role of VALID_ROLES) {
         const weight = weights[role];
-        if (!isFiniteNumber(weight) || weight < 0 || weight > 1) {
-          return `scoring.respondentWeight.${role} must be a finite number between 0 and 1`;
+        if (
+          !isFiniteNumber(weight) ||
+          weight < MIN_RESPONDENT_WEIGHT ||
+          weight > MAX_RESPONDENT_WEIGHT
+        ) {
+          return `scoring.respondentWeight.${role} must be a finite number between ${MIN_RESPONDENT_WEIGHT} and ${MAX_RESPONDENT_WEIGHT}`;
         }
       }
       for (const existingKey of Object.keys(weights)) {

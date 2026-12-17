@@ -200,7 +200,7 @@ export class SessionsService {
     }
 
     const settings = await this.settingsService.getScoringSettings();
-    const respondentRole: RespondentRole | null = dto.respondentRole ?? null;
+    const respondentRole: RespondentRole = dto.respondentRole ?? 'FACILITATOR';
     const sessionDateIso = formatSessionDateIsoDay(sessionDayUtc);
 
     return this.dataSource.transaction(async (manager) => {

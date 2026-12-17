@@ -70,7 +70,10 @@ export class ResponsesController {
     if (callerRole === 'STUDENT') {
       respondentRole = 'STUDENT';
     } else if (callerRole === 'TEACHER') {
-      respondentRole = 'TEACHER';
+      respondentRole =
+        typeof user?.rawRole === 'string' && user.rawRole.trim().toUpperCase() === 'FACILITATOR'
+          ? 'FACILITATOR'
+          : 'TEACHER';
     } else if (callerRole === 'PARENT') {
       respondentRole = 'PARENT';
     } else if (callerRole === 'URF_ADMIN') {

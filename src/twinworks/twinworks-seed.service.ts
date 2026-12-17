@@ -18,6 +18,7 @@ export interface ValidatedTwinWorksRoleSeed {
   stream: string;
   demand: Record<IntelligenceKey, number>;
   physicalMinimums: Partial<Record<PhysicalAttributeKey, number>>;
+  colourVisionCheck: boolean;
   source: string | null;
   tagging: string | null;
   legalConditions: string[];
@@ -165,6 +166,24 @@ export function validateTwinWorksSeedData(
     }
   }
 
+  // 2b. Parse colourVisionCheckRoles (data-driven role list from JSON seed)
+  const colourVisionCheckRoleSet = new Set<string>();
+  if (phys.colourVisionCheckRoles !== undefined) {
+    if (!Array.isArray(phys.colourVisionCheckRoles)) {
+      throw new Error(
+        'Malformed physical_minimums_draft: "colourVisionCheckRoles" must be an array',
+      );
+    }
+    for (const roleId of phys.colourVisionCheckRoles) {
+      if (typeof roleId !== 'string' || roleId.trim().length === 0) {
+        throw new Error(
+          'Malformed physical_minimums_draft: "colourVisionCheckRoles" contains invalid roleId',
+        );
+      }
+      colourVisionCheckRoleSet.add(roleId.trim());
+    }
+  }
+
   // 3. Validate roles from TwinWorks_Seed.json
   if (!Array.isArray(tw.roles) || tw.roles.length === 0) {
     throw new Error('Malformed TwinWorks seed: "roles" must be a non-empty array');
@@ -223,6 +242,7 @@ export function validateTwinWorksSeedData(
       stream: entry.stream.trim(),
       demand,
       physicalMinimums: minimumsByRoleId.get(id) ?? {},
+      colourVisionCheck: colourVisionCheckRoleSet.has(id),
       source: typeof entry.source === 'string' ? entry.source.trim() : null,
       tagging: typeof entry.tagging === 'string' ? entry.tagging.trim() : null,
       legalConditions,
@@ -358,6 +378,7 @@ export class TwinWorksSeedService {
             stream: seedRole.stream,
             demand: seedRole.demand,
             physicalMinimums: seedRole.physicalMinimums,
+            colourVisionCheck: seedRole.colourVisionCheck,
             source: seedRole.source,
             tagging: seedRole.tagging,
             legalConditions: seedRole.legalConditions,
@@ -375,6 +396,7 @@ export class TwinWorksSeedService {
           (existing.tagging ?? null) === seedRole.tagging &&
           stableJson(existing.demand) === stableJson(seedRole.demand) &&
           stableJson(existing.physicalMinimums ?? {}) === stableJson(seedRole.physicalMinimums) &&
+          Boolean(existing.colourVisionCheck) === seedRole.colourVisionCheck &&
           stableJson(existing.legalConditions ?? []) === stableJson(seedRole.legalConditions);
 
         if (isSame) {
@@ -387,6 +409,7 @@ export class TwinWorksSeedService {
         existing.stream = seedRole.stream;
         existing.demand = seedRole.demand;
         existing.physicalMinimums = seedRole.physicalMinimums;
+        existing.colourVisionCheck = seedRole.colourVisionCheck;
         existing.source = seedRole.source;
         existing.tagging = seedRole.tagging;
         existing.legalConditions = seedRole.legalConditions;

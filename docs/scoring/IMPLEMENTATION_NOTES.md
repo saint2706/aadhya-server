@@ -25,8 +25,8 @@ All schema changes live in TypeORM migrations under `src/migrations/` starting a
    - `key` (varchar 128, PK), `value` (jsonb), `updatedAt` (timestamp), `updatedBy` (uuid, nullable), `effectiveFrom` (timestamp).
 2. `visits` (`1768500602000`, extended in `1768500604000`):
    - `id` (uuid, PK), `personId` (uuid, FK -> `person`), `assessmentId` (uuid, nullable, FK -> `assessments`), `source` (varchar 32: `LENS | SESSION | REHEARSAL | IMPORT`), `visitDate` (timestamptz), `openedAt` (timestamptz), `closedAt` (timestamptz, nullable), `scoreAtVisitStart` (jsonb), `instrumentVersion` (integer, nullable), `respondentRoles` (jsonb, nullable), `observerId` (uuid, nullable), `sessionCode` (varchar 32, nullable), `sessionRole` (varchar 128, nullable), `idStub` (boolean), `consentStub` (boolean), `createdAt`, `updatedAt`, `deletedAt`.
-3. `roles` (`1768500605000`):
-   - `id` (varchar 32, PK), `name`, `family`, `stream`, `demand` (jsonb), `physicalMinimums` (jsonb), `source`, `tagging`, `legalConditions` (jsonb), `createdAt`, `updatedAt`.
+3. `roles` (`1768500605000`, extended in `1768500610000`):
+   - `id` (varchar 32, PK), `name`, `family`, `stream`, `demand` (jsonb), `physicalMinimums` (jsonb), `colourVisionCheck` (boolean, default false), `source`, `tagging`, `legalConditions` (jsonb), `createdAt`, `updatedAt`.
 4. `supports` (`1768500605000`):
    - `id` (varchar 64, PK), `label`, `what` (text), `helps` (jsonb), `physicalHelps` (jsonb), `source`, `createdAt`, `updatedAt`.
 5. `role_permissions` (`1768500607000`):
@@ -103,22 +103,22 @@ All schema changes live in TypeORM migrations under `src/migrations/` starting a
 
 ## 4. Settings Keys
 
-| Key                             | Default                                                 | Valid Range / Values                       |
-| ------------------------------- | ------------------------------------------------------- | ------------------------------------------ |
-| `scoring.model`                 | `LEGACY_SUM`                                            | `LEGACY_SUM`, `EVIDENCE_STEP`              |
-| `scoring.stepRate`              | `0.10`                                                  | `0.01` to `0.5`                            |
-| `scoring.start`                 | `50`                                                    | `0` to `100`                               |
-| `scoring.cap`                   | `95`                                                    | `0` to `100` (must be > floor)             |
-| `scoring.floor`                 | `5`                                                     | `0` to `100` (must be < cap)               |
-| `scoring.partialStrength`       | `0.5`                                                   | `(0, 1]`                                   |
-| `scoring.profileSeenMultiplier` | `0.5`                                                   | `[0, 1]`                                   |
-| `scoring.zeroScoreStrength`     | `0.5`                                                   | `[0, 1]`                                   |
-| `scoring.minClearForBand`       | `5`                                                     | integer >= 0                               |
-| `scoring.clearWindowDays`       | `365`                                                   | integer >= 1                               |
-| `scoring.recheckAfterDays`      | `182`                                                   | integer >= 1                               |
-| `scoring.bands`                 | `{ GREEN: 70, YELLOW: 50, LIGHT_RED: 30 }`              | `GREEN > YELLOW > LIGHT_RED` in `[0, 100]` |
-| `scoring.respondentWeight`      | `{ TEACHER: 1, PARENT: 1, FACILITATOR: 1, STUDENT: 1 }` | each `[0, 1]`                              |
-| `lens.requireAll64`             | `true`                                                  | boolean (applies in `LEGACY_SUM` only)     |
+| Key                             | Default                                                 | Valid Range / Values                                                                     |
+| ------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `scoring.model`                 | `LEGACY_SUM`                                            | `LEGACY_SUM`, `EVIDENCE_STEP`                                                            |
+| `scoring.stepRate`              | `0.10`                                                  | `0.01` to `0.5`                                                                          |
+| `scoring.start`                 | `50`                                                    | `0` to `100`                                                                             |
+| `scoring.cap`                   | `95`                                                    | `0` to `100` (must be > floor)                                                           |
+| `scoring.floor`                 | `5`                                                     | `0` to `100` (must be < cap)                                                             |
+| `scoring.partialStrength`       | `0.5`                                                   | `(0, 1]`                                                                                 |
+| `scoring.profileSeenMultiplier` | `0.5`                                                   | `[0, 1]`                                                                                 |
+| `scoring.zeroScoreStrength`     | `0.5`                                                   | `[0, 1]`                                                                                 |
+| `scoring.minClearForBand`       | `5`                                                     | integer >= 0                                                                             |
+| `scoring.clearWindowDays`       | `365`                                                   | integer >= 1                                                                             |
+| `scoring.recheckAfterDays`      | `182`                                                   | integer >= 1                                                                             |
+| `scoring.bands`                 | `{ GREEN: 70, YELLOW: 50, LIGHT_RED: 30 }`              | `GREEN > YELLOW > LIGHT_RED` in `[0, 100]`                                               |
+| `scoring.respondentWeight`      | `{ TEACHER: 1, PARENT: 1, FACILITATOR: 1, STUDENT: 1 }` | each `[0.1, 2]` (all 4 roles required; `stepRate * max <= 1`; migration `1768500609000`) |
+| `lens.requireAll64`             | `true`                                                  | boolean (applies in `LEGACY_SUM` only)                                                   |
 
 ## 5. Permissions Matrix
 
@@ -187,22 +187,25 @@ pnpm seed:twinworks
 pnpm seed:access
 ```
 
-## 9. Open Points
+## 9. Open Points and Decisions
 
 ### From Build Spec Section 7
 
-1. Physical and vision assessment seed keys and scale: current physical attributes use `vision`, `hearing`, `speech`, `intellectual`, `movement`, `smell`, `touch` on `0-100` (`mobility` maps to `movement`). Confirm final keys with URF.
-2. Hearing minimums, visual or vibrating alarms when hearing < 30, and colour vision checks for wiring (`R09`) and grading (`I02`, `I06`).
-3. School Administrator role: not created as a separate role in first release. Confirm keep or drop.
-4. Student self-view: `STUDENT` currently has `plan.read = NONE`. Design child-friendly read-only plan with no numbers later.
-5. Respondent weights: currently default to `1` for all four respondent roles.
-6. Seven or eight shades: seed files list seven shades while Glenn mentioned eight once. Confirm final shade list.
-7. Team 17 Ability Atlas: Lens D2 does not wait; intelligence and physical tables expose integration hooks.
+1. **Physical and vision assessment keys and scale (Decided):** Keep the existing attributes (`vision`, `hearing`, `speech`, `intellectual`, `movement`, `smell`, `touch`) on a `0-100` scale as built. The spec alias `mobility` maps to `movement`.
+2. **Hearing and colour vision supports (Done, Phase F2):** Both are workplace supports and checks, never hard blocks. Hearing `< 30` adds a required support line (`visual or vibrating alarm`) with safety-alarm reason text on every role, and produces no line when hearing is missing or `UNDER_RESEARCH`. Roles listed under `colourVisionCheckRoles` in `src/data/seed/physical_minimums_draft.json` (`R09`, `I02`, `I06`) add a non-blocking check line (`colour vision check needed before placement`) regardless of whether vision data exists, without changing the intelligence match.
+3. **School Administrator role (Decided):** Dropped for the first release. A school administrator is a `TEACHER` with `TEACHER_STUDENT` links.
+4. **Student self-view (Decided):** `STUDENT` keeps `plan.read = NONE` until a child-friendly, no-numbers design exists.
+5. **Respondent weights (Decided via EGM brainstorm, Phase F1):**
+   - **Options considered:** (A) Equal defaults `{ TEACHER: 1, PARENT: 1, FACILITATOR: 1, STUDENT: 1 }` with admin calibration in `[0.1, 2.0]`; (B) Lower `STUDENT` default (0.5 or 0.7) while keeping adult roles at 1.0; (C) Unequal defaults across `TEACHER`, `PARENT`, and `FACILITATOR`; (D) Context-dependent adaptive weights.
+   - **Decision:** Keep equal defaults `{ TEACHER: 1, PARENT: 1, FACILITATOR: 1, STUDENT: 1 }` in `scoring.respondentWeight`, editable by `URF_ADMIN` via `PATCH /api/v1/settings/scoring.respondentWeight` with each role validated in `[0.1, 2.0]` (all four roles required, `stepRate * max(weight) <= 1`), seeded idempotently by migration `1768500609000`.
+   - **Reasons:** Spec 1.9 golden tests mathematically require `TEACHER = 1`, `PARENT = 1`, and `FACILITATOR = 1` (including mixed teacher+parent batches). Lowering `STUDENT` without GiveGoa empirical data introduces a strength-suppression trap around the neutral score of `50` (8 full-agree items at `0.5` reach only `66.8`, never `GREEN`, while 5 partial-disagree items drop to `44.1` `LIGHT_RED`) and discounts neurodivergent students who mask at school. Enforcing a `0.1` floor prevents any role from being muted to `0`, and `clearCount12m < 5` (`UNDER_RESEARCH`) remains untouched. Full event history lets URF calibrate weights after pilot data arrives and recompute cleanly.
+6. **Seven or eight shades (Decided):** Seven shades is final, matching the seed files.
+7. **Team 17 Ability Atlas (Note):** Lens D2 does not wait; intelligence and physical tables expose integration hooks.
 
 ### Found During Implementation
 
-8. Legacy `POST /persons/add-child` still creates `relationType: 'educator'` rows, which do not grant `TEACHER_STUDENT` permissions. Confirm whether to retire that route in favor of admin-managed `/access/links`.
-9. `PersonService.getPersonById` returns raw `Person` columns including hashed passwords. Strip `password` in a follow-up cleanup.
-10. `ALLOW_STUBS_FOR_REAL_DATA` defaults to `false`, blocking non-sample students while Project O stubs are active. Swap `PROJECT_O_IDENTITY_SERVICE` and `PROJECT_O_CONSENT_SERVICE` in `ProjectOModule` before enabling real student data.
-11. TwinWorks `physical_minimums_draft.json` values are still draft proposals (`draft: true` on rehearsal responses) pending URF approval.
-12. Re-check Trajectory `heldWithin = 0.4` and the 8-point flag threshold with simulated terms after `EVIDENCE_STEP` is turned on.
+8. **Legacy `POST /persons/add-child` route (Question for Glenn):** This route still creates `relationType: 'educator'` rows, which do not grant `TEACHER_STUDENT` permissions. Confirm with Glenn whether to retire it in favor of admin-managed `/access/links`.
+9. **Password hash exposure (Fixed):** `Person.password` now uses `@Column({ select: false })` so hashed passwords are excluded from queries by default, and `AuthService.login` opts in explicitly via `.addSelect('person.password')`.
+10. **Project O stub guard (Decided):** `ALLOW_STUBS_FOR_REAL_DATA` stays `false` until real Project O identity and consent services are live.
+11. **TwinWorks draft physical minimums (Note):** `src/data/seed/physical_minimums_draft.json` values remain marked `draft: true` on rehearsal responses pending URF approval.
+12. **Trajectory threshold re-check (Note):** Re-check `heldWithin = 0.4` and the 8-point flag threshold with simulated terms after `scoring.model` switches to `EVIDENCE_STEP`.

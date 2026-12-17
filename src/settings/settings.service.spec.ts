@@ -187,10 +187,10 @@ describe('SettingsService', () => {
       ).resolves.toBeDefined();
       await expect(
         service.set('scoring.respondentWeight', {
-          TEACHER: 1,
+          TEACHER: 2,
           PARENT: 0.75,
-          FACILITATOR: 1,
-          STUDENT: 0.5,
+          FACILITATOR: 1.5,
+          STUDENT: 0.1,
         }),
       ).resolves.toBeDefined();
       await expect(service.set('lens.requireAll64', false)).resolves.toBeDefined();
@@ -236,11 +236,43 @@ describe('SettingsService', () => {
       ).rejects.toThrow(BadRequestException);
       await expect(
         service.set('scoring.respondentWeight', {
-          TEACHER: 1.5,
+          TEACHER: 0,
           PARENT: 1,
           FACILITATOR: 1,
           STUDENT: 1,
         }),
+      ).rejects.toThrow(BadRequestException);
+      await expect(
+        service.set('scoring.respondentWeight', {
+          TEACHER: 0.09,
+          PARENT: 1,
+          FACILITATOR: 1,
+          STUDENT: 1,
+        }),
+      ).rejects.toThrow(BadRequestException);
+      await expect(
+        service.set('scoring.respondentWeight', {
+          TEACHER: 2.01,
+          PARENT: 1,
+          FACILITATOR: 1,
+          STUDENT: 1,
+        }),
+      ).rejects.toThrow(BadRequestException);
+      await expect(
+        service.set('scoring.respondentWeight', {
+          TEACHER: 1,
+          PARENT: 1,
+          FACILITATOR: 1,
+        } as any),
+      ).rejects.toThrow(BadRequestException);
+      await expect(
+        service.set('scoring.respondentWeight', {
+          TEACHER: 1,
+          PARENT: 1,
+          FACILITATOR: 1,
+          STUDENT: 1,
+          EXTRA: 1,
+        } as any),
       ).rejects.toThrow(BadRequestException);
       await expect(service.set('lens.requireAll64', 'true' as any)).rejects.toThrow(
         BadRequestException,

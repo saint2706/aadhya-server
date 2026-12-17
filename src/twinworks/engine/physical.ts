@@ -8,6 +8,8 @@ import type {
   PhysicalProfile,
   PhysicalReading,
   PhysicalSuggestion,
+  PlacementCheckLine,
+  RequiredSupportLine,
   TwinWorksSupportDefinition,
   WorkplaceAction,
 } from './types';
@@ -15,6 +17,10 @@ import type {
 export const WORKPLACE_CHANGE_READING_TEXT = 'Not yet: workplace change needed';
 export const HEARING_ALARM_THRESHOLD = 30;
 export const HEARING_ALARM_ACTION = 'visual or vibrating alarm';
+export const HEARING_ALARM_REASON = 'Safety alarms: hearing score is below 30 (0-100 scale)';
+export const COLOUR_VISION_CHECK_TEXT = 'colour vision check needed before placement';
+export const COLOUR_VISION_CHECK_REASON =
+  'Role requires colour discrimination and no colour-vision attribute is recorded in aadhya';
 
 function clampScore(value: number): number {
   return Math.max(0, Math.min(100, value));
@@ -95,11 +101,16 @@ export function normalizePhysicalMap(
  *   when any line has left > 0 (with list of not-chosen supports that help); else OK.
  * - hearing < 30 adds draft open-point action "visual or vibrating alarm".
  */
+export interface EvaluatePhysicalCheckOptions {
+  colourVisionCheck?: boolean;
+}
+
 export function evaluatePhysicalCheck(
   rawPhysicalProfile: Record<string, unknown> | null | undefined,
   rawPhysicalMinimums: Record<string, unknown> | null | undefined,
   supportIds: ReadonlyArray<string>,
   supportsById: Readonly<Record<string, TwinWorksSupportDefinition>>,
+  options?: EvaluatePhysicalCheckOptions,
 ): PhysicalCheckResult {
   const physicalProfile = normalizePhysicalProfile(rawPhysicalProfile);
   const minimums = normalizePhysicalMap(rawPhysicalMinimums, 'physicalMinimums');
@@ -214,6 +225,8 @@ export function evaluatePhysicalCheck(
     physicalReading = 'OK';
   }
 
+  const requiredSupports: RequiredSupportLine[] = [];
+  const checkLines: PlacementCheckLine[] = [];
   const workplaceActions: WorkplaceAction[] = [];
   const hearingValue = physicalProfile.hearing;
   if (
@@ -221,11 +234,23 @@ export function evaluatePhysicalCheck(
     hearingValue !== undefined &&
     hearingValue < HEARING_ALARM_THRESHOLD
   ) {
+    requiredSupports.push({
+      support: HEARING_ALARM_ACTION,
+      reason: HEARING_ALARM_REASON,
+    });
     workplaceActions.push({
       action: HEARING_ALARM_ACTION,
-      reason: 'hearing < 30',
-      draft: true,
-      openPoint: true,
+      reason: HEARING_ALARM_REASON,
+      draft: false,
+      openPoint: false,
+    });
+  }
+
+  if (options?.colourVisionCheck === true) {
+    checkLines.push({
+      check: COLOUR_VISION_CHECK_TEXT,
+      reason: COLOUR_VISION_CHECK_REASON,
+      blocking: false,
     });
   }
 
@@ -233,6 +258,8 @@ export function evaluatePhysicalCheck(
     lines,
     physicalReading,
     physicalSuggestions,
+    requiredSupports,
+    checkLines,
     workplaceActions,
     hasRemainingPhysicalGap,
   };

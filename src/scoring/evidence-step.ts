@@ -1,4 +1,9 @@
-import { DEFAULT_SCORING_SETTINGS, MS_PER_DAY } from './constants';
+import {
+  DEFAULT_SCORING_SETTINGS,
+  MAX_RESPONDENT_WEIGHT,
+  MIN_RESPONDENT_WEIGHT,
+  MS_PER_DAY,
+} from './constants';
 import type {
   ObservationScore,
   PartialScoringSettings,
@@ -94,8 +99,10 @@ function getRespondentMultiplier(
   }
   const weight = settings.respondentWeight[respondentRole];
   assertFiniteNumber(weight, `settings.respondentWeight.${respondentRole}`);
-  if (weight < 0 || weight > 1) {
-    throw new RangeError(`settings.respondentWeight.${respondentRole} must be in [0, 1]`);
+  if (weight < MIN_RESPONDENT_WEIGHT || weight > MAX_RESPONDENT_WEIGHT) {
+    throw new RangeError(
+      `settings.respondentWeight.${respondentRole} must be in [${MIN_RESPONDENT_WEIGHT}, ${MAX_RESPONDENT_WEIGHT}]`,
+    );
   }
   return weight;
 }

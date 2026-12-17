@@ -35,6 +35,9 @@ export {
 
 export const MS_PER_DAY = 86_400_000;
 
+export const MIN_RESPONDENT_WEIGHT = 0.1;
+export const MAX_RESPONDENT_WEIGHT = 2;
+
 export const DEFAULT_LENS_REQUIRE_ALL_64 = true;
 
 export const DEFAULT_SCORING_SETTINGS: Readonly<ScoringSettings> = Object.freeze({

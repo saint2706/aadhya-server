@@ -133,6 +133,7 @@ export class TwinWorksService {
       stream: role.stream,
       demand: role.demand,
       physicalMinimums: role.physicalMinimums ?? {},
+      colourVisionCheck: Boolean(role.colourVisionCheck),
       source: role.source,
       tagging: role.tagging,
       legalConditions: role.legalConditions ?? [],

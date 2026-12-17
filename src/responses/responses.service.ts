@@ -786,11 +786,30 @@ export class ResponsesService {
         this.logger.warn('URF_ADMIN submitted Lens answer on behalf of another observer (audited)');
       }
 
-      // Recompute batch from scoreAtVisitStart for the affected key
+      // Recompute batch from scoreAtVisitStart for the affected key using current settings
+      const validRespondentRoles = new Set<string>(['TEACHER', 'PARENT', 'FACILITATOR', 'STUDENT']);
       const batchEvents: ScoringEvent[] = [];
       for (const resp of visitResponses) {
         if (resolveKeyForResponse(resp, physical) !== canonicalKey) {
           continue;
+        }
+        if (resp.source === 'LENS' && resp.answerCode !== null && resp.answerCode !== undefined) {
+          const role =
+            resp.respondentRole && validRespondentRoles.has(resp.respondentRole)
+              ? (resp.respondentRole as RespondentRole)
+              : undefined;
+          const reEvaluated = lensAnswerToEvent(resp.answerCode, {
+            respondentRole: role,
+            settings,
+          });
+          if (reEvaluated) {
+            batchEvents.push({
+              ...reEvaluated,
+              profileHidden: resp.profileHidden ?? undefined,
+              imported: resp.imported,
+            });
+            continue;
+          }
         }
         batchEvents.push({
           target: resp.target ?? null,

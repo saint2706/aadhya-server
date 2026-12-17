@@ -90,7 +90,14 @@ describe('TwinWorksSeedService (D1)', () => {
       id: 'I01',
       stream: 'Livelihood Projects',
       physicalMinimums: { vision: 60, movement: 75 },
+      colourVisionCheck: false,
     });
+
+    const colourFlaggedIds = roles
+      .filter((r) => r.colourVisionCheck)
+      .map((r) => r.id)
+      .sort();
+    expect(colourFlaggedIds).toEqual(['I02', 'I06', 'R09']);
 
     const seating = supports.find((s) => s.id === 'seating');
     expect(seating?.helps).toEqual({ kin: 20 });

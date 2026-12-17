@@ -527,4 +527,83 @@ describe('Scoring Engine (Spec Section 1)', () => {
       expect(() => legacyImportEvent(10, 40, 2.5)).toThrow(RangeError);
     });
   });
+
+  describe('Phase F1 respondent weights', () => {
+    it('matches exact hand-computed score for a mixed-respondent batch with unequal weights and preserves UNDER_RESEARCH', () => {
+      const weights = {
+        TEACHER: 1.5,
+        PARENT: 0.5,
+        FACILITATOR: 1.2,
+        STUDENT: 0.8,
+      };
+      const settings = { respondentWeight: weights };
+
+      const eTeacher = lensAnswerToEvent(1, { respondentRole: 'TEACHER', settings })!;
+      const eParent = lensAnswerToEvent(4, { respondentRole: 'PARENT', settings })!;
+      const eStudent = lensAnswerToEvent(2, { respondentRole: 'STUDENT', settings })!;
+      const eFacilitator = observationToEvent(3, null, true, {
+        respondentRole: 'FACILITATOR',
+        settings,
+      })!;
+
+      expect(eTeacher).toEqual({ target: 100, strength: 1.5 });
+      expect(eParent).toEqual({ target: 0, strength: 0.25 });
+      expect(eStudent).toEqual({ target: 100, strength: 0.4 });
+      expect(eFacilitator).toEqual({ target: 100, strength: 1.2, profileHidden: true });
+
+      // Hand-computed: keep = 0.85 * 0.975 * 0.96 * 0.88 = 0.700128, alpha = 0.299872
+      // target = (150 + 0 + 40 + 120) / 3.35 = 310 / 3.35 = 92.53731343283582
+      // score = 50 + 0.299872 * (310 / 3.35 - 50) = 62.75574925373134
+      const expected = 50 + (1 - 0.85 * 0.975 * 0.96 * 0.88) * (310 / 3.35 - 50);
+      const events = [eTeacher, eParent, eStudent, eFacilitator];
+      expect(applyBatch(50, events)).toBeCloseTo(expected, 10);
+      // Order-independent inside a batch
+      expect(applyBatch(50, [...events].reverse())).toBeCloseTo(expected, 10);
+
+      // High weights (up to 2.0) still cannot bypass UNDER_RESEARCH when clearCount12m < 5
+      const folded = recompute(
+        events.map((ev, idx) => ({
+          id: `ev-${idx}`,
+          visitId: 'visit-mixed',
+          visitDate: '2026-12-10T10:00:00Z',
+          target: ev.target,
+          strength: ev.strength,
+        })),
+        { settings, now: '2026-12-17T00:00:00Z' },
+      );
+      expect(folded.score).toBeCloseTo(expected, 10);
+      expect(folded.clearCount12m).toBe(4);
+      expect(folded.band).toBe('UNDER_RESEARCH');
+    });
+
+    it('accepts boundary weights 0.1 and 2.0 and rejects weights outside [0.1, 2.0]', () => {
+      expect(
+        lensAnswerToEvent(1, {
+          respondentRole: 'STUDENT',
+          settings: { respondentWeight: { STUDENT: 0.1 } },
+        }),
+      ).toEqual({ target: 100, strength: 0.1 });
+
+      expect(
+        observationToEvent(3, null, true, {
+          respondentRole: 'FACILITATOR',
+          settings: { respondentWeight: { FACILITATOR: 2 } },
+        }),
+      ).toEqual({ target: 100, strength: 2, profileHidden: true });
+
+      expect(() =>
+        lensAnswerToEvent(1, {
+          respondentRole: 'STUDENT',
+          settings: { respondentWeight: { STUDENT: 0 } },
+        }),
+      ).toThrow(RangeError);
+
+      expect(() =>
+        lensAnswerToEvent(1, {
+          respondentRole: 'TEACHER',
+          settings: { respondentWeight: { TEACHER: 2.1 } },
+        }),
+      ).toThrow(RangeError);
+    });
+  });
 });

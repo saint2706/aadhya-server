@@ -12,6 +12,7 @@ export interface TwinWorksRoleDefinition {
   stream: string;
   demand: Record<IntelligenceKey, number>;
   physicalMinimums?: Partial<Record<string, number>> | null;
+  colourVisionCheck?: boolean;
   source?: string | null;
   tagging?: string | null;
   legalConditions?: string[];
@@ -71,10 +72,23 @@ export interface WorkplaceAction {
   openPoint: boolean;
 }
 
+export interface RequiredSupportLine {
+  support: string;
+  reason: string;
+}
+
+export interface PlacementCheckLine {
+  check: string;
+  reason: string;
+  blocking: false;
+}
+
 export interface PhysicalCheckResult {
   lines: PhysicalLine[];
   physicalReading: PhysicalReading;
   physicalSuggestions: PhysicalSuggestion[];
+  requiredSupports: RequiredSupportLine[];
+  checkLines: PlacementCheckLine[];
   workplaceActions: WorkplaceAction[];
   hasRemainingPhysicalGap: boolean;
 }
@@ -94,6 +108,8 @@ export interface RehearseResult {
   physical: PhysicalLine[];
   physicalReading: PhysicalReading;
   physicalSuggestions: PhysicalSuggestion[];
+  requiredSupports: RequiredSupportLine[];
+  checkLines: PlacementCheckLine[];
   workplaceActions: WorkplaceAction[];
   readingText: string;
   draft: true;

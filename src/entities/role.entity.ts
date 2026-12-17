@@ -22,6 +22,9 @@ export class Role {
   @Column({ type: 'jsonb', default: () => "'{}'::jsonb" })
   physicalMinimums: Partial<Record<PhysicalAttributeKey, number>>;
 
+  @Column({ type: 'boolean', default: false })
+  colourVisionCheck: boolean;
+
   @Column({ type: 'varchar', length: 128, nullable: true })
   source: string | null;
 

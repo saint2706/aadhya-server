@@ -4,7 +4,9 @@ import * as path from 'path';
 import { join } from 'path';
 import * as vm from 'vm';
 import {
+  COLOUR_VISION_CHECK_TEXT,
   HEARING_ALARM_ACTION,
+  HEARING_ALARM_REASON,
   WORKPLACE_CHANGE_READING_TEXT,
   evaluatePhysicalCheck,
   getMatchReading,
@@ -158,7 +160,9 @@ describe('TwinWorks pure engine (D1 & D2)', () => {
         supportsById,
       );
 
-      // Intelligence match & reading are NOT altered by physical check
+      // Intelligence match & reading are NOT altered by physical check (golden P-06 I01 = 82 / 73)
+      expect(res.match).toBe(82);
+      expect(res.matchNoSupports).toBe(73);
       expect(res.match).toBe(intelOnly.match);
       expect(res.matchNoSupports).toBe(intelOnly.matchNoSupports);
       expect(res.intelligenceReading).toBe(getMatchReading(intelOnly.match));
@@ -242,7 +246,11 @@ describe('TwinWorks pure engine (D1 & D2)', () => {
       expect(res.readingText).toBe(res.intelligenceReading);
     });
 
-    it('maps alias "mobility" to "movement" and adds draft hearing < 30 alarm action', () => {
+    it('maps alias "mobility" to "movement" and adds required hearing < 30 alarm support for every role without blocking', () => {
+      const p02 = studentsByCode['P-02'];
+      const r01 = rolesById['R01'];
+      const r09 = rolesById['R09'];
+
       const checkLow = evaluatePhysicalCheck(
         { vision: 70, mobility: 60, hearing: 25 },
         { vision: 60, mobility: 50 },
@@ -259,22 +267,114 @@ describe('TwinWorks pure engine (D1 & D2)', () => {
         closed: 0,
         left: 0,
       });
+      expect(checkLow.requiredSupports).toEqual([
+        {
+          support: HEARING_ALARM_ACTION,
+          reason: HEARING_ALARM_REASON,
+        },
+      ]);
       expect(checkLow.workplaceActions).toEqual([
         {
           action: HEARING_ALARM_ACTION,
-          reason: 'hearing < 30',
-          draft: true,
-          openPoint: true,
+          reason: HEARING_ALARM_REASON,
+          draft: false,
+          openPoint: false,
         },
       ]);
 
+      // Applies on any role via rehearsePlacement without lowering match or blocking
+      const lowHearingR01 = rehearsePlacement(
+        p02.profile,
+        { vision: 25, movement: 70, hearing: 20 },
+        r01,
+        ['tactile', 'audio'],
+        supportsById,
+      );
+      expect(lowHearingR01.match).toBe(88);
+      expect(lowHearingR01.matchNoSupports).toBe(76);
+      expect(lowHearingR01.physicalReading).toBe('OK');
+      expect(lowHearingR01.requiredSupports).toEqual([
+        { support: HEARING_ALARM_ACTION, reason: HEARING_ALARM_REASON },
+      ]);
+
+      // Hearing >= 30, missing, or null (UNDER_RESEARCH): no line, no block
       const checkOkHearing = evaluatePhysicalCheck(
         { vision: 70, movement: 60, hearing: 30 },
         { vision: 60, movement: 50 },
         [],
         supportsById,
       );
+      expect(checkOkHearing.requiredSupports).toEqual([]);
       expect(checkOkHearing.workplaceActions).toEqual([]);
+
+      const checkMissingHearing = rehearsePlacement(
+        p02.profile,
+        { vision: 80, movement: 80 },
+        r09,
+        [],
+        supportsById,
+      );
+      expect(checkMissingHearing.requiredSupports).toEqual([]);
+
+      const checkNullHearing = rehearsePlacement(
+        p02.profile,
+        { vision: 80, movement: 80, hearing: null },
+        r09,
+        [],
+        supportsById,
+      );
+      expect(checkNullHearing.requiredSupports).toEqual([]);
+      expect(checkNullHearing.physicalReading).toBe('OK');
+    });
+
+    it('adds non-blocking colour vision check line on seed roles R09, I02, I06 regardless of vision data without lowering match', () => {
+      const p02 = studentsByCode['P-02'];
+      const colourRoles = ['R09', 'I02', 'I06'];
+
+      for (const roleId of colourRoles) {
+        const role = rolesById[roleId];
+        expect(role.colourVisionCheck).toBe(true);
+
+        const intelOnly = rehearseIntelligence(p02.profile, role, [], supportsById);
+
+        // With vision data present
+        const withVision = rehearsePlacement(
+          p02.profile,
+          { vision: 85, movement: 80 },
+          role,
+          [],
+          supportsById,
+        );
+        expect(withVision.match).toBe(intelOnly.match);
+        expect(withVision.physicalReading).toBe('OK');
+        expect(withVision.readingText).toBe(withVision.intelligenceReading);
+        expect(withVision.checkLines).toHaveLength(1);
+        expect(withVision.checkLines[0]).toMatchObject({
+          check: COLOUR_VISION_CHECK_TEXT,
+          blocking: false,
+        });
+
+        // With vision data missing
+        const withoutVision = rehearsePlacement(p02.profile, null, role, [], supportsById);
+        expect(withoutVision.match).toBe(intelOnly.match);
+        expect(withoutVision.checkLines).toHaveLength(1);
+        expect(withoutVision.checkLines[0]).toMatchObject({
+          check: COLOUR_VISION_CHECK_TEXT,
+          blocking: false,
+        });
+      }
+
+      // Non-colour-vision roles (e.g. R01, I01) do NOT get the colour vision check line
+      const r01Res = rehearsePlacement(
+        p02.profile,
+        { vision: 25, movement: 70 },
+        rolesById['R01'],
+        ['tactile', 'audio'],
+        supportsById,
+      );
+      expect(r01Res.checkLines).toEqual([]);
+      expect(r01Res.match).toBe(88);
+      expect(r01Res.matchNoSupports).toBe(76);
     });
   });
 
