@@ -1,0 +1,1158 @@
+{
+  "note": "Synthetic sample students (P-01 to P-12, short labels for this sample; each carries the demonstration student ID that Project O's format gives it, the same as in Trajectory's seed). Role demands and support effects are URF first-draft estimates, not a task analysis. Profiles and demands are 0-100. Fixtures T1 to T9 use the 25 Livelihood Jobs roles; T10 to T14 add Instrument roles, legal conditions, consent and the hand-back to Trajectory.",
+  "intelligenceCodes": {
+    "spa": "Spatial",
+    "kin": "Bodily-Kinesthetic",
+    "log": "Logical-Mathematical",
+    "lin": "Linguistic",
+    "mus": "Musical",
+    "inter": "Interpersonal",
+    "intra": "Intrapersonal",
+    "nat": "Naturalist"
+  },
+  "settings": {
+    "rangeSpread": 10,
+    "rangeRuns": 200,
+    "rangeSeed": 7,
+    "matchBands": [
+      {
+        "min": 90,
+        "label": "Good match with these supports"
+      },
+      {
+        "min": 75,
+        "label": "Workable with more support or a bridge period"
+      },
+      {
+        "min": 0,
+        "label": "Not yet: build towards it, or try another role"
+      }
+    ],
+    "travelBands": [
+      {
+        "max": 45,
+        "note": null
+      },
+      {
+        "max": 75,
+        "note": "Check travel: shift timing, a transport pick-up or a travel buddy may be needed."
+      },
+      {
+        "max": 9999,
+        "note": "Travel needs a plan before placement: transport support, a nearer site, or a different shift."
+      }
+    ],
+    "suggestIfGapAtLeast": 10,
+    "suggestIfDemandAtLeast": 50,
+    "performanceDemandMin": 50,
+    "outcomeToScore": {
+      "1": 3,
+      "0.5": 2,
+      "0": null
+    },
+    "outcomeNote": "URF first draft. A trial completed independently scores 3, with active support 2, on each intelligence the role asks 50 or more of. A trial not completed is evidence about the workplace changes, not a score about the student, so nothing is sent to Trajectory.",
+    "consentScopes": {
+      "softwareRehearsal": "MATCHING",
+      "workplaceTrial": "SHOWING_TO_EMPLOYERS"
+    }
+  },
+  "roleSource": "Livelihood Jobs: 25 Wave 1 roles (entry and vocational access) from a Goa electrical manufacturer's public role list, as held in Talent Bridge. The employer is named outside URF only with URF's permission. Livelihood Projects: roles from URF's Instruments XI to XIV, as held in Talent Bridge.",
+  "roles": [
+    {
+      "id": "R01",
+      "name": "Assembly Operator",
+      "family": "Assembly",
+      "demand": {
+        "spa": 70,
+        "kin": 85,
+        "log": 50,
+        "lin": 30,
+        "mus": 30,
+        "inter": 35,
+        "intra": 55,
+        "nat": 30
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R02",
+      "name": "Work Executive – Assembly",
+      "family": "Assembly",
+      "demand": {
+        "spa": 70,
+        "kin": 80,
+        "log": 65,
+        "lin": 45,
+        "mus": 30,
+        "inter": 55,
+        "intra": 55,
+        "nat": 30
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R03",
+      "name": "Assembly Technician",
+      "family": "Assembly",
+      "demand": {
+        "spa": 72,
+        "kin": 82,
+        "log": 60,
+        "lin": 35,
+        "mus": 30,
+        "inter": 40,
+        "intra": 55,
+        "nat": 30
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R04",
+      "name": "Assembly Line Technician",
+      "family": "Assembly",
+      "demand": {
+        "spa": 72,
+        "kin": 85,
+        "log": 58,
+        "lin": 35,
+        "mus": 30,
+        "inter": 40,
+        "intra": 55,
+        "nat": 30
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R05",
+      "name": "Switchgear Assembly Technician",
+      "family": "Assembly",
+      "demand": {
+        "spa": 78,
+        "kin": 80,
+        "log": 68,
+        "lin": 35,
+        "mus": 30,
+        "inter": 35,
+        "intra": 55,
+        "nat": 25
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R06",
+      "name": "Electrical Assembly Technician",
+      "family": "Assembly",
+      "demand": {
+        "spa": 75,
+        "kin": 80,
+        "log": 65,
+        "lin": 40,
+        "mus": 30,
+        "inter": 35,
+        "intra": 55,
+        "nat": 25
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R07",
+      "name": "Mechanical Assembly Technician",
+      "family": "Assembly",
+      "demand": {
+        "spa": 75,
+        "kin": 85,
+        "log": 55,
+        "lin": 30,
+        "mus": 30,
+        "inter": 35,
+        "intra": 55,
+        "nat": 30
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R08",
+      "name": "Busbar Assembly Technician",
+      "family": "Assembly",
+      "demand": {
+        "spa": 78,
+        "kin": 82,
+        "log": 65,
+        "lin": 35,
+        "mus": 30,
+        "inter": 35,
+        "intra": 55,
+        "nat": 25
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R09",
+      "name": "Wiring Technician",
+      "family": "Assembly",
+      "demand": {
+        "spa": 75,
+        "kin": 78,
+        "log": 55,
+        "lin": 45,
+        "mus": 30,
+        "inter": 35,
+        "intra": 50,
+        "nat": 25
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R10",
+      "name": "Production Operator",
+      "family": "Production",
+      "demand": {
+        "spa": 65,
+        "kin": 80,
+        "log": 50,
+        "lin": 35,
+        "mus": 30,
+        "inter": 40,
+        "intra": 60,
+        "nat": 30
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": [
+        "LC-OSH-43-NIGHT"
+      ]
+    },
+    {
+      "id": "R11",
+      "name": "Production Technician",
+      "family": "Production",
+      "demand": {
+        "spa": 68,
+        "kin": 78,
+        "log": 60,
+        "lin": 35,
+        "mus": 30,
+        "inter": 40,
+        "intra": 58,
+        "nat": 30
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R12",
+      "name": "Manufacturing Technician",
+      "family": "Production",
+      "demand": {
+        "spa": 70,
+        "kin": 78,
+        "log": 62,
+        "lin": 35,
+        "mus": 30,
+        "inter": 40,
+        "intra": 55,
+        "nat": 30
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R13",
+      "name": "Shop-floor Technician",
+      "family": "Production",
+      "demand": {
+        "spa": 68,
+        "kin": 80,
+        "log": 55,
+        "lin": 35,
+        "mus": 30,
+        "inter": 40,
+        "intra": 55,
+        "nat": 30
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R14",
+      "name": "Testing Operator",
+      "family": "Testing and inspection",
+      "demand": {
+        "spa": 60,
+        "kin": 45,
+        "log": 75,
+        "lin": 45,
+        "mus": 20,
+        "inter": 35,
+        "intra": 65,
+        "nat": 55
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R15",
+      "name": "Work Executive – Testing",
+      "family": "Testing and inspection",
+      "demand": {
+        "spa": 58,
+        "kin": 40,
+        "log": 78,
+        "lin": 55,
+        "mus": 20,
+        "inter": 55,
+        "intra": 60,
+        "nat": 50
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R16",
+      "name": "Test Technician",
+      "family": "Testing and inspection",
+      "demand": {
+        "spa": 58,
+        "kin": 48,
+        "log": 75,
+        "lin": 45,
+        "mus": 20,
+        "inter": 35,
+        "intra": 62,
+        "nat": 50
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R17",
+      "name": "Test Lab Technician",
+      "family": "Testing and inspection",
+      "demand": {
+        "spa": 55,
+        "kin": 40,
+        "log": 78,
+        "lin": 45,
+        "mus": 20,
+        "inter": 30,
+        "intra": 65,
+        "nat": 55
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": [
+        "LC-OSH-44-DANGEROUS"
+      ]
+    },
+    {
+      "id": "R18",
+      "name": "Inspection Technician",
+      "family": "Testing and inspection",
+      "demand": {
+        "spa": 58,
+        "kin": 42,
+        "log": 72,
+        "lin": 40,
+        "mus": 20,
+        "inter": 30,
+        "intra": 65,
+        "nat": 60
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R19",
+      "name": "Quality Inspector",
+      "family": "Testing and inspection",
+      "demand": {
+        "spa": 55,
+        "kin": 40,
+        "log": 78,
+        "lin": 45,
+        "mus": 20,
+        "inter": 30,
+        "intra": 68,
+        "nat": 58
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R20",
+      "name": "Repair Technician",
+      "family": "Service",
+      "demand": {
+        "spa": 65,
+        "kin": 68,
+        "log": 65,
+        "lin": 45,
+        "mus": 25,
+        "inter": 45,
+        "intra": 50,
+        "nat": 35
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R21",
+      "name": "Service Technician",
+      "family": "Service",
+      "demand": {
+        "spa": 62,
+        "kin": 62,
+        "log": 60,
+        "lin": 55,
+        "mus": 25,
+        "inter": 60,
+        "intra": 45,
+        "nat": 35
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R22",
+      "name": "Apprentice – Electrical",
+      "family": "Apprenticeship",
+      "demand": {
+        "spa": 60,
+        "kin": 65,
+        "log": 58,
+        "lin": 55,
+        "mus": 30,
+        "inter": 45,
+        "intra": 45,
+        "nat": 30
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R23",
+      "name": "Apprentice – Electronics",
+      "family": "Apprenticeship",
+      "demand": {
+        "spa": 62,
+        "kin": 55,
+        "log": 65,
+        "lin": 55,
+        "mus": 30,
+        "inter": 40,
+        "intra": 45,
+        "nat": 30
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R24",
+      "name": "Apprentice – Mechanical",
+      "family": "Apprenticeship",
+      "demand": {
+        "spa": 65,
+        "kin": 68,
+        "log": 55,
+        "lin": 50,
+        "mus": 30,
+        "inter": 40,
+        "intra": 45,
+        "nat": 30
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "R25",
+      "name": "Manufacturing Intern",
+      "family": "Apprenticeship",
+      "demand": {
+        "spa": 50,
+        "kin": 45,
+        "log": 55,
+        "lin": 60,
+        "mus": 30,
+        "inter": 55,
+        "intra": 45,
+        "nat": 30
+      },
+      "stream": "Livelihood Jobs",
+      "source": "public domain",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": []
+    },
+    {
+      "id": "I01",
+      "name": "Seaweed Harvester",
+      "family": "Instrument XI · The Living Coastline",
+      "demand": {
+        "spa": 35,
+        "kin": 75,
+        "log": 35,
+        "lin": 30,
+        "mus": 20,
+        "inter": 35,
+        "intra": 45,
+        "nat": 75
+      },
+      "stream": "Livelihood Projects",
+      "instrument": "XI",
+      "detailedBy": "E1",
+      "source": "URF Instrument",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": "AGR/Q4915 (to check current version)",
+      "legalConditions": [],
+      "demandNote": "URF first draft: the two intelligences the Instrument names for this role ask 75; the others a baseline."
+    },
+    {
+      "id": "I02",
+      "name": "Quality Grader (seaweed)",
+      "family": "Instrument XI · The Living Coastline",
+      "demand": {
+        "spa": 35,
+        "kin": 40,
+        "log": 75,
+        "lin": 30,
+        "mus": 20,
+        "inter": 35,
+        "intra": 45,
+        "nat": 75
+      },
+      "stream": "Livelihood Projects",
+      "instrument": "XI",
+      "detailedBy": "E1",
+      "source": "URF Instrument",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": [],
+      "demandNote": "URF first draft: the two intelligences the Instrument names for this role ask 75; the others a baseline."
+    },
+    {
+      "id": "I03",
+      "name": "Lotus Stem Harvester",
+      "family": "Instrument XII · The Living Wetland",
+      "demand": {
+        "spa": 35,
+        "kin": 75,
+        "log": 35,
+        "lin": 30,
+        "mus": 20,
+        "inter": 35,
+        "intra": 45,
+        "nat": 75
+      },
+      "stream": "Livelihood Projects",
+      "instrument": "XII",
+      "detailedBy": "E1",
+      "source": "URF Instrument",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": [],
+      "demandNote": "URF first draft: the two intelligences the Instrument names for this role ask 75; the others a baseline."
+    },
+    {
+      "id": "I04",
+      "name": "Stem Slicer and Chip Processor",
+      "family": "Instrument XII · The Living Wetland",
+      "demand": {
+        "spa": 35,
+        "kin": 75,
+        "log": 75,
+        "lin": 30,
+        "mus": 20,
+        "inter": 35,
+        "intra": 45,
+        "nat": 35
+      },
+      "stream": "Livelihood Projects",
+      "instrument": "XII",
+      "detailedBy": "E1",
+      "source": "URF Instrument",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": [],
+      "demandNote": "URF first draft: the two intelligences the Instrument names for this role ask 75; the others a baseline."
+    },
+    {
+      "id": "I05",
+      "name": "Weed Field Collector",
+      "family": "Instrument XIII · The Living Field",
+      "demand": {
+        "spa": 35,
+        "kin": 75,
+        "log": 35,
+        "lin": 30,
+        "mus": 20,
+        "inter": 35,
+        "intra": 45,
+        "nat": 75
+      },
+      "stream": "Livelihood Projects",
+      "instrument": "XIII",
+      "detailedBy": "E",
+      "source": "URF Instrument",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": [],
+      "demandNote": "URF first draft: the two intelligences the Instrument names for this role ask 75; the others a baseline."
+    },
+    {
+      "id": "I06",
+      "name": "Sorting and Grading Assistant (field)",
+      "family": "Instrument XIII · The Living Field",
+      "demand": {
+        "spa": 35,
+        "kin": 40,
+        "log": 75,
+        "lin": 30,
+        "mus": 20,
+        "inter": 35,
+        "intra": 45,
+        "nat": 75
+      },
+      "stream": "Livelihood Projects",
+      "instrument": "XIII",
+      "detailedBy": "E",
+      "source": "URF Instrument",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": [],
+      "demandNote": "URF first draft: the two intelligences the Instrument names for this role ask 75; the others a baseline."
+    },
+    {
+      "id": "I07",
+      "name": "Biomass Collector",
+      "family": "Instrument XIV · The Living Harvest",
+      "demand": {
+        "spa": 35,
+        "kin": 75,
+        "log": 35,
+        "lin": 30,
+        "mus": 20,
+        "inter": 35,
+        "intra": 45,
+        "nat": 75
+      },
+      "stream": "Livelihood Projects",
+      "instrument": "XIV",
+      "detailedBy": "E",
+      "source": "URF Instrument",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": [],
+      "demandNote": "URF first draft: the two intelligences the Instrument names for this role ask 75; the others a baseline."
+    },
+    {
+      "id": "I08",
+      "name": "Value-Added Processor",
+      "family": "Instrument XIV · The Living Harvest",
+      "demand": {
+        "spa": 75,
+        "kin": 40,
+        "log": 75,
+        "lin": 30,
+        "mus": 20,
+        "inter": 35,
+        "intra": 45,
+        "nat": 35
+      },
+      "stream": "Livelihood Projects",
+      "instrument": "XIV",
+      "detailedBy": "E",
+      "source": "URF Instrument",
+      "tagging": "baseline",
+      "ncoCode": null,
+      "nsqfQp": null,
+      "legalConditions": [],
+      "demandNote": "URF first draft: the two intelligences the Instrument names for this role ask 75; the others a baseline."
+    }
+  ],
+  "supports": {
+    "storyboard": {
+      "label": "Visual task storyboard",
+      "what": "Picture step cards at the workstation",
+      "helps": {
+        "lin": 15,
+        "log": 10
+      },
+      "source": "URF_DRAFT"
+    },
+    "tactile": {
+      "label": "Tactile jigs and physical guides",
+      "what": "Fixtures that hold parts and guide placement by touch",
+      "helps": {
+        "spa": 15,
+        "kin": 10
+      },
+      "source": "URF_DRAFT"
+    },
+    "audio": {
+      "label": "Audio prompts and rhythmic cueing",
+      "what": "Spoken steps and a steady beat for paced work",
+      "helps": {
+        "spa": 10,
+        "lin": 10,
+        "log": 5
+      },
+      "source": "URF_DRAFT"
+    },
+    "isl": {
+      "label": "Sign-supported instructions",
+      "what": "ISL interpreter or signed video instructions",
+      "helps": {
+        "lin": 20,
+        "inter": 5
+      },
+      "source": "URF_DRAFT"
+    },
+    "seating": {
+      "label": "Adapted workstation and seating",
+      "what": "Height, reach and seated work, adapted tools",
+      "helps": {
+        "kin": 20
+      },
+      "source": "URF_DRAFT"
+    },
+    "buddy": {
+      "label": "Peer buddy at work",
+      "what": "A named colleague for the first months",
+      "helps": {
+        "inter": 15,
+        "intra": 5
+      },
+      "source": "URF_DRAFT"
+    },
+    "routine": {
+      "label": "Predictable routine and quiet space",
+      "what": "Fixed sequence, advance notice of change, a calm corner",
+      "helps": {
+        "intra": 10,
+        "inter": 10
+      },
+      "source": "URF_DRAFT"
+    }
+  },
+  "students": [
+    {
+      "code": "P-01",
+      "studentId": "GA-05-DEM-00101-4",
+      "shades": [
+        {
+          "shade": "purpleHEAR",
+          "sub": []
+        }
+      ],
+      "profile": {
+        "spa": 82,
+        "kin": 75,
+        "log": 55,
+        "lin": 30,
+        "mus": 20,
+        "inter": 60,
+        "intra": 50,
+        "nat": 70
+      },
+      "travelMinutes": 35,
+      "consent": {
+        "sample": true
+      }
+    },
+    {
+      "code": "P-02",
+      "studentId": "GA-05-DEM-00102-2",
+      "shades": [
+        {
+          "shade": "purpleVISION",
+          "sub": []
+        }
+      ],
+      "profile": {
+        "spa": 25,
+        "kin": 60,
+        "log": 65,
+        "lin": 80,
+        "mus": 88,
+        "inter": 70,
+        "intra": 55,
+        "nat": 45
+      },
+      "travelMinutes": 50,
+      "consent": {
+        "sample": true
+      }
+    },
+    {
+      "code": "P-03",
+      "studentId": "GA-05-DEM-00103-0",
+      "shades": [
+        {
+          "shade": "purpleMIND",
+          "sub": []
+        }
+      ],
+      "profile": {
+        "spa": 70,
+        "kin": 45,
+        "log": 85,
+        "lin": 35,
+        "mus": 40,
+        "inter": 25,
+        "intra": 60,
+        "nat": 65
+      },
+      "travelMinutes": 40,
+      "consent": {
+        "sample": true
+      }
+    },
+    {
+      "code": "P-04",
+      "studentId": "GA-05-DEM-00104-8",
+      "shades": [
+        {
+          "shade": "purpleID",
+          "sub": []
+        }
+      ],
+      "profile": {
+        "spa": 50,
+        "kin": 80,
+        "log": 30,
+        "lin": 40,
+        "mus": 65,
+        "inter": 75,
+        "intra": 45,
+        "nat": 72
+      },
+      "travelMinutes": 60,
+      "consent": {
+        "sample": true
+      }
+    },
+    {
+      "code": "P-05",
+      "studentId": "GA-05-DEM-00105-5",
+      "shades": [
+        {
+          "shade": "purpleLD",
+          "sub": []
+        }
+      ],
+      "profile": {
+        "spa": 78,
+        "kin": 70,
+        "log": 40,
+        "lin": 35,
+        "mus": 55,
+        "inter": 65,
+        "intra": 50,
+        "nat": 60
+      },
+      "travelMinutes": 30,
+      "consent": {
+        "sample": true
+      }
+    },
+    {
+      "code": "P-06",
+      "studentId": "GA-05-DEM-00106-3",
+      "shades": [
+        {
+          "shade": "purplePHYSICAL",
+          "sub": []
+        }
+      ],
+      "profile": {
+        "spa": 60,
+        "kin": 30,
+        "log": 78,
+        "lin": 75,
+        "mus": 50,
+        "inter": 70,
+        "intra": 65,
+        "nat": 55
+      },
+      "travelMinutes": 70,
+      "consent": {
+        "sample": true
+      }
+    },
+    {
+      "code": "P-07",
+      "studentId": "GA-05-DEM-00107-1",
+      "shades": [
+        {
+          "shade": "purpleHEAR",
+          "sub": []
+        }
+      ],
+      "profile": {
+        "spa": 65,
+        "kin": 82,
+        "log": 45,
+        "lin": 25,
+        "mus": 15,
+        "inter": 55,
+        "intra": 70,
+        "nat": 85
+      },
+      "travelMinutes": 45,
+      "consent": {
+        "sample": true
+      }
+    },
+    {
+      "code": "P-08",
+      "studentId": "GA-05-DEM-00108-9",
+      "shades": [
+        {
+          "shade": "purpleVOICE",
+          "sub": []
+        }
+      ],
+      "profile": {
+        "spa": 80,
+        "kin": 65,
+        "log": 60,
+        "lin": 30,
+        "mus": 45,
+        "inter": 40,
+        "intra": 75,
+        "nat": 50
+      },
+      "travelMinutes": 55,
+      "consent": {
+        "sample": true
+      }
+    },
+    {
+      "code": "P-09",
+      "studentId": "GA-05-DEM-00109-7",
+      "shades": [
+        {
+          "shade": "purpleMIND",
+          "sub": []
+        }
+      ],
+      "profile": {
+        "spa": 55,
+        "kin": 50,
+        "log": 70,
+        "lin": 45,
+        "mus": 80,
+        "inter": 30,
+        "intra": 55,
+        "nat": 60
+      },
+      "travelMinutes": 85,
+      "consent": {
+        "sample": true
+      }
+    },
+    {
+      "code": "P-10",
+      "studentId": "GA-05-DEM-00110-5",
+      "shades": [
+        {
+          "shade": "purpleID",
+          "sub": []
+        }
+      ],
+      "profile": {
+        "spa": 45,
+        "kin": 75,
+        "log": 35,
+        "lin": 50,
+        "mus": 60,
+        "inter": 85,
+        "intra": 40,
+        "nat": 55
+      },
+      "travelMinutes": 40,
+      "consent": {
+        "sample": true
+      }
+    },
+    {
+      "code": "P-11",
+      "studentId": "GA-05-DEM-00111-3",
+      "shades": [
+        {
+          "shade": "purpleLD",
+          "sub": []
+        }
+      ],
+      "profile": {
+        "spa": 72,
+        "kin": 60,
+        "log": 50,
+        "lin": 40,
+        "mus": 35,
+        "inter": 60,
+        "intra": 45,
+        "nat": 78
+      },
+      "travelMinutes": 65,
+      "consent": {
+        "sample": true
+      }
+    },
+    {
+      "code": "P-12",
+      "studentId": "GA-05-DEM-00112-1",
+      "shades": [
+        {
+          "shade": "purpleHEAR",
+          "sub": []
+        }
+      ],
+      "profile": {
+        "spa": 75,
+        "kin": 70,
+        "log": 65,
+        "lin": 30,
+        "mus": 20,
+        "inter": 50,
+        "intra": 60,
+        "nat": 58
+      },
+      "travelMinutes": 95,
+      "consent": {
+        "sample": true
+      }
+    }
+  ],
+  "legalConditions": {
+    "note": "Talent Bridge decides fit and holds legal conditions on roles. TwinWorks rehearses each one as actions the workplace takes, never as an exclusion. Wording to be checked by URF's legal review.",
+    "LC-OSH-43-NIGHT": {
+      "law": "Occupational Safety, Health and Working Conditions Code, 2020, section 43 (night work)",
+      "workplaceActions": [
+        "Written consent of the worker before any night shift",
+        "Safe transport to and from the workplace for the shift",
+        "Safeguards for the shift as the appropriate Government prescribes",
+        "A named contact on site during the shift"
+      ]
+    },
+    "LC-OSH-44-DANGEROUS": {
+      "law": "Occupational Safety, Health and Working Conditions Code, 2020, section 44 (dangerous operations)",
+      "workplaceActions": [
+        "Check whether the operation is notified as dangerous for the worker concerned",
+        "Adequate safeguards in place before any placement",
+        "If a specific prohibition is recorded, the result is Under Research in Talent Bridge, never an exclusion"
+      ]
+    }
+  }
+}

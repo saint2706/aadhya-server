@@ -1,0 +1,30 @@
+{
+  "status": "DRAFT 17 Dec 2026 - team proposal, not approved by Glenn/URF. See docs/scoring/BUILD_SPEC_scoring_roles_access.md section 3.",
+  "physicalAttributes": ["vision", "movement", "hearing"],
+  "attributeAlias": { "mobility": "movement" },
+  "keyNote": "aadhya Physical assessment seed (1768500400000) uses attribute keys vision, hearing, speech, intellectual, movement, smell, touch on 0-100. The spec word mobility = movement here.",
+  "scale": { "min": 0, "max": 100 },
+  "note": "A missing attribute means no minimum for that role. Hearing has no minimum anywhere (open point).",
+  "groups": {
+    "assembly": { "roles": ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08"], "minimums": { "vision": 60, "movement": 50 } },
+    "wiring": { "roles": ["R09"], "minimums": { "vision": 70, "movement": 50 } },
+    "production": { "roles": ["R10", "R11", "R12", "R13"], "minimums": { "vision": 60, "movement": 60 } },
+    "testing": { "roles": ["R14", "R15", "R16", "R17", "R18", "R19"], "minimums": { "vision": 70, "movement": 30 } },
+    "repair": { "roles": ["R20", "R21"], "minimums": { "vision": 60, "movement": 60 } },
+    "apprentice": { "roles": ["R22", "R23", "R24"], "minimums": { "vision": 60, "movement": 50 } },
+    "intern": { "roles": ["R25"], "minimums": { "vision": 50, "movement": 30 } },
+    "outdoor": { "roles": ["I01", "I03", "I05", "I07"], "minimums": { "vision": 60, "movement": 75 } },
+    "grading": { "roles": ["I02", "I06"], "minimums": { "vision": 60, "movement": 30 } },
+    "processing_blade": { "roles": ["I04"], "minimums": { "vision": 60, "movement": 50 } },
+    "processing_bench": { "roles": ["I08"], "minimums": { "vision": 50, "movement": 30 } }
+  },
+  "supportPhysicalHelps": {
+    "storyboard": { "hearing": 15 },
+    "tactile": { "vision": 20 },
+    "audio": { "vision": 15 },
+    "isl": { "hearing": 30 },
+    "seating": { "movement": 25 },
+    "buddy": { "vision": 10, "movement": 10 },
+    "routine": {}
+  }
+}

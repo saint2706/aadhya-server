@@ -1,0 +1,627 @@
+{
+  "instrument": {
+    "maxPointsPerDomain": 40,
+    "respondents": [
+      "TEACHER",
+      "PARENT",
+      "FACILITATOR"
+    ]
+  },
+  "domains": [
+    {
+      "code": "L",
+      "name": "Linguistic"
+    },
+    {
+      "code": "LM",
+      "name": "Logical-Mathematical"
+    },
+    {
+      "code": "S",
+      "name": "Spatial"
+    },
+    {
+      "code": "BK",
+      "name": "Bodily-Kinesthetic"
+    },
+    {
+      "code": "M",
+      "name": "Musical"
+    },
+    {
+      "code": "IP",
+      "name": "Interpersonal"
+    },
+    {
+      "code": "IA",
+      "name": "Intrapersonal"
+    },
+    {
+      "code": "N",
+      "name": "Naturalist"
+    }
+  ],
+  "responseScale": [
+    {
+      "code": 1,
+      "points": 5,
+      "label": "Completely agree"
+    },
+    {
+      "code": 2,
+      "points": 4,
+      "label": "Somewhat agree"
+    },
+    {
+      "code": 3,
+      "points": 3,
+      "label": "Unsure"
+    },
+    {
+      "code": 4,
+      "points": 2,
+      "label": "Somewhat disagree"
+    },
+    {
+      "code": 5,
+      "points": 0,
+      "label": "Completely disagree"
+    }
+  ],
+  "bands": [
+    {
+      "code": "GREEN",
+      "minAvgCode": 1,
+      "maxAvgCode": 2,
+      "inclusiveMax": true,
+      "label": "Strong",
+      "guidance": "Dominant in EBA settings. Prioritise for pathway planning."
+    },
+    {
+      "code": "YELLOW",
+      "minAvgCode": 2,
+      "maxAvgCode": 3,
+      "inclusiveMax": true,
+      "label": "Emerging",
+      "guidance": "Emerging strength. Support with EBA activities; re-assess in 6 months."
+    },
+    {
+      "code": "LIGHT_RED",
+      "minAvgCode": 3,
+      "maxAvgCode": 4,
+      "inclusiveMax": true,
+      "label": "Limited",
+      "guidance": "Little seen so far. Try other settings or allow more time."
+    },
+    {
+      "code": "RED",
+      "minAvgCode": 4,
+      "maxAvgCode": 5,
+      "inclusiveMax": true,
+      "label": "Not yet dominant",
+      "guidance": "Not a leading area for now. Not a deficit; re-assess later."
+    }
+  ],
+  "items": [
+    {
+      "itemKey": "EBA_OBS_L_1",
+      "domainCode": "L",
+      "displayOrder": 1,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child likes to hear and tell stories about animals, trees, rivers or the sea."
+    },
+    {
+      "itemKey": "EBA_OBS_LM_1",
+      "domainCode": "LM",
+      "displayOrder": 2,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child sorts shells, seeds, leaves or stones by size, colour or type."
+    },
+    {
+      "itemKey": "EBA_OBS_S_1",
+      "domainCode": "S",
+      "displayOrder": 3,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child likes to draw trees, animals, the sea, a garden or a field."
+    },
+    {
+      "itemKey": "EBA_OBS_BK_1",
+      "domainCode": "BK",
+      "displayOrder": 4,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child moves, acts or uses hand gestures while talking about outdoor things."
+    },
+    {
+      "itemKey": "EBA_OBS_M_1",
+      "domainCode": "M",
+      "displayOrder": 5,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child hums, sings or makes rhythm sounds while playing outdoors."
+    },
+    {
+      "itemKey": "EBA_OBS_IP_1",
+      "domainCode": "IP",
+      "displayOrder": 6,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child likes doing outdoor and garden work with others rather than alone."
+    },
+    {
+      "itemKey": "EBA_OBS_IA_1",
+      "domainCode": "IA",
+      "displayOrder": 7,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child is happy to explore alone for a while: in the garden, by the water, under a tree."
+    },
+    {
+      "itemKey": "EBA_OBS_N_1",
+      "domainCode": "N",
+      "displayOrder": 8,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child notices and points out plants, insects, birds, crabs or other creatures."
+    },
+    {
+      "itemKey": "EBA_OBS_BK_2",
+      "domainCode": "BK",
+      "displayOrder": 9,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child enjoys running on the beach, climbing trees and jumping in puddles."
+    },
+    {
+      "itemKey": "EBA_OBS_M_2",
+      "domainCode": "M",
+      "displayOrder": 10,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child reacts to nature sounds (waves, rain, birdsong, wind) by moving or becoming still."
+    },
+    {
+      "itemKey": "EBA_OBS_IP_2",
+      "domainCode": "IP",
+      "displayOrder": 11,
+      "ebaAnchor": "AGRICULTURE",
+      "text": "The child takes turns and shares seeds, tools, water or garden space."
+    },
+    {
+      "itemKey": "EBA_OBS_IA_2",
+      "domainCode": "IA",
+      "displayOrder": 12,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child can show how they feel in nature: excited at the sea, calm under a tree, scared of an insect."
+    },
+    {
+      "itemKey": "EBA_OBS_N_2",
+      "domainCode": "N",
+      "displayOrder": 13,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child is curious about Goa's living things: crabs, geckos, cashew trees, mangroves."
+    },
+    {
+      "itemKey": "EBA_OBS_L_2",
+      "domainCode": "L",
+      "displayOrder": 14,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child quickly learns the names of trees, birds, fish or farm tools, and uses them."
+    },
+    {
+      "itemKey": "EBA_OBS_LM_2",
+      "domainCode": "LM",
+      "displayOrder": 15,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child notices patterns in nature: petals on a flower, lines on a leaf."
+    },
+    {
+      "itemKey": "EBA_OBS_S_2",
+      "domainCode": "S",
+      "displayOrder": 16,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child notices and names colours in nature: a red cashew apple, a green paddy field."
+    },
+    {
+      "itemKey": "EBA_OBS_IA_3",
+      "domainCode": "IA",
+      "displayOrder": 17,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child has favourites (a tree, an animal, a place) and holds on to them."
+    },
+    {
+      "itemKey": "EBA_OBS_N_3",
+      "domainCode": "N",
+      "displayOrder": 18,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child notices changes in weather, tides and seasons: the monsoon coming, a tree flowering."
+    },
+    {
+      "itemKey": "EBA_OBS_L_3",
+      "domainCode": "L",
+      "displayOrder": 19,
+      "ebaAnchor": "AGRICULTURE",
+      "text": "The child remembers rhymes and songs about rain, seasons or farming."
+    },
+    {
+      "itemKey": "EBA_OBS_LM_3",
+      "domainCode": "LM",
+      "displayOrder": 20,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child counts things outdoors: coconuts on a tree, birds on a wire, fish in a basket."
+    },
+    {
+      "itemKey": "EBA_OBS_S_3",
+      "domainCode": "S",
+      "displayOrder": 21,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child finds their way around the school garden, a village path or the beach."
+    },
+    {
+      "itemKey": "EBA_OBS_BK_3",
+      "domainCode": "BK",
+      "displayOrder": 22,
+      "ebaAnchor": "AGRICULTURE",
+      "text": "The child quickly learns hands-on tasks: planting a seed, watering a pot, carrying a basket."
+    },
+    {
+      "itemKey": "EBA_OBS_M_3",
+      "domainCode": "M",
+      "displayOrder": 23,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child remembers and sings songs or rhymes about animals, rain or seasons."
+    },
+    {
+      "itemKey": "EBA_OBS_IP_3",
+      "domainCode": "IP",
+      "displayOrder": 24,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child notices when a friend or an animal is hurt or left out, and helps."
+    },
+    {
+      "itemKey": "EBA_OBS_LM_4",
+      "domainCode": "LM",
+      "displayOrder": 25,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child asks \"why\" and \"how\": why it rains, how a seed becomes a tree."
+    },
+    {
+      "itemKey": "EBA_OBS_S_4",
+      "domainCode": "S",
+      "displayOrder": 26,
+      "ebaAnchor": "AGRICULTURE",
+      "text": "The child builds with sand, mud, stones or sticks, for example a sand house or a small dam."
+    },
+    {
+      "itemKey": "EBA_OBS_BK_4",
+      "domainCode": "BK",
+      "displayOrder": 27,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child likes to touch and feel things: tree bark, soil, leaves, shells, feathers."
+    },
+    {
+      "itemKey": "EBA_OBS_M_4",
+      "domainCode": "M",
+      "displayOrder": 28,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child taps or claps a beat while working or playing outdoors."
+    },
+    {
+      "itemKey": "EBA_OBS_IP_4",
+      "domainCode": "IP",
+      "displayOrder": 29,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child easily talks to new children or adults during outdoor activities."
+    },
+    {
+      "itemKey": "EBA_OBS_IA_4",
+      "domainCode": "IA",
+      "displayOrder": 30,
+      "ebaAnchor": "AGRICULTURE",
+      "text": "The child knows what they are good at outdoors, for example prefers digging to climbing."
+    },
+    {
+      "itemKey": "EBA_OBS_N_4",
+      "domainCode": "N",
+      "displayOrder": 31,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child likes going to the beach, paddy fields, coconut groves, rivers or hills."
+    },
+    {
+      "itemKey": "EBA_OBS_L_4",
+      "domainCode": "L",
+      "displayOrder": 32,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child asks many questions: why leaves fall, where birds go, how seeds grow."
+    },
+    {
+      "itemKey": "EBA_OBS_M_5",
+      "domainCode": "M",
+      "displayOrder": 33,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child knows particular sounds: a koel's call, rain on the roof, the sea."
+    },
+    {
+      "itemKey": "EBA_OBS_IP_5",
+      "domainCode": "IP",
+      "displayOrder": 34,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child is often asked by other children to join their outdoor games."
+    },
+    {
+      "itemKey": "EBA_OBS_IA_5",
+      "domainCode": "IA",
+      "displayOrder": 35,
+      "ebaAnchor": "AGRICULTURE",
+      "text": "The child stays calm after a setback: a plant dies, a fall, something does not work."
+    },
+    {
+      "itemKey": "EBA_OBS_N_5",
+      "domainCode": "N",
+      "displayOrder": 36,
+      "ebaAnchor": "AGRICULTURE",
+      "text": "The child handles plants, soil and small creatures gently."
+    },
+    {
+      "itemKey": "EBA_OBS_L_5",
+      "domainCode": "L",
+      "displayOrder": 37,
+      "ebaAnchor": "AGRICULTURE",
+      "text": "The child follows instructions in the garden or field without needing them repeated."
+    },
+    {
+      "itemKey": "EBA_OBS_LM_5",
+      "domainCode": "LM",
+      "displayOrder": 38,
+      "ebaAnchor": "AGRICULTURE",
+      "text": "The child notices when a daily task is missed: the plant was not watered, the hens were not fed."
+    },
+    {
+      "itemKey": "EBA_OBS_S_5",
+      "domainCode": "S",
+      "displayOrder": 39,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child can put together picture puzzles of animals, plants or nature scenes."
+    },
+    {
+      "itemKey": "EBA_OBS_BK_5",
+      "domainCode": "BK",
+      "displayOrder": 40,
+      "ebaAnchor": "AGRICULTURE",
+      "text": "The child has good balance and body control for their age during outdoor play."
+    },
+    {
+      "itemKey": "EBA_OBS_N_6",
+      "domainCode": "N",
+      "displayOrder": 41,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child collects shells, stones, feathers or seeds and proudly shows them."
+    },
+    {
+      "itemKey": "EBA_OBS_L_6",
+      "domainCode": "L",
+      "displayOrder": 42,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child likes looking at picture books or posters about animals and plants."
+    },
+    {
+      "itemKey": "EBA_OBS_LM_6",
+      "domainCode": "LM",
+      "displayOrder": 43,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child enjoys matching games and puzzles using leaves, seeds or shells."
+    },
+    {
+      "itemKey": "EBA_OBS_S_6",
+      "domainCode": "S",
+      "displayOrder": 44,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child notices when something looks different: a dry plant, a new nest, a dark sky."
+    },
+    {
+      "itemKey": "EBA_OBS_BK_6",
+      "domainCode": "BK",
+      "displayOrder": 45,
+      "ebaAnchor": "AGRICULTURE",
+      "text": "The child enjoys digging soil, picking flowers, collecting shells or watering plants."
+    },
+    {
+      "itemKey": "EBA_OBS_M_6",
+      "domainCode": "M",
+      "displayOrder": 46,
+      "ebaAnchor": "AGRICULTURE",
+      "text": "The child enjoys making music with coconut shells, bamboo, seeds or sticks."
+    },
+    {
+      "itemKey": "EBA_OBS_IP_6",
+      "domainCode": "IP",
+      "displayOrder": 47,
+      "ebaAnchor": "AGRICULTURE",
+      "text": "The child helps others in the garden or field: shows how to plant, shares a tool, carries things."
+    },
+    {
+      "itemKey": "EBA_OBS_IA_6",
+      "domainCode": "IA",
+      "displayOrder": 48,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child looks after something living: a plant, a seed, a pet or a small creature."
+    },
+    {
+      "itemKey": "EBA_OBS_S_7",
+      "domainCode": "S",
+      "displayOrder": 49,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child points out things near and far: a hill, a bird on a branch, a crab on a rock."
+    },
+    {
+      "itemKey": "EBA_OBS_BK_7",
+      "domainCode": "BK",
+      "displayOrder": 50,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child acts out nature: flies like a bird, walks like a crab, grows like a tree."
+    },
+    {
+      "itemKey": "EBA_OBS_M_7",
+      "domainCode": "M",
+      "displayOrder": 51,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child notices when a sound is new or different, like a strange bird call."
+    },
+    {
+      "itemKey": "EBA_OBS_IP_7",
+      "domainCode": "IP",
+      "displayOrder": 52,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child sorts out small quarrels over things or space without an adult."
+    },
+    {
+      "itemKey": "EBA_OBS_IA_7",
+      "domainCode": "IA",
+      "displayOrder": 53,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child goes back again and again to the same spot, plant or bird."
+    },
+    {
+      "itemKey": "EBA_OBS_N_7",
+      "domainCode": "N",
+      "displayOrder": 54,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child notices how living things differ: leaf sizes, bird calls, spots on shells."
+    },
+    {
+      "itemKey": "EBA_OBS_L_7",
+      "domainCode": "L",
+      "displayOrder": 55,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child can tell clearly, in words or signs, what they saw outdoors."
+    },
+    {
+      "itemKey": "EBA_OBS_LM_7",
+      "domainCode": "LM",
+      "displayOrder": 56,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child can say what will happen next, for example that a seed needs water to grow."
+    },
+    {
+      "itemKey": "EBA_OBS_IP_8",
+      "domainCode": "IP",
+      "displayOrder": 57,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child changes what they do to suit others during group work outdoors."
+    },
+    {
+      "itemKey": "EBA_OBS_IA_8",
+      "domainCode": "IA",
+      "displayOrder": 58,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child stays focused on a nature task they chose (watching ants, collecting shells), even with noise around."
+    },
+    {
+      "itemKey": "EBA_OBS_N_8",
+      "domainCode": "N",
+      "displayOrder": 59,
+      "ebaAnchor": "ENVIRONMENT",
+      "text": "The child is upset when nature is harmed: a dried-up plant, a trapped bird, litter on the beach."
+    },
+    {
+      "itemKey": "EBA_OBS_L_8",
+      "domainCode": "L",
+      "displayOrder": 60,
+      "ebaAnchor": "BIODIVERSITY",
+      "text": "The child makes up names, rhymes or word games about creatures and plants."
+    },
+    {
+      "itemKey": "EBA_OBS_LM_8",
+      "domainCode": "LM",
+      "displayOrder": 61,
+      "ebaAnchor": "AGRICULTURE",
+      "text": "The child compares things: a bigger or smaller leaf, a heavier or lighter stone, more or fewer seeds."
+    },
+    {
+      "itemKey": "EBA_OBS_S_8",
+      "domainCode": "S",
+      "displayOrder": 62,
+      "ebaAnchor": "AGRICULTURE",
+      "text": "The child arranges leaves, flowers and stones to make pictures or a pretend garden."
+    },
+    {
+      "itemKey": "EBA_OBS_BK_8",
+      "domainCode": "BK",
+      "displayOrder": 63,
+      "ebaAnchor": "AGRICULTURE",
+      "text": "The child keeps going at a physical task (digging, planting, building) until it is done."
+    },
+    {
+      "itemKey": "EBA_OBS_M_8",
+      "domainCode": "M",
+      "displayOrder": 64,
+      "ebaAnchor": "AGRICULTURE",
+      "text": "The child uses a tune or rhythm to remember things, such as bird names or steps for planting."
+    }
+  ],
+  "shadeNotes": [
+    {
+      "shade": "purpleHEAR",
+      "domainCode": "L",
+      "text": "ISL signing, writing and drawing count as Linguistic."
+    },
+    {
+      "shade": "purpleHEAR",
+      "domainCode": "M",
+      "text": "Rhythm felt through vibration, movement or a visual beat counts as Musical."
+    },
+    {
+      "shade": "purpleVISION",
+      "domainCode": "S",
+      "text": "Arranging and mapping by touch counts as Spatial."
+    },
+    {
+      "shade": "purpleVISION",
+      "domainCode": "N",
+      "text": "Identifying by texture, smell or sound counts as Naturalist."
+    },
+    {
+      "shade": "purpleVOICE",
+      "domainCode": "L",
+      "text": "Signing, pointing and choosing picture cards count as Linguistic."
+    },
+    {
+      "shade": "purpleVOICE",
+      "domainCode": "IP",
+      "text": "Leading or helping by gesture counts as Interpersonal."
+    },
+    {
+      "shade": "purpleMIND",
+      "domainCode": "IP",
+      "text": "Working calmly alongside peers counts as Interpersonal; eye contact is not required."
+    },
+    {
+      "shade": "purpleMIND",
+      "domainCode": "IA",
+      "text": "A new or noisy setting can change a whole day: note it before answering."
+    },
+    {
+      "shade": "purpleID",
+      "domainCode": "LM",
+      "text": "Repeating a sequence correctly and keeping to a routine count as Logical-Mathematical."
+    },
+    {
+      "shade": "purpleID",
+      "domainCode": "L",
+      "text": "Allow extra time to respond before answering about Linguistic statements."
+    },
+    {
+      "shade": "purpleLD",
+      "domainCode": "L",
+      "text": "Spoken, drawn and hands-on answers count fully; reading or writing is never the intelligence itself."
+    },
+    {
+      "shade": "purpleLD",
+      "domainCode": "LM",
+      "text": "Counting and comparing with objects count as fully as on paper."
+    },
+    {
+      "shade": "purplePHYSICAL",
+      "domainCode": "BK",
+      "text": "Judge control and care within the student's own range of movement and adapted tools, not speed or strength."
+    },
+    {
+      "shade": "purplePHYSICAL",
+      "domainCode": "S",
+      "text": "Directing someone else to place or build counts as Spatial."
+    }
+  ]
+}
