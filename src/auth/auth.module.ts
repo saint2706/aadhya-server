@@ -26,4 +26,3 @@ import { Person } from '../entities/person.entity';
   exports: [AuthService],
 })
 export class AuthModule {}
-

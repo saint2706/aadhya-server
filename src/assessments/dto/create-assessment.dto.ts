@@ -10,4 +10,3 @@ export class CreateAssessmentDto {
   @IsNotEmpty()
   description: string;
 }
-

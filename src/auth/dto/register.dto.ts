@@ -19,4 +19,3 @@ export class RegisterDto {
   @Max(2100)
   yob: number;
 }
-

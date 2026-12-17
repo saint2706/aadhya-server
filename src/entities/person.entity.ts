@@ -20,7 +20,8 @@ export class Person extends CommonEntity {
   @Column({ unique: true })
   username: string;
 
-  @Column()
+  // select: false keeps the hash out of every query; only login opts in with addSelect.
+  @Column({ select: false })
   password: string; // hashed password
 
   @Column({ default: 'STUDENT' })

@@ -61,4 +61,3 @@ export class CreateActivityDto {
   @IsOptional()
   metadata?: Record<string, unknown>;
 }
-

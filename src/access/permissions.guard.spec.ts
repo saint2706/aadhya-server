@@ -457,6 +457,19 @@ describe('Default deny, legacy role mapping, and relationship link types', () =>
           async ({ where }: any) =>
             people.find((p) => p.username === where.username || p.id === where.id) ?? null,
         ),
+        // login reads the hash via addSelect because Person.password is select: false
+        createQueryBuilder: jest.fn(() => {
+          let username: string | undefined;
+          const qb: any = {
+            addSelect: () => qb,
+            where: (_sql: string, params: { username: string }) => {
+              username = params.username;
+              return qb;
+            },
+            getOne: async () => people.find((p) => p.username === username) ?? null,
+          };
+          return qb;
+        }),
       } as any,
       new JwtService({ secret: 'test-secret' }),
     );

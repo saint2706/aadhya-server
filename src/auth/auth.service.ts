@@ -63,9 +63,11 @@ export class AuthService {
     const { username, password } = loginDto;
 
     // Find user
-    const person = await this.personRepository.findOne({
-      where: { username },
-    });
+    const person = await this.personRepository
+      .createQueryBuilder('person')
+      .addSelect('person.password')
+      .where('person.username = :username', { username })
+      .getOne();
 
     if (!person) {
       throw new UnauthorizedException('Invalid credentials');

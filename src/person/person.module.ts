@@ -11,7 +11,14 @@ import { Relationships } from '../entities/relationships.entity';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([Person, Intelligence, Personality, Physical, Financial, Relationships]),
+    TypeOrmModule.forFeature([
+      Person,
+      Intelligence,
+      Personality,
+      Physical,
+      Financial,
+      Relationships,
+    ]),
   ],
   controllers: [PersonController],
   providers: [PersonService],

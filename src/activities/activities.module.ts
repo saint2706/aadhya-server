@@ -8,12 +8,9 @@ import { Activity } from '../entities/activity.entity';
 import { Assessment } from '../entities/assessment.entity';
 
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([Intelligence, Physical, Activity, Assessment]),
-  ],
+  imports: [TypeOrmModule.forFeature([Intelligence, Physical, Activity, Assessment])],
   controllers: [ActivitiesController],
   providers: [ActivitiesService],
   exports: [ActivitiesService],
 })
 export class ActivitiesModule {}
-

@@ -111,10 +111,7 @@ export class PersonService {
       });
   }
 
-  async addChild(
-    educatorId: string,
-    dto: CreatePersonDto,
-  ): Promise<any> {
+  async addChild(educatorId: string, dto: CreatePersonDto): Promise<any> {
     const hashedPassword = await bcrypt.hash(dto.name.toLowerCase().replace(/\s+/g, '_'), 10);
 
     const child = this.personRepository.create({

@@ -11,4 +11,3 @@ import { Assessment } from '../entities/assessment.entity';
   exports: [AssessmentsService],
 })
 export class AssessmentsModule {}
-
