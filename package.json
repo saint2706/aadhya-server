@@ -102,7 +102,13 @@
     "rootDir": "src",
     "testRegex": ".*\\.spec\\.ts$",
     "transform": {
-      "^.+\\.(t|j)s$": "ts-jest"
+      "^.+\\.ts$": "ts-jest"
+    },
+    "moduleNameMapper": {
+      "^pg$": "<rootDir>/../node_modules/pg/lib/index.js"
+    },
+    "testEnvironmentOptions": {
+      "customExportConditions": ["node", "node-addons", "require", "default"]
     },
     "collectCoverageFrom": [
       "**/*.(t|j)s"

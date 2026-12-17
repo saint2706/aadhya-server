@@ -14,6 +14,7 @@ import { AuthModule } from './auth/auth.module';
 import { ResponsesModule } from './responses/responses.module';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
 import { TrajectoryModule } from './trajectory/trajectory.module';
+import { SettingsModule } from './settings/settings.module';
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import { TrajectoryModule } from './trajectory/trajectory.module';
     AssessmentsModule,
     ResponsesModule,
     TrajectoryModule,
+    SettingsModule,
   ],
   controllers: [AppController],
   providers: [
